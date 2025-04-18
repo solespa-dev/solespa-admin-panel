@@ -1,0 +1,59 @@
+* {
+  /* font-family: inter; */
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.gap-5 {
+  gap: 5px;
+}
+
+.gap-8 {
+  gap: 8px;
+}
+
+.gap-10 {
+  gap: 10px;
+}
+
+.gap-12 {
+  gap: 12px;
+}
+
+.gap-15 {
+  gap: 15px;
+}
+
+.pr-0 {
+  padding-right: 0;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.h-100 {
+  height: 100%;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.white-space-nowrap {
+  white-space: nowrap;
+}
+
+.no-line-height {
+  line-height: 100%;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url(/font/Inter.ttf) format('truetype');
+  font-weight: 1 1000;
+}

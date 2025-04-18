@@ -1,0 +1,311 @@
+@use '@chui/shared/cozi-theme' as *;
+
+// COLOR =================================================================
+
+$primary-color: #1b44ad;
+$primary-light-color: #e3e8f6;
+$grey-color: rgb(239, 237, 238);
+$grey-dark-color: rgb(217, 217, 217);
+$light-green-color: rgb(199, 230, 171);
+$success-color: rgb(179, 230, 171);
+$success-dark-color: rgb(42, 128, 29);
+$light-red-color: rgb(245, 177, 176);
+$error-color: rgb(244, 200, 199);
+$error-dark-color: rgb(181, 49, 48);
+$orange-color: rgb(245, 213, 175);
+$warning-color: rgb(245, 235, 176);
+$warning-dark-color: #b38f07;
+$info-color: #1e88e5;
+$blue-color: #cfe9ff;
+$purple-color: rgb(215, 171, 230);
+$lavender-color: rgb(137, 85, 245);
+$white-color: rgb(255, 255, 255);
+$black-color: rgb(0, 0, 0);
+$yellow-color: rgb(241, 199, 35);
+$orange-dark-color: #e65100;
+
+// background
+$primary-bg-color: #1b44ad;
+$secondary-bg-color: #cfd8dc;
+
+// text
+$primary-text-color: #ffffff;
+$title-text-color: #212121;
+$body-text-color: #616161;
+
+// border
+$primary-border-color: rgba(var(--v-border-color), var(--v-border-opacity));
+
+$primary-box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+
+// BORDER RADIUS =================================================================
+
+$primary-border-radius: 24px;
+$secondary-border-radius: 16px;
+$xsallest-border-radius: 8px;
+
+$grey-font: rgb(85, 85, 85);
+
+// $xs: 340px;
+// $sm: 960px;
+// $md: 1080px;
+// $lg: 1200px;
+// $xl: 1440px;
+
+* {
+  /* width */
+  ::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background-color: $grey-color;
+    border-left: 2px solid transparent;
+    border-right: 2px solid transparent;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-radius: 9px;
+    background-clip: content-box;
+  }
+}
+
+input {
+  // border-radius: 150px;
+}
+
+.dark-scrollbar {
+  &::-webkit-scrollbar-thumb {
+    background-color: $grey-dark-color;
+    border-left: 2px solid transparent;
+    border-right: 2px solid transparent;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-radius: 150px;
+    background-clip: content-box;
+  }
+}
+
+.title-1 {
+  font-weight: 700;
+  font-size: 22px;
+  @media screen and (min-width: $xs) {
+    font-size: 24px;
+  }
+  @media screen and (min-width: $md) {
+    font-size: 28px;
+  }
+  @media screen and (min-width: $lg) {
+    font-size: 28px;
+  }
+  @media screen and (min-width: $xl) {
+    font-size: 28px;
+  }
+}
+.title-2 {
+  font-weight: 700;
+  font-size: 16px;
+  @media screen and (min-width: $xs) {
+    font-size: 18px;
+  }
+  @media screen and (min-width: $md) {
+    font-size: 20px;
+  }
+  @media screen and (min-width: $lg) {
+    font-size: 22px;
+  }
+  @media screen and (min-width: $xl) {
+    font-size: 24px;
+  }
+}
+.title-3 {
+  font-weight: 700;
+  font-size: 14px;
+  @media screen and (min-width: $xs) {
+    font-size: 15px;
+  }
+  @media screen and (min-width: $md) {
+    font-size: 16px;
+  }
+  @media screen and (min-width: $lg) {
+    font-size: 17px;
+  }
+  @media screen and (min-width: $xl) {
+    font-size: 18px;
+  }
+}
+.title-4 {
+  font-weight: 700;
+  font-size: 12px;
+  @media screen and (min-width: $xs) {
+    font-size: 12px;
+  }
+  @media screen and (min-width: $md) {
+    font-size: 12px;
+  }
+  @media screen and (min-width: $lg) {
+    font-size: 13px;
+  }
+  @media screen and (min-width: $xl) {
+    font-size: 14px;
+  }
+}
+.subtitle-1 {
+  font-weight: 600;
+  font-size: 14px;
+  @media screen and (min-width: $xs) {
+    font-size: 15px;
+  }
+  @media screen and (min-width: $md) {
+    font-size: 16px;
+  }
+  @media screen and (min-width: $lg) {
+    font-size: 17px;
+  }
+  @media screen and (min-width: $xl) {
+    font-size: 18px;
+  }
+}
+.subtitle-2 {
+  font-weight: 600;
+  font-size: 12px;
+  @media screen and (min-width: $xs) {
+    font-size: 13px;
+  }
+  @media screen and (min-width: $md) {
+    font-size: 14px;
+  }
+  @media screen and (min-width: $lg) {
+    font-size: 15px;
+  }
+  @media screen and (min-width: $xl) {
+    font-size: 15px;
+  }
+}
+.body-1 {
+  font-weight: 400;
+  font-size: 14px;
+  @media screen and (min-width: $xs) {
+    font-size: 14px;
+  }
+  @media screen and (min-width: $md) {
+    font-size: 14px;
+  }
+  @media screen and (min-width: $lg) {
+    font-size: 15px;
+  }
+  @media screen and (min-width: $xl) {
+    font-size: 16px;
+  }
+}
+.body-2 {
+  font-weight: 400;
+  font-size: 12px;
+  @media screen and (min-width: $xs) {
+    font-size: 12px;
+  }
+  @media screen and (min-width: $md) {
+    font-size: 12px;
+  }
+  @media screen and (min-width: $lg) {
+    font-size: 13px;
+  }
+  @media screen and (min-width: $xl) {
+    font-size: 14px;
+  }
+}
+.caption {
+  font-weight: 400;
+  font-size: 10px;
+  @media screen and (min-width: $xs) {
+    font-size: 10px;
+  }
+  @media screen and (min-width: $md) {
+    font-size: 10px;
+  }
+  @media screen and (min-width: $lg) {
+    font-size: 11px;
+  }
+  @media screen and (min-width: $xl) {
+    font-size: 12px;
+  }
+}
+
+// custom design =========================================================================
+
+.v-overlay__content {
+  border-radius: $secondary-border-radius !important;
+}
+
+.core-button {
+  text-transform: none !important;
+  @extend .body-1;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: unset;
+  padding: 0 24px !important;
+}
+
+.v-menu {
+  z-index: 2400 !important;
+}
+
+.pending {
+  background-color: $grey-dark-color;
+}
+.info {
+  background-color: $info-color;
+}
+.warning {
+  background-color: $warning-dark-color;
+}
+.error {
+  background-color: $error-dark-color;
+}
+.success {
+  background-color: $success-dark-color;
+}
+.primary {
+  background-color: $primary-color;
+}
+
+.pending-status-text {
+  line-height: 100%;
+  opacity: 0.9;
+  color: $grey-dark-color;
+}
+.info-status-text {
+  line-height: 100%;
+  opacity: 0.9;
+  color: $info-color;
+}
+.warning-status-text {
+  line-height: 100%;
+  opacity: 0.9;
+  color: $warning-dark-color;
+}
+.error-status-text {
+  line-height: 100%;
+  opacity: 0.9;
+  color: $error-dark-color;
+}
+.dangerous-status-text {
+  line-height: 100%;
+  opacity: 0.9;
+  color: $orange-dark-color;
+}
+.success-status-text {
+  line-height: 100%;
+  opacity: 0.9;
+  color: $success-dark-color;
+}
+.primary-status-text {
+  line-height: 100%;
+  opacity: 0.9;
+  color: $primary-color;
+}
+
+.no-top-left-radius {
+  border-top-left-radius: 0px !important;
+}

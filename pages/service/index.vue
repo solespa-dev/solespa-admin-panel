@@ -1,0 +1,56 @@
+<template>
+  <CHCard width-free class="h-100">
+    <CHPage :pKey hide-header width-free class="h-100">
+      <template #sub-page>
+        <ServiceForm />
+      </template>
+      <CHContainer width-free class="d-flex justify-space-between" v-if="!smAndDown">
+        <h2 class="font-weight-semibold">Service</h2>
+      </CHContainer>
+      <div class="c-service h-100">
+        <CHContainer
+          :class="[smAndDown ? 'mt-4 px-0' : 'pr-0']"
+          style="width: fit-content"
+        >
+          <ServiceVerticalList
+            v-model="selectedIndex"
+            :items="sortedItemCategory"
+          />
+        </CHContainer>
+        <ServiceHorizontalList :selectedItem="selectedItem">
+        </ServiceHorizontalList>
+      </div>
+    </CHPage>
+  </CHCard>
+</template>
+<style lang="scss" scoped>
+.c-service {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  flex-direction: column;
+  @media screen and (min-width: $sm) {
+    flex-direction: row;
+  }
+}
+</style>
+<script lang="ts" setup>
+useHead({ title: 'Service' });
+
+const { pKey } = usePage('service');
+
+const { smAndDown } = useMediaQuery();
+const reg = useRefreshState(['item-category', 'service-category', 'service']);
+const { data, refresh } = useCachedGetFetch<Array<any>>(`/item-category`, {
+  watch: [reg.state],
+});
+
+const sortedItemCategory = computed(() =>
+  _orderBy(data.value ?? [], x => x?.name, 'desc')
+);
+
+const selectedIndex = ref(0);
+const selectedItem = computed(
+  () => ((sortedItemCategory.value as Array<any>) ?? [])[selectedIndex.value]
+);
+</script>

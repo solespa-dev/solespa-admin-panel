@@ -1,0 +1,62 @@
+<template>
+  <CHCard>
+    <CHForm :pKey h-fit-content>
+      <v-col cols="12" class="col">
+        <OrderDetailItemAdjustDateDisplay
+          :orderItemId="props.item?.id"
+          :serviceOption="props.serviceOption"
+          :form
+        />
+      </v-col>
+
+      <v-col cols="12" class="col">
+        <div class="d-flex gap-15 align-center" style="min-height: 60px">
+          <CHInputDatePicker
+            v-model="form.date"
+            hide-details
+            location="right"
+          />
+        </div>
+      </v-col>
+    </CHForm>
+  </CHCard>
+</template>
+<style lang="scss" scoped>
+.c-display {
+  background-color: $grey-color;
+  padding: 20px;
+  border-radius: $primary-border-radius;
+  margin-bottom: 15px;
+}
+</style>
+<script setup lang="ts">
+import type {
+  DateAdjustmentDTO,
+  ServiceOptionDTO,
+  OrderItemDTO,
+} from '@stealzone/shared';
+
+const props = defineProps({
+  item: Object as PropType<OrderItemDTO>,
+  serviceOption: Array<ServiceOptionDTO>,
+});
+
+const stack = useStackState();
+
+const pKey = 'order-item/adjust-date';
+const { form, setForm, reset, isUpdate } = useForm<DateAdjustmentDTO>(
+  pKey,
+  pKey,
+  {},
+  { preferences: { title: 'Date Adjustment', titleWithoutPrefix: true } }
+);
+
+watch(
+  () => props.item,
+  x => {
+    console.log(x);
+    if (x) setForm(x);
+  },
+  { immediate: true }
+);
+</script>

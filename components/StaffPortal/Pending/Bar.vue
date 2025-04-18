@@ -1,0 +1,128 @@
+<template>
+  <CHContainer class="c-order-item-bar" v-ripple @click="$router.push(toPath)">
+    <div class="order-item-bar">
+      <div class="d-flex flex-column">
+        <div class="d-flex gap-8 align-center">
+          <div class="title-2">
+            #{{ orderItem?.order?.no }} - {{ orderItem?.no }}
+            {{ orderItem?.itemCategory?.name }}
+          </div>
+          <v-icon color="yellow-darken-2" size="18" v-if="orderItem?.isExpress">
+            mdi-flash
+          </v-icon>
+          <v-icon
+            v-if="props.orderItem?.hasRemark || props.staffTask?.hasRemark"
+            color="red"
+            size="18"
+          >
+            mdi-message-bulleted
+          </v-icon>
+        </div>
+        <div v-if="props.staffTask" class="body-1 mt-1">
+          {{ props.staffTask?.serviceOption?.service?.name }}
+        </div>
+        <div v-else class="body-1 mt-1">
+          <div
+            v-for="so in _slice(
+              orderItem.serviceOption,
+              0,
+              orderItem.serviceOption?.length > 3 ? 2 : 3
+            )"
+          >
+            {{ so.service?.name }}
+          </div>
+          <div v-if="orderItem.serviceOption?.length > 3">More ...</div>
+        </div>
+      </div>
+      <div class="d-flex align-end flex-column">
+        <b
+          class="font-weight-semibold text-body-2"
+          style="color: red"
+          v-if="timer == '' && !props.toComplete"
+        >
+          {{ timer }}
+        </b>
+        <div
+          :class="[
+            'title-3 timer text-end text-no-wrap',
+            { 'error-timer': _startsWith(timer, '-') },
+          ]"
+        >
+          {{ timer }}
+        </div>
+      </div>
+    </div>
+  </CHContainer>
+</template>
+<style lang="scss" scoped>
+.c-order-item-bar {
+  border-bottom: 1px solid $grey-color;
+  padding-bottom: 15px;
+  padding-top: 15px;
+  .order-item-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 5px;
+    .timer {
+      color: $success-dark-color;
+    }
+    .error-timer {
+      color: $error-dark-color;
+    }
+  }
+}
+</style>
+<script lang="ts" setup>
+import type { OrderItemDTO, StaffTaskDTO } from '@stealzone/shared';
+
+const props = defineProps({
+  orderItem: Object as PropType<OrderItemDTO>,
+  staffTask: Object as PropType<StaffTaskDTO>,
+  toComplete: Boolean,
+  toEditableQC: Boolean,
+});
+
+const dayjs = useDayjs();
+
+const { qcInterval } = useSharedState();
+
+const orderItem = computed(() => props.orderItem ?? props.staffTask?.orderItem);
+const toPath = computed(() => {
+  const type = props.toComplete ? 'complete' : 'qc';
+  const id = props.toComplete ? props.staffTask?.id : orderItem.value?.id;
+  if (props.toEditableQC) return `/staff-portal/qc/${id}`;
+  return `/staff-portal/pending/${type}/${id}`;
+});
+
+const timer = ref('');
+const interval = ref();
+
+onBeforeMount(() => {
+  interval.value = setInterval(() => {
+    let hours = dayjs(
+      props.toComplete
+        ? props.staffTask?.touchUpDueDate
+        : dayjs(orderItem.value?.lastTouchedUpAt).add(
+            qcInterval.value?.value,
+            'hour'
+          )
+    ).diff(dayjs(), 'hours');
+    const days = Math.floor(hours / 24);
+    hours = hours - days * 24;
+    // if (days < 0) timer.value = '';
+    // else
+    timer.value = `${days != 0 ? `${days} day ` : ''}${days == 0 && hours < 1 ? '> 1' : hours} hour`;
+  }, 1000);
+});
+
+onBeforeUnmount(() => {
+  clearInterval(interval.value);
+});
+
+// const title = computed(() => {
+//   return `#${}`
+//   #{{ props.orderItem?.order?.no }} - {{ props.orderItem?.no }}
+//             {{ props.orderItem?.itemCategory?.name }}
+// })
+</script>
