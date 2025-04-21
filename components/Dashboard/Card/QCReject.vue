@@ -1,12 +1,10 @@
 <template>
-  <CoreCardDialog
+  <CHCard
     :title="`QC Reject (${$dayjs().format('MMMM YYYY')})`"
     class="c-dashboard-dialog"
   >
-    <template #body>
-      <DashboardCardBar v-for="task in data" :task qc-reject />
-    </template>
-  </CoreCardDialog>
+    <DashboardCardBar v-for="task in data" :task qc-reject />
+  </CHCard>
 </template>
 
 <script lang="ts" setup>

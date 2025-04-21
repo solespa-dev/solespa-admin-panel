@@ -17,6 +17,7 @@
     "@chui/shared": "workspace:^",
     "@nuxtjs/robots": "^5.2.8",
     "@stealzone/shared": "workspace:^",
+    "@vite-pwa/nuxt": "^1.0.0",
     "chart.js": "^4.4.8",
     "dayjs": "^1.11.13",
     "export-from-json": "^1.7.4",
@@ -30,7 +31,6 @@
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
-    "@nuxtjs/pwa": "^3.3.5",
     "nuxt-lodash": "^2.5.3",
     "sass": "^1.86.0",
     "sass-embedded": "^1.86.0",

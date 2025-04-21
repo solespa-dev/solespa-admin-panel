@@ -169,10 +169,7 @@ useSharedState(true);
 const { isEmpty } = useStackState();
 
 const { data: branchOptions } = await useBranchOptions();
-const branch = useCookieState(
-  'branch',
-  !_isEmpty(branchOptions.value) ? branchOptions.value[0] : null
-);
+const branch = useCookieState('branch');
 
 watch(branchOptions, x => {
   if (_isEmpty(branch.value) && !_isEmpty(x)) branch.value = x[0];

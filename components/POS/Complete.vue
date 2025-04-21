@@ -1,5 +1,5 @@
 <template>
-  <CorePageCommonCard class="h-100" title="Point of Sale">
+  <CHCard class="h-100">
     <div class="d-flex justify-center align-center flex-column h-100">
       <v-fade-transition group hide-on-leave>
         <div
@@ -61,7 +61,7 @@
         </CHButton>
       </div>
     </div>
-  </CorePageCommonCard>
+  </CHCard>
 </template>
 
 <style lang="scss" scoped>

@@ -1,5 +1,5 @@
 <template>
-  <SettingSectionHeaderBar title="Payment Method" :handleBack>
+  <SettingSectionHeaderBar title="Payment Method" :handleBack :width="600">
     <PaymentMethodForm :width="600" />
   </SettingSectionHeaderBar>
   <SettingSectionBody path="payment-method">

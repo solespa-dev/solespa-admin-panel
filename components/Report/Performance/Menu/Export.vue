@@ -8,8 +8,11 @@
         </div>
       </v-list-item>
     </template>
-    <CoreCardDialog title="Setting">
-      <template #body>
+    <CHCard>
+      <CHContainer>
+        <h3>Setting</h3>
+      </CHContainer>
+      <CHContainer>
         <div class="d-flex gap-10 mb-3">
           <div class="flex-1 text-body-1">
             Staff: <b>{{ staffName }}</b>
@@ -27,19 +30,20 @@
           label="Task Complete (Early)"
           hide-details
         />
-        <!-- <v-checkbox v-model="penaltyReturn" label="Penalty (Return Service)" hide-details />
+      </CHContainer>
+      <!-- <v-checkbox v-model="penaltyReturn" label="Penalty (Return Service)" hide-details />
         <v-checkbox v-model="penaltyReject" label="Penalty (Reject Service)" hide-details /> -->
-      </template>
-      <template #actions>
+      <CHContainer>
         <CHButton
+          class="w-100"
           @click="handleExport"
           :disabled="!taskComplete && !taskCompleteEarly"
           :loading
         >
           Export
         </CHButton>
-      </template>
-    </CoreCardDialog>
+      </CHContainer>
+    </CHCard>
   </CHDialog>
 </template>
 

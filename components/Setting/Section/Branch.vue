@@ -1,5 +1,5 @@
 <template>
-  <SettingSectionHeaderBar title="Branch" :handleBack>
+  <SettingSectionHeaderBar title="Branch" :handleBack :width="600">
     <BranchForm :width="600" />
   </SettingSectionHeaderBar>
   <SettingSectionBody path="branch">

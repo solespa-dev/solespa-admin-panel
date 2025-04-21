@@ -68,6 +68,7 @@
             v-model="form.person.gender"
             :options="genderOptions"
             hide-details
+            :return-object="false"
             class="mb-3"
           />
         </v-col>
@@ -150,7 +151,11 @@ const pKey = 'customer';
 const { form, setForm, reset, isUpdate } = useForm<CustomerDTO>(
   pKey,
   pKey,
-  { active: true, person: { address: {} } },
+  {
+    active: true,
+    person: { address: {}, countryCode: '+60' },
+    createdAt: undefined,
+  },
   { preferences: { title: 'Customer' } }
 );
 
@@ -171,8 +176,8 @@ const countryCode = computed({
 watch(
   () => props.item,
   x => {
-    console.log(x);
     if (x) setForm(x);
+    else reset();
   },
   { immediate: true }
 );
@@ -254,11 +259,13 @@ const handleSubmit = async () => {
     return;
   }
 
-  const handleDone = (customer: any) =>
-    emits('done', {
+  const handleDone = (customer: any) => {
+    return emits('done', {
       ...(customer ?? {}),
       optionName: `${customer?.name ?? ''} ${customer?.person?.fullPhone ?? ''}`,
+      isNewMember: form.value?.isNewMember,
     });
+  };
 
   if (form.value?.id)
     await usePatchFetch(`/customer/${form.value?.id}`, {
@@ -273,6 +280,10 @@ const handleSubmit = async () => {
 
   pending.value = false;
 };
+
+onBeforeUnmount(() => {
+  reset();
+});
 </script>
 
 <style lang="scss">

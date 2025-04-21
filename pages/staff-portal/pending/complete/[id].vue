@@ -60,7 +60,7 @@
           style="min-width: 180px"
           class="rounded-lg overflow-hidden"
         >
-          <CHObject :objectKey="image" />
+          <CHObject :objectKey="image" hide-action/>
         </div>
       </CHContainer>
     </div>

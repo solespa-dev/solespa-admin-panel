@@ -25,7 +25,7 @@ const value = defineModel('modelValue');
   display: flex;
   min-width: 140px;
   width: fit-content;
-  
+
   height: 100%;
   gap: 15px;
   // padding: 0 15px;

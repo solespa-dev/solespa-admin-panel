@@ -75,19 +75,12 @@
                 <CHButton @click="emits('customer')">
                   {{ order.customer ? 'Edit' : 'Create' }}
                 </CHButton>
-                <!-- <CHButtonDialog
-                  :text="order.customer ? 'Edit' : 'Create'"
-                  width="900"
-                  :opacity="0.9"
-                  persistent
-                >
-                  <CustomerForm
-                    :handleSubmit="handleSubmit"
-                    :item="useCustomerModel(order.customer ?? {})"
-                  />
-                </CHButtonDialog> -->
               </div>
-              <CustomerCard :customer="order.customer" readonly />
+              <CustomerCard
+                :customer="order.customer"
+                readonly
+                :isNewMember="order?.customer?.isNewMember"
+              />
             </div>
           </CHContainer>
           <CHContainer class="c-person-section py-0">

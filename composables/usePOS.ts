@@ -21,6 +21,14 @@ export default (fetch?: boolean) => {
       }) as OrderDTO
   );
 
+  watch(
+    [branch, order],
+    ([x]) => {
+      order.value.branch = x;
+    },
+    { deep: true, immediate: true }
+  );
+
   const itemCategoryOption = useState<ItemCategoryDTO[]>(
     'pos-item-category-option'
   );
@@ -130,7 +138,7 @@ export default (fetch?: boolean) => {
     );
     watch(itemCategory, x => {
       itemCategoryOption.value = x ?? [];
-      if (_isEmpty(order.value.orderItem)) addOrderItem();
+      if (_isEmpty(order.value.orderItem)) reset();
     });
 
     const { data: _redeemableService } = useCachedGetFetch<PointTrackingDTO[]>(

@@ -14,7 +14,9 @@
       <template #activator="{ props: activator }">
         <div class="list-item add-list" v-ripple v-bind="activator">
           <Icon name="material-symbols:add-2-rounded" size="18"></Icon>
-          <div class="text-body-1 font-weight-semibold">New Service</div>
+          <div class="text-body-1 font-weight-semibold">
+            New Service Category
+          </div>
         </div>
       </template>
       <ServiceCategoryForm

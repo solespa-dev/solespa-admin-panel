@@ -1,7 +1,8 @@
 <template>
   <SettingSectionHeaderBar
-    title="Working Hour Template"
+    title="Working Hour"
     :handleBack="props.handleBack"
+    :width="1440"
   >
     <StaffWorkingHourGroupForm :width="1440" />
   </SettingSectionHeaderBar>

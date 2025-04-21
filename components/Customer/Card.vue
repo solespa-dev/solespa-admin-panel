@@ -10,6 +10,9 @@
           <div class="text-body-1 font-weight-semibold text-truncate">
             {{ props.customer?.name ?? '&nbsp' }}
           </div>
+          <CoreChip v-if="isNewMember" color="teal" :small="smAndDown">
+            New Member
+          </CoreChip>
           <CoreChip v-if="props.customer?.isMember" :small="smAndDown">
             Member
           </CoreChip>
@@ -127,7 +130,11 @@
 }
 </style>
 <script setup>
-const props = defineProps({ customer: Object, readonly: Boolean });
+const props = defineProps({
+  customer: Object,
+  readonly: Boolean,
+  isNewMember: Boolean,
+});
 
 const { smAndDown } = useMediaQuery();
 const promotionPoint = usePromotionPoint();

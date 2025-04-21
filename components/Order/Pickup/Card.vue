@@ -95,7 +95,7 @@
                     style="min-width: 80px"
                     class="rounded-lg overflow-hidden"
                   >
-                    <CHObject :objectKey="image" />
+                    <CHObject :objectKey="image" hide-action />
                   </div>
                 </div>
               </div>
@@ -104,7 +104,9 @@
         </div>
       </v-col>
       <template #footer-append>
-        <CHButton @click="handleReset" v-if="!props.code"> Retry </CHButton>
+        <CHButton @click="handleReset" v-if="!props.code" color="primary">
+          Retry
+        </CHButton>
       </template>
     </CHForm>
   </CHCard>

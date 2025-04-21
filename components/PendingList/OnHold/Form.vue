@@ -40,7 +40,7 @@
                   style="min-width: 140px"
                   class="rounded-lg overflow-hidden"
                 >
-                  <CHObject :objectKey="image" />
+                  <CHObject :objectKey="image" hide-action/>
                 </div>
               </div>
               <div v-if="!_isEmpty(item?.image)" class="mt-1 d-flex gap-10">

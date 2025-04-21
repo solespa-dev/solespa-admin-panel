@@ -2,14 +2,14 @@
   <CHContainer class="c-section-header-bar pt-0" width-free>
     <div class="d-flex gap-10 align-center overflow-hidden">
       <div v-if="props.handleBack">
-        <v-btn icon flat size="24" @click="props.handleBack">
+        <v-btn icon flat size="24" @click="props.handleBack" variant="text">
           <v-icon>mdi-chevron-left</v-icon>
         </v-btn>
       </div>
       <h3 class="font-weight-semibold">{{ props.title }}</h3>
     </div>
-    <CHDialogButton icon="mdi-plus" text="Create">
-      <slot />
+    <CHDialogButton icon="mdi-plus" text="Create" :width>
+      <slot></slot>
     </CHDialogButton>
   </CHContainer>
 </template>
@@ -36,5 +36,6 @@
 const props = defineProps({
   title: String,
   handleBack: Function,
+  width: Number,
 });
 </script>

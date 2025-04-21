@@ -1,7 +1,9 @@
 <template>
-  <CHContainer class="c-section-body mt-1 py-0" width-free>
-    <slot :data></slot>
-  </CHContainer>
+  <div class="d-flex flex-column flex-1 overflow-auto">
+    <CHContainer class="c-section-body mt-1 py-0 pb-4" width-free>
+      <slot :data></slot>
+    </CHContainer>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -18,7 +20,6 @@ const { data } = useCachedGetFetch(props.path, {
 .c-section-body {
   display: flex;
   width: 100%;
-  overflow-x: auto;
   gap: 10px;
   padding-bottom: 20px;
   flex-direction: column;

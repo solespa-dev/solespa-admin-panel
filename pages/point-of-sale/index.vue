@@ -238,8 +238,7 @@ watch(
   x => (order.value.shipment.address = x?.person?.address?.shortAddress)
 );
 
-
-const snackbar = useSnackbar()
+const snackbar = useSnackbar();
 useSSESubscribe(({ data }) => {
   const _data = JSON.parse(data);
   if (
@@ -364,6 +363,10 @@ const handleForward = () => {
   if (historyIndex.value > 0) historyIndex.value--;
   handleRestoreOrder();
 };
+
+onBeforeUnmount(() => {
+  reset();
+});
 </script>
 
 <style lang="scss" scoped>

@@ -3,7 +3,10 @@
     <SettingProfileHeader />
 
     <v-fade-transition hide-on-leave>
-      <CHCard class="h-100" v-if="!_isEmpty(selectedSection)">
+      <CHCard
+        class="d-flex flex-column overflow-hidden h-100"
+        v-if="!_isEmpty(selectedSection)"
+      >
         <SettingSectionBranch
           v-if="selectedSection == 'Branch'"
           :handleBack="handleBack"
@@ -45,7 +48,7 @@
           <SettingProfileButton @click="selectedSection = 'WorkingHour'">
             <div class="d-flex align-center">
               <v-icon size="18" class="mr-4">mdi-timetable</v-icon>
-              <div>Working Hour Template</div>
+              <div>Working Hour</div>
             </div>
           </SettingProfileButton>
           <SettingProfileButton @click="selectedSection = 'Role'">
@@ -138,7 +141,7 @@
             To Staff Portal
           </SettingProfileButton>
           <!-- <SettingProfileButton @click="handleReset">Reset</SettingProfileButton> -->
-          <div class="d-flex justify-center w-100 caption my-1">V 0.5.3</div>
+          <div class="d-flex justify-center w-100 caption my-1">V 1.1.4</div>
         </div>
       </CHCard>
     </v-fade-transition>

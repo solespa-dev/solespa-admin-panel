@@ -225,7 +225,6 @@ const props = defineProps({ item: Object, fixedFields: [Object, String] });
 const pageIndex = ref(1);
 const errorOptionIndex = ref([]);
 
-// const emptyOptionForm = () => useServiceOptionModel().form;
 
 const { data: expressTypeOptions } = await useExpressTypeOptions();
 
@@ -256,39 +255,6 @@ const handleRemove = (form, confirmationDialogOpened) => {
   pageIndex.value > 1 ? pageIndex.value-- : (pageIndex.value = 1);
   if (confirmationDialogOpened) stack.pop();
 };
-
-// const handleSubmit = async (
-//   model: Model,
-//   submitHandler: SaveHandler,
-//   afterSubmitHandler: AfterSaveHandler
-// ) => {
-//   errorOptionIndex.value = [];
-
-//   // verify all service option
-//   if (model.form?.serviceOption?.length > 1)
-//     model.form?.serviceOption.forEach((option, i) => {
-//       if (_isEmpty(option.name)) errorOptionIndex.value.push(i + 1);
-//     });
-
-//   let res: ResponsePayload;
-
-//   if (_isEmpty(errorOptionIndex.value))
-//     res = (await submitHandler()) as ResponsePayload;
-//   else {
-//     pageIndex.value = errorOptionIndex.value[0];
-//     res = { status: { value: 'error' } } as ResponsePayload;
-//   }
-
-//   afterSubmitHandler(res);
-// };
-
-// const handleDelete = async () => {
-//   await useDeleteFetch<number>(`/service/${props.item.id}`);
-//   popActiveQueue('dialog');
-//   popActiveQueue('dialog');
-// };
-
-// const props = defineProps({ item: Object });
 
 const pKey = 'service';
 const { form, setForm, reset, isUpdate } = useForm<ServiceDTO>(

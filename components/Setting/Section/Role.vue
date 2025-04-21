@@ -2,6 +2,7 @@
   <SettingSectionHeaderBar
     title="Role & Permission"
     :handleBack="props.handleBack"
+    :width="1000"
   >
     <RoleForm :width="1000" />
   </SettingSectionHeaderBar>

@@ -1,5 +1,5 @@
 <template>
-  <SettingSectionHeaderBar title="Item Category" :handleBack>
+  <SettingSectionHeaderBar title="Item Category" :handleBack :width="600">
     <ItemCategoryForm :width="600"/>
   </SettingSectionHeaderBar>
   <SettingSectionBody path="item-category">

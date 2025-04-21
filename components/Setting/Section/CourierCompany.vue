@@ -1,5 +1,5 @@
 <template>
-  <SettingSectionHeaderBar title="Courier" :handleBack>
+  <SettingSectionHeaderBar title="Courier" :handleBack :width="600">
     <CourierCompanyForm :width="600" />
   </SettingSectionHeaderBar>
   <SettingSectionBody path="courier-company">

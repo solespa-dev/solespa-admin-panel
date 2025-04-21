@@ -84,14 +84,13 @@ const staff = useCookieState('schedule-staff');
 watch(
   () => props.staffOptions,
   x => {
-    if (staff.value == undefined) staff.value = x[0];
+    if (_isEmpty(staff.value)) staff.value = x[0];
   },
   { immediate: true }
 );
 
 const dayjs = useDayjs();
 const weeklyCalendarInterval = useWeeklyCalendarIntervalConfig();
-const isMonthlyMode = useCookieState('monthly-mode');
 const leaveReg = useRefreshState('staff-leave');
 
 const focusDate = ref(dayjs());

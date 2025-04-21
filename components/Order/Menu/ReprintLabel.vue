@@ -1,5 +1,9 @@
 <template>
-  <CHDialog v-if="!disabledPrint && props.order?.canceledAt == null">
+  <CHButtonConfirm
+    v-if="!disabledPrint && props.order?.canceledAt == null"
+    title="Confirm Reprint Label"
+    @confirm="handleReprint"
+  >
     <template #activator="{ props: activator }">
       <v-list-item v-bind="activator">
         <div class="d-flex align-center">
@@ -8,26 +12,22 @@
         </div>
       </v-list-item>
     </template>
-    <CorePromptConfirmation
-      title="Confirm Reprint Label"
-      @confirm="handleReprint"
-    >
-      <div class="text-justify">
-        Are you sure you want to reprint the label?
-      </div>
-    </CorePromptConfirmation>
-  </CHDialog>
+    <div class="text-justify">Are you sure you want to reprint the label?</div>
+  </CHButtonConfirm>
 </template>
 
 <style lang="scss" scoped></style>
 
 <script setup lang="ts">
-const props = defineProps({ order: Object as PropType<Order> });
+import type { OrderDTO } from '@stealzone/shared';
+const props = defineProps({ order: Object as PropType<OrderDTO> });
 
 const dayjs = useDayjs();
 const disabledPrint = computed(
   () => window?.flutter_inappwebview?.callHandler == undefined
 );
+
+const stack = useStackState();
 
 const handleReprint = () => {
   const orderItemPriceDetail = props.order?.orderItem?.map(x => ({
@@ -66,7 +66,7 @@ const handleReprint = () => {
     .then(result => {
       // console.log(result);
       // alert(result);
-      popActiveQueue('dialog');
+      stack.pop();
     });
 };
 </script>

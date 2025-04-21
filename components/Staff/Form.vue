@@ -191,7 +191,7 @@ const pKey = 'staff';
 const { form, setForm, reset, isUpdate } = useForm<StaffDTO>(
   pKey,
   pKey,
-  { active: true, person: { address: {} } },
+  { active: true, person: { address: {} }, offdays: [] },
   { preferences: { title: 'Staff' } }
 );
 
@@ -199,6 +199,7 @@ watch(
   () => props.item,
   x => {
     if (x) setForm(x);
+    else reset();
   },
   { immediate: true }
 );

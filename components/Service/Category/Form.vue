@@ -65,7 +65,10 @@ const { form, setForm, reset } = useForm<ServiceCategoryDTO>(
 
 watch(
   () => props.item,
-  x => (x ? setForm(x) : reset()),
+  x => {
+    if (props.item?.id) setForm(x);
+    else reset();
+  },
   { immediate: true, deep: true }
 );
 </script>

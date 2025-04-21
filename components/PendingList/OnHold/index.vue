@@ -24,23 +24,6 @@
         </CHContainer>
       </template>
     </CoreDateGrouper>
-    <!-- <CoreDataListPagination
-          class="h-100"
-          :page="iterator.page.value"
-          :itemsPerPage="iterator.itemsPerPage.value"
-          :length="item.length.value"
-          :items="item.items"
-          :loading="item.loading"
-          @optionChanged="item.optionChanged"
-        >
-          <div class="d-flex flex-column gap-12">
-            <CHContainer v-for="(onHold, i) in item.items" class="c-bar pb-4">
-              <PendingListOnHoldBar :onHold="onHold">
-                <PendingListOnHoldForm :item="onHold" />
-              </PendingListOnHoldBar>
-            </CHContainer>
-          </div>
-        </CoreDataListPagination> -->
   </div>
 </template>
 <script setup lang="ts">

@@ -46,7 +46,7 @@
   <CHContainer style="padding-bottom: 10px" width-free class="pb-2">
     <CHInputText
       bgColor="white"
-      v-model="search"
+      v-model.trim="search"
       placeholder="Search"
       hide-details
       prepend-inner-icon="mdi-magnify"
@@ -103,7 +103,11 @@ const {
   status: statusQc,
   refresh: refreshQc,
 } = useCachedGetFetch<OrderItemDTO[]>('order-item/ready-to-qc', {
-  query: () => ({ limit: -1, search: search.value }),
+  query: () => ({
+    limit: -1,
+    search:
+      search.value != '' ? JSON.stringify({ 'order.no': search.value }) : {},
+  }),
   watch: [reg.state, search],
 } as FetchOptions<any>);
 

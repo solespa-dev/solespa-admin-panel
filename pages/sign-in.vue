@@ -51,6 +51,9 @@ const { accessToken, objectAccessToken, dialogReSignIn } = useAuth();
 
 const config = useRuntimeConfig();
 
+const dailyLoginDate = useCookie('daily-login-date');
+const dayjs = useDayjs();
+
 const { pKey, form, submit } = useForm<SignInDTO & { id?: any }>(
   (config.public.signInPath as string) ?? 'admin/sign-in',
   (config.public.signInPath as string) ?? 'admin/sign-in',
@@ -60,6 +63,7 @@ const { pKey, form, submit } = useForm<SignInDTO & { id?: any }>(
       onSuccess: x => {
         accessToken.value = x?.accessToken?.token;
         objectAccessToken.value = x?.objectAccessToken?.token;
+        dailyLoginDate.value = dayjs().format('YYYY-MM-DD');
         if (props.noRedirect) return;
         dialogReSignIn.value = false;
         navigateTo('/');

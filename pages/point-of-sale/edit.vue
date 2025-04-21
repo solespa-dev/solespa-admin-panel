@@ -159,7 +159,7 @@ if (orderDefaultValue.value)
     x => x.no?.split('/')[0]
   );
 
-const { order } = usePOS(true);
+const { order, reset } = usePOS(true);
 const { total } = usePOSCart(order);
 
 const { pKey } = usePage('point-of-sale-edit');
@@ -280,6 +280,10 @@ const handleSubmit = async () => {
   });
   updateLoading.value = false;
 };
+
+onBeforeUnmount(() => {
+  reset();
+});
 </script>
 
 <style lang="scss" scoped>

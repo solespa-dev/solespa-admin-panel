@@ -105,7 +105,7 @@ const stack = useStackState();
 
 const pKey = 'customer';
 const { form, setForm, reset, isUpdate } = useForm<CustomerDTO>(
-  pKey,
+  `${pKey}-form`,
   pKey,
   { person: { address: {} } },
   { preferences: { title: 'Customer' } }
@@ -142,11 +142,10 @@ const handleConfirm = async form => {
 watch(
   () => props.item,
   x => {
-    console.log(x);
-    if (x != null) setForm(x);
-    else setForm({});
+    if (x?.id) setForm(x);
+    else reset();
   },
-  { immediate: true }
+  { immediate: true, deep: true }
 );
 
 const snackbar = useSnackbar();

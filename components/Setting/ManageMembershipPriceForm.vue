@@ -2,16 +2,14 @@
   <CHCard>
     <CHForm :pKey h-fit-content>
       <v-col cols="12" class="col">
-        <CHInputText
+        <CHInputDuration
           v-model.number="form.value"
-          label="Membership Fee"
+          label="QC Interval"
           required
           number
-        >
-          <template #prepend-inner>
-            <div class="mx-2 text-disabled">RM</div>
-          </template>
-        </CHInputText>
+          default-unit="hour"
+          :unit-accepts="['hour', 'day', 'week', 'month']"
+        />
       </v-col>
     </CHForm>
   </CHCard>

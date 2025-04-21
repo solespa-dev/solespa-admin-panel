@@ -64,23 +64,6 @@
       <div class="title-2 mb-2">
         Working Hour - {{ data?.staffWorkingHourGroup?.name ?? 'Empty' }}
       </div>
-      <!-- <CoreDataCalendar
-        v-bind="weeklyCalendarInterval"
-        :data="data?.staffWorkingHourGroup?.staffWorkingHour ?? []"
-        :useModel="useStaffWorkingHourModel"
-        :transform="useEventTransform"
-        :mappingTransform="mappingTransform"
-        :internalDuration="60"
-        :eventBuilder="[
-          {
-            items: data?.staffWorkingHourGroup?.staffWorkingHour ?? [],
-            transform: useEventTransform,
-          },
-        ]"
-        hideHeader
-        hideDate
-        hideIndicator=""
-      /> -->
       <CHCalendar :cKey></CHCalendar>
     </CHContainer>
   </PersonDetailLayout>

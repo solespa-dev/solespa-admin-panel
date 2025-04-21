@@ -54,14 +54,14 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: ['@nuxtjs/robots'],
-  buildModules: ['@nuxtjs/pwa'],
+  modules: ['@nuxtjs/robots', '@vite-pwa/nuxt'],
   pwa: {
     manifest: {
       name: 'Stealzone',
       short_name: 'Stealzone',
       description: 'Stealzone',
       theme_color: '#1b44ad',
+      background_color: '#1b44ad',
       icons: [
         { src: 'logo/logo-64.png', sizes: '64x64', type: 'image/png' },
         { src: 'logo/logo-144.png', sizes: '144x144', type: 'image/png' },

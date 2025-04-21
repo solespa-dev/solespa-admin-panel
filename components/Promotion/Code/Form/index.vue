@@ -98,7 +98,7 @@ watch(
   () => props.item,
   x => {
     if (x) setForm(x);
-    else setForm({ active: true });
+    else reset();
   },
   { immediate: true }
 );
