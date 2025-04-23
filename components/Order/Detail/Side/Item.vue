@@ -157,6 +157,9 @@ const { data: staffTasks } = useCachedGetFetch<StaffTaskDTO>(
   .pending-text {
     color: $body-text-color;
   }
+  .teal-text {
+    color: $teal-dark-color;
+  }
   .c-service-list {
     display: flex;
     flex-direction: column;

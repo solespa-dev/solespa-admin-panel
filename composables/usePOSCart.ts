@@ -131,20 +131,6 @@ export default (order: Ref<OrderDTO>) => {
     if (_total) return _total;
     return subtotal.value - discount.value;
   });
-  // AFTER CREATE =================================================================================================
-  const orderItemProcessed = computed(() =>
-    (order.value?.orderItem ?? [])?.map((x: OrderItemDTO) => ({
-      ...x,
-      serviceOption: x.serviceOption?.map(y => {
-        return {
-          ...y,
-          staffTask: _orderBy(x.staffTask, x => x.version, 'desc')?.find(
-            z => z.serviceOption.id == y.id
-          ),
-        };
-      }),
-    }))
-  );
 
   return {
     orderItemFormWithoutCurrentCollectProcessed,

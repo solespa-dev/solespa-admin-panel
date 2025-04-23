@@ -1,6 +1,6 @@
 <template>
   <CHCard class="h-100 d-flex flex-column">
-    <CHContainer class="pb-0 pl-3">
+    <CHContainer class="pb-0 pl-0">
       <v-btn
         flat
         @click="handleBack"
@@ -145,7 +145,7 @@ const props = defineProps({
   customTitle: String,
 });
 const emits = defineEmits(['back', 'customer']);
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 const { data: staff } = await useStaffSoldByOptions({
   filter: () => ({ branch: { id: branch.value?.id } }),
 });

@@ -76,7 +76,7 @@ useHead({ title: 'Attendance' });
 const dayjs = useDayjs();
 const { smAndDown } = useMediaQuery();
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const showCalendar = ref(false);
 const tab = ref(0);

@@ -157,7 +157,7 @@ const props = defineProps({
   staff: Array,
 });
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const dKey = 'attendance';
 

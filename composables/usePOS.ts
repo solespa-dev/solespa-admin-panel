@@ -8,7 +8,7 @@ import type {
 } from '@stealzone/shared';
 
 export default (fetch?: boolean) => {
-  const branch = useCookieState('branch');
+  const branch = useBranchConfig();
   const order = useState<OrderDTO>(
     'pos-order',
     () =>

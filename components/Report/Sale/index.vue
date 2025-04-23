@@ -205,7 +205,7 @@ const tableBranch = ref();
 
 const router = useRouter();
 const handleView = (x: any) => router.push(`/order/${x.id}`);
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const { smAndDown } = useMediaQuery();
 

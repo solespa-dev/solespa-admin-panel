@@ -9,7 +9,10 @@
       </div>
     </CHContainer>
     <CHContainer>
-      <CHInputSearch v-model="search" />
+      <CHInputSearch
+        v-model="search"
+        :defaultSearchBy="{ value: 'orderItem.order.no' }"
+      />
     </CHContainer>
     <CoreDateGrouper
       :items="data?.items"
@@ -35,7 +38,7 @@ import type { StaffTaskDTO } from '@stealzone/shared';
 
 const { smAndDown } = useMediaQuery();
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const { pKey } = usePage('staff-task/ready-to-touch-up');
 const { data, refresh, search, page, limit } = useServerTable<StaffTaskDTO>(

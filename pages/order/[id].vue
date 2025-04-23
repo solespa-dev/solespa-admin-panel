@@ -70,7 +70,7 @@ const { smAndDown } = useMediaQuery();
 const route = useRoute();
 const router = useRouter();
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 const { data: staffOptions } = await useWorkingHourStaffOptions({
   filter: () => ({ branch: { id: branch.value?.id } }),
 });

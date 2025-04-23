@@ -22,7 +22,7 @@
 </template>
 
 <script lang="ts" setup>
-const penaltyLimit = useCookieState('penaltyLimit', 2);
+const penaltyLimit = usePenaltyLimitConfig();
 
 const pKey = 'performance-reject-penalty-limit';
 const { form, setForm } = useForm<{ id?: number; penaltyLimit: number }>(

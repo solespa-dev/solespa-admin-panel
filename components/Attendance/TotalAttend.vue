@@ -32,7 +32,7 @@ import type { Dayjs } from 'dayjs';
 
 const props = defineProps({ focusDate: Object as PropType<Dayjs> });
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 const reg = useRefreshState('staff-attendance');
 const { data: totalAttendance } = useCachedGetFetch<any[]>(
   () =>

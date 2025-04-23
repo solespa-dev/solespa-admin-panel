@@ -141,7 +141,7 @@
             To Staff Portal
           </SettingProfileButton>
           <!-- <SettingProfileButton @click="handleReset">Reset</SettingProfileButton> -->
-          <div class="d-flex justify-center w-100 caption my-1">V 1.1.4</div>
+          <div class="d-flex justify-center w-100 caption my-1">V 1.2.0</div>
         </div>
       </CHCard>
     </v-fade-transition>
@@ -151,7 +151,7 @@
 <script setup lang="ts">
 const { smAndDown } = useMediaQuery();
 const accessToken = useCookie('access-token');
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const stack = useStackState();
 

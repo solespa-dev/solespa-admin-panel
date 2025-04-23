@@ -182,7 +182,7 @@ const showMobileCart = ref(false);
 
 const { pKey } = usePage('point-of-sale');
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const dayjs = useDayjs();
 

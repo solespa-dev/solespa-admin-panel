@@ -42,7 +42,7 @@ const router = useRouter();
 const handleView = (x: OrderDTO) => {
   router.push(`/order/${x.id}`);
 };
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const { smAndDown } = useMediaQuery();
 
@@ -57,7 +57,6 @@ const { data, refresh, search, page, limit, sortBy, headers } = useServerTable(
       {
         title: 'Status',
         value: 'status',
-        transform: orderStatusTransform,
         priority: 100,
         type: TableColumnType.TABLE_CHIP,
       },

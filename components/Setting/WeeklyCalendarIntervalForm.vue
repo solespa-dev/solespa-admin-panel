@@ -55,6 +55,7 @@ watch(weeklyCalendarInterval, x => setForm(x), { immediate: true });
 const snackbar = useSnackbar();
 
 const handleUpdate = () => {
+  weeklyCalendarInterval.value = {};
   weeklyCalendarInterval.value.intervalStart = form.value?.intervalStart;
   weeklyCalendarInterval.value.intervalEnd = form.value?.intervalEnd;
   snackbar.success('Weekly Calendar Interval Updated');

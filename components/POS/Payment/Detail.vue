@@ -43,11 +43,40 @@
       </div>
     </div>
     <div class="payment-detail payment-gateway pt-8" v-else-if="purchaseMethod">
-      <div>
+      <div
+        class="d-flex justify-center position-relative"
+        style="width: fit-content"
+      >
         <v-img
           :src="`/pos/${paymentReceived ? 'complete' : 'pending'}.png`"
           :width="mobile ? '180px' : '240px'"
         />
+
+        <v-menu location="right">
+          <template v-slot:activator="{ props }">
+            <div v-bind="props" class="c-validator">
+              <Icon
+                name="material-symbols:check-circle-rounded"
+                class="text-success"
+                size="20"
+                v-if="isTerminalOk"
+              />
+              <Icon
+                name="material-symbols:warning-rounded"
+                class="text-error"
+                size="20"
+                v-else
+              />
+            </div>
+          </template>
+          <CHCard>
+            <CHContainer>
+              <div v-for="key in terminalParams" class="text-body-2 mb-1">
+                {{ key }}
+              </div>
+            </CHContainer>
+          </CHCard>
+        </v-menu>
       </div>
       <h2 class="mt-4">
         Payment {{ paymentReceived ? 'Completed' : 'Pending' }}
@@ -70,6 +99,7 @@
       >
         <v-icon size="28"> mdi-cash-register </v-icon>
       </CHButton>
+
       <DevOnly>
         <CHButton
           class="mt-3"
@@ -99,7 +129,7 @@ const { order } = usePOS();
 const { total } = usePOSCart(order);
 
 const { mobile } = useMediaQuery();
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 const { data: transactionId } = await useCachedGetFetch(
   `/branch/transaction-id/${branch?.value?.id}`
 );
@@ -129,7 +159,36 @@ const integratedWithTerminal = computed(
   () => window?.flutter_inappwebview?.callHandler
 );
 
-const terminal = useCookieState('terminal-setting');
+const terminal = useTerminalConfig();
+
+const terminalParams = computed(() => {
+  let handlerName = 'card';
+  if (props.purchaseMethod == 'E-Wallet') handlerName = 'ewallet';
+  if (props.purchaseMethod == 'Duitnow') handlerName = 'duitnow';
+
+  const tId = _isNumber(_toNumber(transactionId.value))
+    ? _toNumber(transactionId.value)
+    : 0;
+
+  console.log(terminal.value?.terminalIP);
+
+  return {
+    handlerName: handlerName,
+    terminalIP: terminal.value?.terminalIP,
+    terminalPort: terminal.value?.terminalPort,
+    transactionId: tId,
+    total: Math.round(total.value * 100),
+  };
+});
+
+const isTerminalOk = computed(
+  () =>
+    terminalParams.value.terminalIP &&
+    terminalParams.value.terminalPort &&
+    terminalParams.value.transactionId &&
+    _isNumber(terminalParams.value.total) &&
+    terminalParams.value.handlerName
+);
 
 const handleProceedToTerminal = () => {
   let handlerName = 'card';
@@ -146,7 +205,7 @@ const handleProceedToTerminal = () => {
         terminal.value?.terminalIP,
         terminal.value?.terminalPort,
         tId,
-        Math.round(props.order?.total * 100)
+        Math.round(total.value * 100)
       )
       .then(result => {
         paymentReceived.value = _isBoolean(result) ? result : result == 'true';
@@ -234,5 +293,10 @@ const handleProceedToTerminal = () => {
       text-align: center;
     }
   }
+}
+.c-validator {
+  position: absolute;
+  top: -8px;
+  right: 12px;
 }
 </style>

@@ -138,7 +138,7 @@ useHead({ title: 'POS' });
 const expandBody = ref(false);
 const showMobileCart = ref(false);
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 const { membershipPrice } = useSharedState();
 
 const expressFeeReg = useRefreshState('configuration/express-price');

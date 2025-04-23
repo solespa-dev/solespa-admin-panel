@@ -40,7 +40,7 @@
 import type { StaffDTO } from '@stealzone/shared';
 
 const props = defineProps({ staff: Array<StaffDTO> });
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const reg = useRefreshState('staff-leave');
 const { data } = useCachedGetFetch<any[]>(

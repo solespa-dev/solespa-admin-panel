@@ -18,8 +18,6 @@
       class="body-2 d-flex justify-center align-center h-100"
       v-else-if="!pendingQc && _isEmpty(_dataQc)"
     >
-      {{ dataQc }}
-
       Empty
     </div>
     <div
@@ -96,7 +94,7 @@ const { qcInterval } = useSharedState();
 
 const reg = useRefreshState('staff-task/ready-to-touch-up');
 
-const search = ref('');
+const search = useState('qc-search', () => '');
 
 const {
   data: dataQc,

@@ -1,21 +1,13 @@
 <template>
-  <CoreChip :type="lib[status]" small>
-    {{ status }}
+  <CoreChip :type="orderConvertor(status).type" small>
+    {{ orderConvertor(status).value }}
   </CoreChip>
 </template>
 
 <script lang="ts" setup>
 const props = defineProps({ status: { type: String, required: true } });
 
-const lib: Record<string, string> = {
-  Canceled: 'error',
-  'Pending Collection': 'light-green',
-  'In Progress': 'warning',
-  Complete: 'success',
-  Pending: 'pending',
-  'Pending Ship': 'teal',
-  Shipping: 'dangerous',
-};
+const { orderConvertor } = useStatus();
 </script>
 
 <style lang="scss" scoped></style>

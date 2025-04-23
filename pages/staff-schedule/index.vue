@@ -24,7 +24,7 @@
 <script lang="ts" setup>
 useHead({ title: 'Staff Schedule' });
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const sectionTabIndex = ref(0);
 

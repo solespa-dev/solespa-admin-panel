@@ -9,7 +9,10 @@
       </div>
     </CHContainer>
     <CHContainer>
-      <CHInputSearch v-model="search" />
+      <CHInputSearch
+        v-model="search"
+        :defaultSearchBy="{ value: 'order.no' }"
+      />
     </CHContainer>
     <CoreDateGrouper
       :items="data?.items"
@@ -35,7 +38,7 @@ const dayjs = useDayjs();
 
 const { smAndDown } = useMediaQuery();
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const { pKey } = usePage('order-item/ready-to-qc');
 const { data, refresh, search, page, limit } = useServerTable<OrderItemDTO>(

@@ -120,7 +120,7 @@
 <script lang="ts" setup>
 const value = defineModel('modelValue', { default: 0 });
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 const orderReg = useRefreshState('order');
 const { data: orderPair } = useCachedGetFetch(
   () => `/order/order-pair/${branch.value?.id}`,

@@ -78,7 +78,7 @@ const props = defineProps({
 });
 
 const { width } = useMediaQuery();
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 const staff = useCookieState('schedule-staff');
 
 watch(

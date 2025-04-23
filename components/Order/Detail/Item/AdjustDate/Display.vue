@@ -64,7 +64,7 @@ const props = defineProps({
   serviceOption: Array<ServiceOptionDTO>,
 });
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const dayjs = useDayjs();
 

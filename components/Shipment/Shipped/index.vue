@@ -31,7 +31,7 @@ import type { ShipmentDTO } from '@stealzone/shared';
 
 const { smAndDown } = useMediaQuery();
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const { pKey } = usePage('shipment/shipped');
 const { data, refresh, search, page, limit } = useServerTable<ShipmentDTO>(

@@ -50,5 +50,5 @@
 import { useDisplay } from 'vuetify/lib/framework.mjs';
 const { smAndDown } = useDisplay();
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 </script>

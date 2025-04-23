@@ -46,16 +46,12 @@
       />
       <div class="c-membership" v-if="showMembershipFee">
         <div class="name">Membership</div>
-        <div class="amount">{{ toPriceString(membershipFee) }}</div>
+        <div class="amount">{{ (membershipFee ?? 0)?.toFixed(2) }}</div>
       </div>
       <div class="c-membership" v-if="_order?.shipment?.courier">
         <div class="label">Shipping Fee</div>
         <div class="amount">
-          {{
-            shippingFee != null && shippingFee != undefined
-              ? toPriceString(shippingFee)
-              : '-'
-          }}
+          {{ (shippingFee ?? 0)?.toFixed(2) ?? '-' }}
         </div>
       </div>
     </CHContainer>
@@ -117,7 +113,7 @@ const { mobile } = useMediaQuery();
 const expand = defineModel('expand');
 
 const { order } = usePOS();
-const __order = computed(() => props.order ?? order.value);
+const _order = computed(() => props.order ?? order.value);
 const {
   orderItemFormProcessed,
   membershipFee,
@@ -127,13 +123,10 @@ const {
   total,
   refundRemark,
   refundAmount,
-} = usePOSCart(__order);
+} = usePOSCart(_order);
 
 const showOldOrder = ref(false);
 
-const _order = computed(() =>
-  showOldOrder.value ? props.oldOrder : order.value
-);
 const showMembershipFee = computed(() =>
   order.value?.id
     ? order.value?.payment?.membershipFee > 0

@@ -1,8 +1,8 @@
 export enum OrderStatus {
   PENDING = 'P ',
   IN_PROGRESS = 'IP',
-  PENDING_PICKUP = 'RP',
-  PENDING_SHIPPING = 'RS',
+  PENDING_PICKUP = 'PP',
+  PENDING_SHIPPING = 'PS',
   SHIPPING = 'S ',
   COMPLETED = 'C ',
   CANCELED = 'CA',

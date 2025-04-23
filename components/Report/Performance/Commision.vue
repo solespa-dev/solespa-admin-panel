@@ -160,7 +160,10 @@
       <div>
         <div class="d-flex justify-space-between align-center">
           <div class="title-2 mb-2">Commision</div>
-          <v-menu :close-on-content-click="false" style="z-index: 100 !important">
+          <v-menu
+            :close-on-content-click="false"
+            style="z-index: 100 !important"
+          >
             <template v-slot:activator="{ props }">
               <v-btn flat icon size="x-small" v-bind="props" color="primary">
                 <v-icon size="x-large">mdi-dots-horizontal</v-icon>
@@ -282,7 +285,7 @@ const selectedYear = ref({ id: dayjs().year(), optionName: dayjs().year() });
 // const dialogStates = useRefreshState('dialog');
 // const isDialogOpen = computed(() => !_isEmpty(dialogStates.activeQueue.value));
 
-const penaltyLimit = useCookieState('penaltyLimit', 2);
+const penaltyLimit = usePenaltyLimitConfig();
 
 const focusDate = computed(() => {
   let date = dayjs();

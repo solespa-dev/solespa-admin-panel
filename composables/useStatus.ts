@@ -1,49 +1,49 @@
-type StaffTaskStatus = 'Complete' | 'Touch Up' | 'In Progress' | 'Pending';
-type OrderItemStatus =
-  | 'Complete'
-  | 'Pending Collection'
-  | 'Ready For QC'
-  | 'In Progress'
-  | 'Pending';
-type OrderStatus =
-  | 'Canceled'
-  | 'In Progress'
-  | 'Complete'
-  | 'Pending Collection'
-  | 'Pending Ship'
-  | 'Shipping'
-  | 'Pending';
+import {
+  OrderStatus,
+  OrderItemStatus,
+  StaffTaskStatus,
+} from '../../../shared/constraints/index';
 
-type StatusValue<T> = { value: T; type: string };
+type StatusValue = { value: string; type: string };
 const statusBuilder =
-  <T extends string>(lib: Record<string, StatusValue<T>>) =>
+  <T extends string>(lib: Record<string, StatusValue>) =>
   (status: T) => {
     return lib[status] ?? { value: status, type: 'empty' };
   };
 
-const staffTasklib: Record<StaffTaskStatus, StatusValue<StaffTaskStatus>> = {
-  Complete: { value: 'Complete', type: 'success' },
-  'Touch Up': { value: 'Touch Up', type: 'info' },
-  'In Progress': { value: 'In Progress', type: 'warning' },
-  Pending: { value: 'Pending', type: 'pending' },
+const staffTasklib: Record<StaffTaskStatus, StatusValue> = {
+  [StaffTaskStatus.COMPLETED]: { value: 'Complete', type: 'success' },
+  [StaffTaskStatus.TOUCH_UP]: { value: 'Touch Up', type: 'info' },
+  [StaffTaskStatus.IN_PROGRESS]: { value: 'In Progress', type: 'warning' },
+  [StaffTaskStatus.PENDING]: { value: 'Pending', type: 'pending' },
 };
 
-const orderItemLib: Record<OrderItemStatus, StatusValue<OrderItemStatus>> = {
-  Complete: { value: 'Complete', type: 'success' },
-  'Pending Collection': { value: 'Pending Collection', type: 'success' },
-  'Ready For QC': { value: 'Ready For QC', type: 'primary' },
-  'In Progress': { value: 'In Progress', type: 'warning' },
-  Pending: { value: 'Pending', type: 'pending' },
+const orderItemLib: Record<OrderItemStatus, StatusValue> = {
+  [OrderItemStatus.COMPLETED]: { value: 'Complete', type: 'success' },
+  [OrderItemStatus.PENDING_PICKUP]: {
+    value: 'Pending Collection',
+    type: 'success',
+  },
+  [OrderItemStatus.PENDING_QC]: { value: 'Ready For QC', type: 'primary' },
+  [OrderItemStatus.IN_PROGRESS]: { value: 'In Progress', type: 'warning' },
+  [OrderItemStatus.PENDING]: { value: 'Pending', type: 'pending' },
+  [OrderItemStatus.TOUCH_UP]: { value: 'Touch Up', type: 'info' },
+  [OrderItemStatus.PENDING_SHIPPING]: { value: 'Pending Ship', type: 'teal' },
 };
 
-const orderLib: Record<OrderStatus, StatusValue<OrderStatus>> = {
-  Canceled: { value: 'Canceled', type: 'error' },
-  'Pending Collection': { value: 'Pending Collection', type: 'light-green' },
-  'In Progress': { value: 'In Progress', type: 'warning' },
-  Complete: { value: 'Complete', type: 'success' },
-  Pending: { value: 'Pending', type: 'pending' },
-  'Pending Ship': { value: 'Pending Ship', type: 'teal' },
-  Shipping: { value: 'Shipping', type: 'dangerous' },
+const orderLib: Record<OrderStatus, StatusValue> = {
+  [OrderStatus.PENDING]: { value: 'Pending', type: 'pending' },
+  [OrderStatus.IN_PROGRESS]: { value: 'In Progress', type: 'warning' },
+  [OrderStatus.TOUCH_UP]: { value: 'Touch Up', type: 'info' },
+  [OrderStatus.PENDING_QC]: { value: 'Ready For QC', type: 'primary' },
+  [OrderStatus.PENDING_PICKUP]: {
+    value: 'Pending Collection',
+    type: 'light-green',
+  },
+  [OrderStatus.PENDING_SHIPPING]: { value: 'Pending Ship', type: 'teal' },
+  [OrderStatus.SHIPPING]: { value: 'Shipping', type: 'dangerous' },
+  [OrderStatus.COMPLETED]: { value: 'Complete', type: 'success' },
+  [OrderStatus.CANCELED]: { value: 'Canceled', type: 'error' },
 };
 
 export default () => {

@@ -98,7 +98,7 @@
             style="min-width: 140px"
             class="rounded-lg overflow-hidden"
           >
-            <CHObject :objectKey="image" hide-action/>
+            <CHObject :objectKey="image" hide-action />
           </div>
         </div>
       </div>
@@ -169,7 +169,13 @@
         "
         label="Redo the task"
       >
-        <CHButton @click="handleRedo" color="error">Redo</CHButton>
+        <CHButton
+          @click="handleRedo"
+          color="error"
+          :disabled="orderItem?.status != 'TU'"
+        >
+          Redo
+        </CHButton>
       </OrderDetailBaseActionBar>
       <OrderDetailBaseActionBar
         v-else-if="attended == 'false'"
@@ -217,9 +223,7 @@ const focusedTask = computed(() => props.serviceOption?.latestStaffTask);
 const { staffTaskConvertor } = useStatus();
 
 const status = computed(() => staffTaskConvertor(focusedTask.value?.status));
-const noDuration = computed(
-  () => (props.serviceOption?.duration ?? 0) <= 0
-);
+const noDuration = computed(() => (props.serviceOption?.duration ?? 0) <= 0);
 
 const snakbar = useSnackbar();
 const startPending = ref(false);

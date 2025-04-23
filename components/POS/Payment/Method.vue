@@ -1,6 +1,6 @@
 <template>
   <CHCard class="c-payment-method d-flex flex-column">
-    <CHContainer class="pb-0 pl-3">
+    <CHContainer class="pb-0 pl-0">
       <v-btn
         flat
         @click="handleBack"

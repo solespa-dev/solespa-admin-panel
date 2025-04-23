@@ -2,11 +2,15 @@
   <CHCard>
     <CHForm :pKey local @submit="handleUpdate" h-fit-content>
       <v-col cols="12" class="col">
-        <CHInputText v-model="form.terminalIP" label="Terminal IP" required />
+        <CHInputText
+          v-model.trim="form.terminalIP"
+          label="Terminal IP"
+          required
+        />
       </v-col>
       <v-col cols="12" class="col">
         <CHInputText
-          v-model="form.terminalPort"
+          v-model.trim="form.terminalPort"
           label="Terminal Port"
           required
         />
@@ -28,12 +32,7 @@ type TerminalSettingDTO = {
   terminalPort: string;
 };
 
-const props = defineProps({ item: Object, fixedFields: [Object, String] });
-
-const terminalSetting = useCookieState('terminal-setting', {
-  terminalIP: '192.168.100.122',
-  terminalPort: 8800,
-});
+const terminalSetting = useTerminalConfig();
 
 const stack = useStackState();
 
@@ -50,6 +49,7 @@ watch(terminalSetting, x => setForm(x), { immediate: true });
 const snackbar = useSnackbar();
 
 const handleUpdate = () => {
+  terminalSetting.value = {};
   terminalSetting.value.terminalIP = form.value?.terminalIP;
   terminalSetting.value.terminalPort = form.value?.terminalPort;
   snackbar.success('Terminal Settings Updated');

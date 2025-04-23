@@ -1,6 +1,6 @@
 <template>
   <div class="h-100" style="overflow-y: auto">
-    <CHContainer>
+    <CHContainer width-free>
       <v-row align="end">
         <v-col cols="12" sm="6">
           <CHInputSelect
@@ -20,7 +20,11 @@
           />
         </v-col>
       </v-row>
-      <CHContainer class="mt-4 d-flex flex-column" style="max-height: 400px">
+      <CHContainer
+        width-free
+        class="mt-4 d-flex flex-column"
+        style="max-height: 400px"
+      >
         <div class="d-flex gap-15 justify-center mb-2 mt-1">
           <div class="title-3">
             <span class="mr-2">Total Amount :</span> RM
@@ -38,6 +42,7 @@
     <CHContainer
       class="d-flex h-100 flex-column flex-md-row-reverse"
       style="gap: 30px"
+      width-free
     >
       <ReportPerformanceCommision class="flex-fill" />
       <div class="h-100 pb-4" style="min-height: 540px">

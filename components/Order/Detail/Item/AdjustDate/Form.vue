@@ -37,25 +37,25 @@ import type {
 } from '@stealzone/shared';
 
 const props = defineProps({
-  item: Object as PropType<OrderItemDTO>,
+  item: Object as PropType<{ id: number; date: string | null }>,
   serviceOption: Array<ServiceOptionDTO>,
 });
 
 const stack = useStackState();
+const dayjs = useDayjs();
 
 const pKey = 'order-item/adjust-date';
 const { form, setForm, reset, isUpdate } = useForm<DateAdjustmentDTO>(
   pKey,
   pKey,
-  {},
+  { date: dayjs().format('YYYY-MM-DD') },
   { preferences: { title: 'Date Adjustment', titleWithoutPrefix: true } }
 );
 
 watch(
   () => props.item,
   x => {
-    console.log(x);
-    if (x) setForm(x);
+    if (x) setForm({ ...x, date: x.date ?? dayjs().format('YYYY-MM-DD') });
   },
   { immediate: true }
 );

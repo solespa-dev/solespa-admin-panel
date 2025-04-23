@@ -9,7 +9,7 @@
       </div>
     </CHContainer>
     <CHContainer>
-      <CHInputSearch v-model="search" />
+      <CHInputSearch v-model="search" :defaultSearchBy="{ value: 'orderItem.order.no' }" />
     </CHContainer>
     <CoreDateGrouper
       :items="data?.items"
@@ -31,7 +31,7 @@ import type { OnHoldDTO } from '@stealzone/shared';
 
 const { smAndDown } = useMediaQuery();
 
-const branch = useCookieState('branch');
+const branch = useBranchConfig();
 
 const { pKey } = usePage('on-hold');
 const { data, refresh, search, page, limit } = useServerTable<OnHoldDTO>(
