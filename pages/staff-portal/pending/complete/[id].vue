@@ -10,7 +10,7 @@
             size="32"
             flat
             color="primary"
-            @click="$router.replace(`/staff-portal/pending#${route.params.id}`)"
+            @click="$router.back()"
           >
             <v-icon size="24">mdi-chevron-left</v-icon>
           </v-btn>
@@ -60,7 +60,7 @@
           style="min-width: 180px"
           class="rounded-lg overflow-hidden"
         >
-          <CHObject :objectKey="image" hide-action/>
+          <CHObject :objectKey="image" hide-action />
         </div>
       </CHContainer>
     </div>
@@ -104,8 +104,10 @@ const serviceOption = computed(() => {
     (data.value?.orderItem?.serviceOption ?? []).map(x => ({
       ...x,
       latestStaffTask: _maxBy(
-        data.value?.orderItem.staffTask,
-        y => y.version + (y.serviceOption.id == x.id ? 100 : 0)
+        data.value?.orderItem.staffTask?.filter(
+          y => y.serviceOption.id == x.id
+        ),
+        y => y.version
       ),
     })),
     x => x.latestStaffTask?.estStartedAt

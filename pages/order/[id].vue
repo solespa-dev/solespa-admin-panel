@@ -93,8 +93,8 @@ const { data, refresh } = useCachedGetFetch<OrderDTO>(
         for (let j = 0; j < order.orderItem[i].serviceOption.length; j++) {
           const id = order.orderItem[i].serviceOption[j].id;
           order.orderItem[i].serviceOption[j].latestStaffTask = _maxBy(
-            order.orderItem[i].staffTask,
-            y => y.version + (y.serviceOption.id == id ? 100 : 0)
+            order.orderItem[i].staffTask?.filter(x => x.serviceOption.id == id),
+            y => y.version
           );
         }
         order.orderItem[i].serviceOption = _orderBy(

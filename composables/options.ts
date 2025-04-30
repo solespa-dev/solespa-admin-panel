@@ -6,6 +6,7 @@ import type {
   PaymentMethodDTO,
   PromotionCodeDTO,
   RoleDTO,
+  ServiceCategoryDTO,
   ServiceDTO,
   StaffDTO,
   StaffWorkingHourGroupDTO,
@@ -23,6 +24,10 @@ export const usePaymentMethodOptions = (options?: OptionsOptions) =>
 
 export const useServiceOptions = (options?: OptionsOptions) =>
   useOptions<ServiceDTO[]>('service', options);
+
+export const useServiceCategoryOptions = (options?: OptionsOptions) =>
+  useOptions<ServiceCategoryDTO[]>('service-category', options);
+
 export const useCourierOptions = (options?: OptionsOptions) =>
   useOptions<CourierDTO[]>('courier', options);
 export const usePromotionCodeOptions = (options?: OptionsOptions) =>
@@ -80,7 +85,7 @@ export const staffAccessPermissionOptions = [
   { id: 0, optionName: 'Dashboard', path: 'dashboard' },
   { id: 1, optionName: 'Task', path: 'task' },
   { id: 11, optionName: 'Task Detail', path: 'task', param: 'id' },
-  { id: 2, optionName: 'Pending', path: 'pending' },
+  { id: 2, optionName: 'Order Planner', path: 'order-planner' },
   {
     id: 22,
     optionName: 'Touch Up Detail',

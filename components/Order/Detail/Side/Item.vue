@@ -74,6 +74,8 @@
           </div>
         </div>
       </template>
+
+      
       <StaffTaskCard :staffTaskId="opt?.latestStaffTask?.id!" />
     </CHDialog>
   </CHContainer>

@@ -78,6 +78,7 @@ useForm(
   .c-section {
     height: 100%;
     overflow: auto;
+    flex: 1;
     .section {
       display: flex;
       flex-direction: column;

@@ -46,7 +46,7 @@ definePageMeta({ layout: 'staff-portal' });
 
 const user = useUser();
 const dayjs = useDayjs();
-const isMonth = defineModel('isMonth', { type: Boolean, default: null });
+const isMonth = ref();
 
 const monthIndex = ref(dayjs().month());
 const monthStartDate = ref(dayjs().month(monthIndex.value).startOf('month'));
@@ -59,7 +59,6 @@ watch(
 );
 
 const { cKey, start, end } = useCalendar('staff-portal-task-history');
-
 
 const reg = useRefreshState('staff-task');
 

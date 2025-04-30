@@ -1,15 +1,20 @@
 <template>
   <CHCard class="c-pos-service">
-    <CHContainer class="c-service-body ma-0 pb-0" v-if="!_isEmpty(order.orderItem)" width-free>
+    <CHContainer
+      class="c-service-body ma-0 py-0"
+      v-if="!_isEmpty(order.orderItem)"
+      width-free
+    >
       <POSServiceItemIndex @confirm="handleChangeItemCategory" />
       <div class="c-service-option">
-        <CHContainer class="c-service-action py-0 pb-2" width-free>
+        <CHContainer class="c-service-action pb-2 pb-sm-3" width-free>
           <CHInputText
             class="flex-1"
             placeholder="Remark"
             v-model="targetOrderItem.remark"
             hide-details
             density="compact"
+            v-if="!hideRemark"
           />
           <div class="d-flex align-center justify-end gap-15">
             <div class="c-express pr-1">
@@ -38,7 +43,11 @@
                 <POSServiceOption max-height="90dvh" />
               </div>
             </CHDialog>
-            <v-menu :close-on-content-click="false" location="left center">
+            <v-menu
+              :close-on-content-click="false"
+              location="left center"
+              v-if="!hideSetting"
+            >
               <template #activator="{ props: activator }">
                 <v-btn v-bind="activator" size="32" icon flat variant="text">
                   <Icon
@@ -116,6 +125,8 @@ const props = defineProps({
   historyDate: String,
   disabledForward: Boolean,
   disabledBackward: Boolean,
+  hideRemark: Boolean,
+  hideSetting: Boolean,
 });
 const { data: itemCategoryOption } = useCachedGetFetch<ItemCategoryDTO[]>(
   '/item-category/options'

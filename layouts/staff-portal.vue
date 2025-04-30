@@ -50,28 +50,27 @@
           to="/staff-portal/dashboard"
           v-if="canAccessPage('/staff-portal/dashboard')"
         >
-          <v-icon>mdi-home</v-icon>
+          <Icon name="material-symbols:house-rounded" size="22"></Icon>
         </v-btn>
 
         <v-btn
           to="/staff-portal/task"
           v-if="canAccessPage('/staff-portal/task')"
         >
-          <v-icon>mdi-calendar-check</v-icon>
+          <Icon
+            name="material-symbols:assignment-outline-rounded"
+            size="22"
+          ></Icon>
         </v-btn>
 
         <v-btn
-          to="/staff-portal/pending"
-          v-if="canAccessPage('/staff-portal/pending')"
+          to="/staff-portal/order-planner"
+          v-if="canAccessPage('/staff-portal/order-planner')"
         >
-          <v-badge
-            color="error"
-            :content="totalQcByStaff ?? undefined"
-            offset-y="-5"
-            offset-x="-5"
-          >
-            <v-icon>mdi-file-document-alert</v-icon>
-          </v-badge>
+          <Icon
+            name="material-symbols:table-chart-view-outline-rounded"
+            size="22"
+          ></Icon>
         </v-btn>
 
         <v-btn to="/staff-portal/qc" v-if="isQCMaster">
@@ -81,7 +80,10 @@
             offset-y="-5"
             offset-x="-5"
           >
-            <v-icon>mdi-archive-check-outline</v-icon>
+            <Icon
+              name="material-symbols:list-alt-check-outline-rounded"
+              size="22"
+            ></Icon>
           </v-badge>
         </v-btn>
 
@@ -89,7 +91,7 @@
           to="/staff-portal/profile"
           v-if="canAccessPage('/staff-portal/profile')"
         >
-          <v-icon>mdi-account</v-icon>
+          <Icon name="material-symbols:person-outline-rounded" size="22"></Icon>
         </v-btn>
       </v-bottom-navigation>
     </div>

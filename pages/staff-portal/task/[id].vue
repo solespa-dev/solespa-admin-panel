@@ -97,15 +97,15 @@ const { data, refresh } = await useCachedGetFetch<StaffTaskDTO>(
 
 const expandService = ref(false);
 
-const order = computed(() => data?.value?.orderItem?.order);
-
 const serviceOption = computed(() => {
   return _orderBy(
     (data.value?.orderItem?.serviceOption ?? []).map(x => ({
       ...x,
       latestStaffTask: _maxBy(
-        data.value?.orderItem.staffTask,
-        y => y.version + (y.serviceOption.id == x.id ? 100 : 0)
+        data.value?.orderItem?.staffTask?.filter(
+          y => y.serviceOption.id == x.id
+        ),
+        y => y.version
       ),
     })),
     x => x.latestStaffTask?.estStartedAt

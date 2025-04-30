@@ -29,6 +29,7 @@
     </CHCard>
   </CHPage>
 </template>
+
 <script lang="ts" setup>
 useHead({ title: 'Setting' });
 

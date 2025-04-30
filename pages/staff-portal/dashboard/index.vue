@@ -285,6 +285,9 @@ const options = {
       },
     },
   },
-  plugins: { legend: { display: false } },
+  plugins: {
+    legend: { display: false },
+    datalabels: { display: false },
+  },
 };
 </script>

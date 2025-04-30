@@ -51,25 +51,45 @@ const props = defineProps({
 
 const dayjs = useDayjs();
 
+const weeklyCalendarInterval = useWeeklyCalendarIntervalConfig();
+
 const pKey = 'schedule-block-time';
 const { form, setForm, reset, isUpdate } = useForm<ScheduleBlockTimeDTO>(
   pKey,
   pKey,
-  {},
+  {
+    date: dayjs().format('YYYY-MM-DD'),
+    startedAt: dayjs()
+      .startOf('day')
+      .add(weeklyCalendarInterval.value.intervalStart, 'hour'),
+    endedAt: dayjs()
+      .startOf('day')
+      .add(weeklyCalendarInterval.value.intervalEnd, 'hour'),
+  },
   { preferences: { title: 'Block Time' } }
 );
 
 watch(
   () => props.defaultValue,
   x => {
+    console.log(x);
     if (x)
       setForm({
         ...x,
-        startedAt: dayjs().startOf('day'),
-        endedAt: dayjs().endOf('day'),
+        date: dayjs(x.date).format('YYYY-MM-DD'),
+        startedAt:
+          x?.estStartedAt ??
+          dayjs()
+            .startOf('day')
+            .add(weeklyCalendarInterval.value.intervalStart, 'hour'),
+        endedAt:
+          x?.estEndedAt ??
+          dayjs()
+            .startOf('day')
+            .add(weeklyCalendarInterval.value.intervalEnd, 'hour'),
       });
   },
-  { immediate: true }
+  { deep: true, immediate: true }
 );
 
 const startTime = computed({

@@ -126,22 +126,36 @@
                 Manual Reschedule
               </SettingProfileButton>
             </template>
-            <CHCardConfirmation
-              title="Confirm Reschedule "
-              @confirm="handleReschedule"
-            >
-              <div class="text-justify">
-                Are you sure you want to reschedule staff task? ({{
-                  branch?.name
-                }}) <b>This action cannot be undone</b>.
-              </div>
-            </CHCardConfirmation>
+            <CHCard>
+              <CHForm :pKey local @submit="handleReschedule" h-fit-content>
+                <v-col cols="12">
+                  <CHInputSelect
+                    v-model="rescheduleType"
+                    label="Mode"
+                    :options="[
+                      { id: 'thoroughly', optionName: 'Thoroughly' },
+                      { id: 'on-time', optionName: 'On Time' },
+                    ]"
+                    :return-object="false"
+                  />
+                </v-col>
+                <v-col>
+                  <CHInputText
+                    v-model="taskLockingPeriod"
+                    label="Task Locking Period"
+                    number
+                    suffix="days"
+                    :hint="`Tasks can only be reassigned if they are more than ${taskLockingPeriod} days away.`"
+                  />
+                </v-col>
+              </CHForm>
+            </CHCard>
           </CHDialog>
           <SettingProfileButton @click="$router.push('/staff-portal')">
             To Staff Portal
           </SettingProfileButton>
           <!-- <SettingProfileButton @click="handleReset">Reset</SettingProfileButton> -->
-          <div class="d-flex justify-center w-100 caption my-1">V 1.2.0</div>
+          <div class="d-flex justify-center w-100 caption my-1">V 1.3.0</div>
         </div>
       </CHCard>
     </v-fade-transition>
@@ -155,8 +169,29 @@ const branch = useBranchConfig();
 
 const stack = useStackState();
 
+const dayjs = useDayjs();
+
+const rescheduleType = ref('on-time');
+const taskLockingPeriod = ref(3);
+
+const { pKey } = useForm(
+  'manual reschedule',
+  {},
+  {},
+  {
+    preferences: {
+      title: 'Manual Reschedule',
+      titleWithoutPrefix: true,
+      button: { reset: { hide: true }, save: { text: 'Reschedule' } },
+    },
+  }
+);
+
 const handleReschedule = async () => {
-  await usePatchFetch(`/staff-task/reschedule/${branch.value?.id}/thoroughly`);
+  await usePatchFetch(
+    `/staff-task/reschedule/${branch.value?.id}/${rescheduleType.value}`,
+    { query: { taskLockingPeriod: taskLockingPeriod.value } }
+  );
   stack.pop();
 };
 

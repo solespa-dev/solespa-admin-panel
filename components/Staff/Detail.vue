@@ -30,32 +30,26 @@
             </div>
           </v-col>
 
-          <v-col cols="6" md="3">
-            <PersonInfo label="Date of Birth">
-              {{
-                $dayjs(data?.person?.dob).local().format('DD.MM.YYYY') ?? '-'
-              }}
-            </PersonInfo>
-          </v-col>
-          <v-col cols="6" md="3">
-            <PersonInfo label="Gender">
-              {{ data?.person?.gender ?? '-' }}
-            </PersonInfo>
-          </v-col>
-          <v-col cols="6" md="3">
-            <PersonInfo label="Contact">
-              {{ data?.person?.fullPhone ?? '-' }}
-            </PersonInfo>
-          </v-col>
-          <v-col cols="6" md="3">
-            <PersonInfo label="Email">
-              {{ data?.person?.email ?? '-' }}
-            </PersonInfo>
-          </v-col>
           <v-col cols="12">
-            <PersonInfo label="Address">
-              {{ data?.person?.address?.shortAddress ?? '-' }}
-            </PersonInfo>
+            <div class="d-flex flex-wrap w-100" style="gap: 48px">
+              <PersonInfo label="Date of Birth">
+                {{
+                  $dayjs(data?.person?.dob).local().format('DD.MM.YYYY') ?? '-'
+                }}
+              </PersonInfo>
+              <PersonInfo label="Gender">
+                {{ data?.person?.gender ?? '-' }}
+              </PersonInfo>
+              <PersonInfo label="Contact">
+                {{ data?.person?.fullPhone ?? '-' }}
+              </PersonInfo>
+              <PersonInfo label="Email">
+                {{ data?.person?.email ?? '-' }}
+              </PersonInfo>
+              <PersonInfo label="Address">
+                {{ data?.person?.address?.shortAddress ?? '-' }}
+              </PersonInfo>
+            </div>
           </v-col>
         </v-row>
       </CHContainer>

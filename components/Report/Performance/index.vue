@@ -211,6 +211,7 @@ const options = {
     y: { ticks: { callback: (value: any) => 'RM ' + value } },
   },
   maintainAspectRatio: false,
+  plugins: { datalabels: { display: false } },
 };
 
 const handleEdit = (item: PerformanceCommisionDTO) => {

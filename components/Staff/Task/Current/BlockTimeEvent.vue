@@ -21,7 +21,6 @@
         </div>
       </div>
     </template>
-
     <StaffTaskBlockTimeForm :defaultValue="{ ...event, staff: event.staff }" />
   </CHDialog>
 </template>

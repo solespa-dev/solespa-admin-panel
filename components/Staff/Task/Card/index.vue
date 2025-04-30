@@ -132,8 +132,10 @@ const serviceOption = computed(() => {
     (task.value?.orderItem?.serviceOption ?? []).map(x => ({
       ...x,
       latestStaffTask: _maxBy(
-        task.value?.orderItem.staffTask,
-        y => y.version + (y.serviceOption.id == x.id ? 100 : 0)
+        task.value?.orderItem.staffTask?.filter(
+          y => y.serviceOption.id == x.id
+        ),
+        y => y.version
       ),
     })),
     x => x.latestStaffTask?.estStartedAt

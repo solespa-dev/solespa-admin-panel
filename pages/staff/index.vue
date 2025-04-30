@@ -11,8 +11,8 @@
       @delete="handleDelete"
       @back="staffSelected = undefined"
     />
-    <CHCard class="c-card">
-      <div class="d-flex flex-column h-100 overflow hidden">
+    <CHCard v-if="!smAndDown || staffSelected == null" class="c-card">
+      <div class="d-flex flex-column h-100 overflow-hidden">
         <CHContainer width-free>
           <div class="mb-4 d-flex justify-space-between align-center">
             <h2 class="font-weight-semibold">Staff</h2>

@@ -19,6 +19,7 @@
     "@stealzone/shared": "workspace:^",
     "@vite-pwa/nuxt": "^1.0.0",
     "chart.js": "^4.4.8",
+    "chartjs-plugin-datalabels": "^2.2.0",
     "dayjs": "^1.11.13",
     "export-from-json": "^1.7.4",
     "export-to-csv": "^1.4.0",

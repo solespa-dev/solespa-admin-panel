@@ -254,35 +254,32 @@ const {
   watch: [tableStartDate, tableEndDate, branch],
 });
 
-const query = computed(() => ({
-  startDate: tableStartDate.value,
-  endDate: tableEndDate.value,
-}));
+const query = () => ({ startDate: startDate.value, endDate: endDate.value });
 
 const reg = useRefreshState('order');
 const { data: branchSale } = useCachedGetFetch<any[]>('payment/sale/branch', {
-  query: query.value,
-  watch: [reg.state],
+  query: query,
+  watch: [startDate, endDate, reg.state],
 });
 
 const { data: employeeSale } = useCachedGetFetch<any[]>(
   'payment/sale/employee',
-  { query: query.value, watch: [reg.state] }
+  { query: query, watch: [startDate, endDate, reg.state] }
 );
 
 const { data: serviceSale } = useCachedGetFetch<any[]>(
   'order-item/sale/service',
-  { query: query.value, watch: [reg.state] }
+  { query: query, watch: [startDate, endDate, reg.state] }
 );
 
 const { data: membershipSale } = useCachedGetFetch<any[]>(
   'payment/sale/membership',
-  { query: query.value, watch: [reg.state] }
+  { query: query, watch: [startDate, endDate, reg.state] }
 );
 
 const { data: paymentMethodSale } = useCachedGetFetch<any[]>(
   'payment/sale/payment-method',
-  { query: query.value, watch: [reg.state] }
+  { query: query, watch: [startDate, endDate, reg.state] }
 );
 
 const selCat = ref<string | null>('branch');
@@ -360,6 +357,7 @@ const options = computed(() => {
         : { x: { ticks: { callback: (value: any) => `RM ${value}` } } }),
     },
     maintainAspectRatio: false,
+    plugins: { datalabels: { display: false } },
   };
 });
 
@@ -396,7 +394,6 @@ const handleExport = async () => {
       },
     },
   });
-  console.log(orders);
 
   const data = (orders ?? [])?.map(x =>
     Object.fromEntries(

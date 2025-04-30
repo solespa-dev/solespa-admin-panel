@@ -104,6 +104,7 @@ const { cKey, events, backgroundEvents, start, end } = useCalendar(
   }
 );
 
+const reg = useRefreshState('staff-task');
 const blockTimeReg = useRefreshState('schedule-block-time');
 const { data: staffTask } = useCachedGetFetch<StaffTaskDTO[]>(`staff-task`, {
   query: () => ({
@@ -113,7 +114,7 @@ const { data: staffTask } = useCachedGetFetch<StaffTaskDTO[]>(`staff-task`, {
       end: end.value.format('YYYY-MM-DD'),
     },
   }),
-  watch: [blockTimeReg.state, staff, start, end],
+  watch: [reg.state, blockTimeReg.state, staff, start, end],
 });
 
 const { data: staffWorkingHour } = useCachedGetFetch<StaffWorkingHourDTO[]>(
@@ -141,18 +142,17 @@ const { data: leave } = useCachedGetFetch<StaffLeaveDTO[]>(
 );
 
 const isMobile = computed(() => width.value < 756);
-const switchFromLib = computed(() =>
-  _groupBy(
-    (leave.value ?? [])?.filter(
-      x => x.switchFrom && x.staff?.id == staff.value?.id
-    ),
-    x => dayjs(x.switchFrom).format('YYYY-MM-DD')
-  )
-);
 const leaveLib = computed(() =>
-  _groupBy(
-    (leave.value ?? [])?.filter(x => x.staff?.id == staff.value?.id),
-    x => dayjs(x.date).format('YYYY-MM-DD')
+  _orderBy(
+    (leave.value ?? [])?.filter(
+      x =>
+        (x.switchFrom
+          ? dayjs(x.switchFrom).isBetween(start.value, end.value)
+          : true) &&
+        dayjs(x.date).isBetween(start.value, end.value) &&
+        x.staff?.id == staff.value?.id
+    ),
+    x => x.type == 'Offday Switching'
   )
 );
 
@@ -165,53 +165,74 @@ const branchOffdayLib = computed(() => {
   return _keyBy(branchOffday.value, x => dayjs(x.date).format('YYYY-MM-DD'));
 });
 
-watch(
-  [staffWorkingHour, start],
-  ([staffWorkingHours]: [StaffWorkingHourDTO[] | null, Dayjs]) => {
-    const func = (
-      x: StaffWorkingHourDTO,
-      [id, date]: [number | string, Dayjs]
-    ): CalendarEvent | undefined => {
-      let start: Dayjs;
-      let end: Dayjs;
+watch([staffWorkingHour, start, leave], ([staffWorkingHours]) => {
+  const func = (
+    x: StaffWorkingHourDTO,
+    [id, date]: [number | string, Dayjs]
+  ): CalendarEvent | undefined => {
+    let start: Dayjs;
+    let end: Dayjs;
 
-      const dateString = date?.format('YYYY-MM-DD');
-      if (
-        branchOffdayLib.value[dateString] ||
-        switchFromLib.value[dateString] ||
-        (staff.value.offdays?.includes(date?.day()) &&
-          leaveLib.value[dateString] == undefined)
-      )
-        return undefined;
+    const dateString = date?.format('YYYY-MM-DD');
 
-      if (x.startedAt && x.endedAt) {
-        const startTime = x.startedAt?.split(':');
-        start = date.clone().hour(+startTime[0]).minute(+startTime[1]);
-        const endTime = x.endedAt?.split(':');
-        end = date.clone().hour(+endTime[0]).minute(+endTime[1]);
+    if (
+      branchOffdayLib.value[dateString] ||
+      staff.value.offdays?.includes(date?.day())
+    )
+      return undefined;
 
-        if (dayjs(end).diff(dayjs(start)) == 0) return undefined;
+    if (x.startedAt && x.endedAt) {
+      const startTime = x.startedAt?.split(':');
+      start = date.clone().hour(+startTime[0]).minute(+startTime[1]);
+      const endTime = x.endedAt?.split(':');
+      end = date.clone().hour(+endTime[0]).minute(+endTime[1]);
 
-        if (start && end) return { start, end };
-      }
-    };
+      if (dayjs(end).diff(dayjs(start)) == 0) return undefined;
 
-    backgroundEvents.value = [];
+      if (start && end) return { start, end };
+    }
+  };
 
-    for (const wh of staffWorkingHours ?? []) {
-      const dates = new Array(7).fill(0).map((_, i) => start.value.weekday(i));
+  backgroundEvents.value = [];
 
-      const dateSelected = (wh.days ?? []).map(
-        (i: { id?: number } | number) => {
-          return [wh.id, dates[+(i?.id ?? i) - 1]];
-        }
-      ) as [number | string, Dayjs][];
+  const dates = new Array(7).fill(0).map((_, i) => start.value.weekday(i));
+  for (const wh of staffWorkingHours ?? []) {
+    const dateSelected = (wh.days ?? []).map((i: { id?: number } | number) => {
+      return [wh.id, dates[+(i?.id ?? i) - 1]];
+    }) as [number | string, Dayjs][];
 
-      for (const ds of dateSelected) {
-        const value = func(wh, ds);
-        if (value) backgroundEvents.value.push(value);
-      }
+    for (const ds of dateSelected) {
+      const value = func(wh, ds);
+      if (value) backgroundEvents.value.push(value);
     }
   }
-);
+
+  for (const leave of leaveLib.value) {
+    console.log(leave);
+    console.log(backgroundEvents.value);
+    if (leave.type == 'Offday Switching') {
+      const from = backgroundEvents.value.filter(x =>
+        x.start.isSame(leave.date, 'day')
+      );
+
+      for (const f of from) {
+        backgroundEvents.value.push({
+          ...f,
+          start: dayjs(leave.switchFrom)
+            .hour(f.start.hour())
+            .minute(f.start.minute())
+            .second(f.start.second()),
+          end: dayjs(leave.switchFrom)
+            .hour(f.end.hour())
+            .minute(f.end.minute())
+            .second(f.end.second()),
+        });
+      }
+    }
+
+    backgroundEvents.value = backgroundEvents.value.filter(
+      x => !x.start.isSame(leave.date, 'day')
+    );
+  }
+});
 </script>

@@ -28,6 +28,7 @@
         label="Switch From"
         required
         :options="switchableOffdays"
+        :return-object="false"
       />
     </v-col>
 

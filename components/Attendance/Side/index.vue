@@ -9,11 +9,7 @@
         :staff="props.staff"
         :style="{ minHeight: smAndDown ? '100vh' : undefined }"
       />
-      <AttendanceSideLeave
-        v-else-if="tab == 1"
-        :staff="props.staff"
-        :style="{ minHeight: smAndDown ? '100vh' : undefined }"
-      />
+      <AttendanceSideLeave v-else-if="tab == 1" :staff="props.staff" />
     </div>
     <CHDialogButton v-if="tab == 0" text="Attendance" style="height: 60px">
       <AttendanceCheckInForm />
@@ -48,6 +44,7 @@ const tab = defineModel('tab', { default: 0 });
     width: 100%;
     display: flex;
     overflow: hidden;
+    flex-direction: column;
     @media screen and (min-width: $sm) {
       border-top-right-radius: unset;
     }
