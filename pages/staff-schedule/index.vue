@@ -28,7 +28,7 @@ const branch = useBranchConfig();
 
 const sectionTabIndex = ref(0);
 
-const { pKey } = usePage('schedule');
+const { pKey } = usePage({ key: 'schedule' });
 
 const { data: staffOptions } = await useWorkingHourStaffOptions({
   filter: () => ({ branch: { id: branch.value?.id } }),

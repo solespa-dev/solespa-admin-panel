@@ -65,7 +65,7 @@ useHead({ title: 'Pending List' });
 
 const { smAndDown } = useMediaQuery();
 
-const { pKey } = usePage('shipment');
+const { pKey } = usePage({ key: 'shipment' });
 
 const tabIndex = ref(0);
 </script>

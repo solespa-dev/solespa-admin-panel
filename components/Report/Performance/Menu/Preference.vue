@@ -9,7 +9,7 @@
       </v-list-item>
     </template>
     <CHCard>
-      <CHForm :pKey h-fit-content local @submit="handleSubmit">
+      <CHForm :ch-key="pKey" h-fit-content local @submit="handleSubmit">
         <CHInputText
           hideDetails
           v-model.number="form.penaltyLimit"
@@ -25,18 +25,13 @@
 const penaltyLimit = usePenaltyLimitConfig();
 
 const pKey = 'performance-reject-penalty-limit';
-const { form, setForm } = useForm<{ id?: number; penaltyLimit: number }>(
-  pKey,
-  pKey,
-  { penaltyLimit: penaltyLimit.value },
-  {
-    preferences: {
-      title: 'Setting',
-      titleWithoutPrefix: true,
-      success: { reset: false },
-    },
-  }
-);
+const { form, setForm } = useForm<{ id?: number; penaltyLimit: number }>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { penaltyLimit: penaltyLimit.value },
+  appearance: { header: { title: 'Setting', noTitlePrefix: true } },
+  afterSuccess: { reset: false },
+});
 
 const snackbar = useSnackbar();
 const stack = useStackState();

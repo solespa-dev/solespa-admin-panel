@@ -1,15 +1,15 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <template #footer-prepend>
         <div class="d-flex gap-8">
           <CHButtonConfirm
             v-if="form.id"
             @success="stack.pop"
             :deleteUrl="`payment-method/${form.id}`"
-            color="error"
-            text="Delete"
-            variant="tonal"
+            button="Delete"
+            button-color="error"
+            button-variant="tonal"
           />
         </div>
       </template>
@@ -39,12 +39,12 @@ const props = defineProps({ item: Object });
 const stack = useStackState();
 
 const pKey = 'payment-method';
-const { form, setForm, reset } = useForm<PaymentMethodDTO>(
-  pKey,
-  pKey,
-  { active: true },
-  { preferences: { title: 'Payment Method' } }
-);
+const { form, setForm, reset } = useForm<PaymentMethodDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { active: true },
+  appearance: { header: { title: 'Payment Method' } },
+});
 
 watch(
   () => props.item,

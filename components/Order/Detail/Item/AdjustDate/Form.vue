@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12" class="col">
         <OrderDetailItemAdjustDateDisplay
           :orderItemId="props.item?.id"
@@ -45,12 +45,12 @@ const stack = useStackState();
 const dayjs = useDayjs();
 
 const pKey = 'order-item/adjust-date';
-const { form, setForm, reset, isUpdate } = useForm<DateAdjustmentDTO>(
-  pKey,
-  pKey,
-  { date: dayjs().format('YYYY-MM-DD') },
-  { preferences: { title: 'Date Adjustment', titleWithoutPrefix: true } }
-);
+const { form, setForm, reset, isUpdate } = useForm<DateAdjustmentDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { date: dayjs().format('YYYY-MM-DD') },
+  appearance: { header: { title: 'Date Adjustment', noTitlePrefix: true } },
+});
 
 watch(
   () => props.item,

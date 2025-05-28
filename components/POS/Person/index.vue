@@ -1,6 +1,6 @@
 <template>
   <CHCard class="h-100 d-flex flex-column">
-    <CHContainer class="pb-0 pl-0">
+    <CHContainer class="pb-0 pl-2" width-free>
       <v-btn
         flat
         @click="handleBack"

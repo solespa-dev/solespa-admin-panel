@@ -1,14 +1,14 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <template #footer-prepend>
         <CHButtonConfirm
           v-if="form.id"
           @success="stack.pop"
           :deleteUrl="`courier/${form.id}`"
-          color="error"
-          text="Delete"
-          variant="tonal"
+          button="Delete"
+          button-color="error"
+          button-variant="tonal"
         />
       </template>
 
@@ -39,12 +39,12 @@ const props = defineProps({ item: Object });
 const stack = useStackState();
 
 const pKey = 'courier';
-const { form, setForm, reset } = useForm<CourierDTO>(
-  pKey,
-  pKey,
-  { active: true },
-  { preferences: { title: 'Shipment Type' } }
-);
+const { form, setForm, reset } = useForm<CourierDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { active: true },
+  appearance: { header: { title: 'Shipment Type' } },
+});
 
 watch(
   () => props.item,

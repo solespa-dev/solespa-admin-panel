@@ -61,12 +61,12 @@ const props = defineProps({ item: Object, shipmentId: Number });
 const dayjs = useDayjs();
 
 const pKey = 'shipment/send-message';
-const { form, setForm, reset, isUpdate } = useForm<ShipmentMessageDTO>(
-  pKey,
-  pKey,
-  { date: dayjs().format('YYYY-MM-DD') },
-  { preferences: { title: 'Lalamove Message', titleWithoutPrefix: true } }
-);
+const { form, setForm, reset, isUpdate } = useForm<ShipmentMessageDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { date: dayjs().format('YYYY-MM-DD') },
+  appearance: { header: { title: 'Lalamove Message', noTitlePrefix: true } },
+});
 
 watch(
   () => props.shipmentId,

@@ -33,10 +33,8 @@ const { smAndDown } = useMediaQuery();
 
 const branch = useBranchConfig();
 
-const { pKey } = usePage('shipment/shipped');
-const { data, refresh, search, page, limit } = useServerTable<ShipmentDTO>(
-  pKey,
-  pKey,
-  { limit: 30 }
-);
+const { pKey } = usePage({ key: 'shipment/shipped' });
+const { data, refresh, search, page, limit } = useTable<ShipmentDTO>(pKey, {
+  limit: 30,
+});
 </script>

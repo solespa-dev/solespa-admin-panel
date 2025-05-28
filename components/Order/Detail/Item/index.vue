@@ -72,6 +72,7 @@
               v-for="image in props.item?.imageBeforeKeys"
               style="min-width: 160px"
               class="rounded-lg overflow-hidden"
+              :key="image"
             >
               <CHObject :objectKey="image" hide-action/>
             </div>

@@ -1,15 +1,15 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <template #footer-prepend>
         <div class="d-flex align-center gap-8">
           <CHButtonConfirm
             v-if="form.id"
             @success="stack.pop"
             :deleteUrl="`customer/${form.id}`"
-            color="error"
-            text="Delete"
-            variant="tonal"
+            button="Delete"
+            button-color="error"
+            button-variant="tonal"
           />
 
           <CHDialog :disabled="form?.isMember" v-if="!hideMembership">
@@ -103,13 +103,13 @@ const props = defineProps({
 
 const stack = useStackState();
 
-const pKey = 'customer';
-const { form, setForm, reset, isUpdate } = useForm<CustomerDTO>(
-  `${pKey}-form`,
-  pKey,
-  { person: { address: {} } },
-  { preferences: { title: 'Customer' } }
-);
+const pKey = `form-customer-page`;
+const { form, setForm, reset, isUpdate } = useForm<CustomerDTO>({
+  key: pKey,
+  url: 'customer',
+  defaultValue: { person: { address: {} } },
+  appearance: { header: { title: 'Customer' } },
+});
 
 const emits = defineEmits(['delete']);
 
@@ -142,6 +142,7 @@ const handleConfirm = async form => {
 watch(
   () => props.item,
   x => {
+    console.log(x);
     if (x?.id) setForm(x);
     else reset();
   },

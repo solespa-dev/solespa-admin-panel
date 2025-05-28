@@ -76,7 +76,7 @@ useHead({ title: 'Promotion' });
 
 const { smAndDown } = useMediaQuery();
 
-const { pKey } = usePage('promotion');
+const { pKey } = usePage({ key: 'promotion' });
 
 const tabIndex = ref(0);
 </script>

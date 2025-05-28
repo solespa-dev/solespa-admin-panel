@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12">
         <div
           class="d-flex flex-column flex-md-row align-center align-md-start gap-12"
@@ -10,12 +10,12 @@
             v-if="!props.code"
           >
             <div class="text-body-1 font-weight-semibold">
-              Please send the QR Code
+              Please scan the QR Code
             </div>
             <CoreQRScanner
               @detect="handleDetect"
-              :height="smAndDown ? 200 : 280"
-              :width="smAndDown ? 200 : 280"
+              :height="smAndDown ? 240 : 320"
+              :width="smAndDown ? 240 : 320"
               v-model:paused="paused"
             />
           </div>
@@ -94,6 +94,7 @@
                     v-for="image in item?.imageBeforeKeys"
                     style="min-width: 80px"
                     class="rounded-lg overflow-hidden"
+                    :key="image"
                   >
                     <CHObject :objectKey="image" hide-action />
                   </div>
@@ -121,18 +122,14 @@ const { smAndDown } = useMediaQuery();
 const { orderItemConvertor } = useStatus();
 
 const pKey = 'order-pickup';
-const {} = useForm(
-  pKey,
-  pKey,
-  {},
-  {
-    preferences: {
-      title: 'Pickup Order',
-      titleWithoutPrefix: true,
-      button: { save: { hide: true }, reset: { hide: true } },
-    },
-  }
-);
+const {} = useForm({
+  key: pKey,
+  url: pKey,
+  appearance: {
+    header: { title: 'Pickup Order', noTitlePrefix: true },
+    footer: { button: { save: false, reset: false } },
+  },
+});
 
 const snackbar = useSnackbar();
 const handleDetect = async (x: any) => {

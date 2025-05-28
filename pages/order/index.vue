@@ -7,16 +7,7 @@
         </div>
       </CHContainer>
       <CHContainer class="flex-1 h-100 overflow-auto" width-free>
-        <CHTable
-          v-model:limit="limit"
-          v-model:page="page"
-          v-model:sort-by="sortBy"
-          v-model:search="search"
-          :items="data?.items"
-          :totalItems="data?.totalItems"
-          :headers
-          @click:row="handleView"
-        >
+        <CHTable @click:row="handleView">
           <template #[TableColumnType.TABLE_CHIP]="{ item }">
             <OrderChip :status="item"></OrderChip>
           </template>
@@ -42,57 +33,52 @@ const router = useRouter();
 const handleView = (x: OrderDTO) => {
   router.push(`/order/${x.id}`);
 };
-const branch = useBranchConfig();
 
 const { smAndDown } = useMediaQuery();
 
 const _page = useState('page-order', () => 1);
 
-const { pKey } = usePage('order');
-const { data, refresh, search, page, limit, sortBy, headers } = useServerTable(
-  pKey,
-  pKey,
-  {
-    columns: [
-      {
-        title: 'Status',
-        value: 'status',
-        priority: 100,
-        type: TableColumnType.TABLE_CHIP,
-      },
-      {
-        title: 'No',
-        value: 'no',
-        priority: 90,
-        type: TableColumnType.STRONG_VALUE,
-      },
-      {
-        title: 'Order Date',
-        value: 'createdAt',
-        priority: 80,
-        type: TableColumnType.DATETIME,
-        minWidth: '150px',
-      },
-      { title: 'QTY', value: 'quantity', priority: 70, maxWidth: '60px' },
-      {
-        title: 'Customer',
-        value: 'customer',
-        sortByName: 'name',
-        priority: 60,
-        type: TableColumnType.OTHER,
-        minWidth: '200px',
-      },
-      {
-        title: 'Amount',
-        value: 'amount',
-        priority: 50,
-        type: TableColumnType.PRICE,
-      },
-      { title: 'Payment Method', value: 'paymentMethod', priority: 40 },
-    ],
-    hideColumns: ['phone', 'name', 'soldBy'],
-  }
-);
+const { pKey } = usePage({ key: 'order' });
+const { page } = useTable(pKey, {
+  columns: [
+    {
+      title: 'Status',
+      value: 'status',
+      priority: 100,
+      type: TableColumnType.TABLE_CHIP,
+    },
+    {
+      title: 'No',
+      value: 'no',
+      priority: 90,
+      type: TableColumnType.STRONG_VALUE,
+    },
+    {
+      title: 'Order Date',
+      value: 'createdAt',
+      priority: 80,
+      type: TableColumnType.DATETIME,
+      minWidth: '150px',
+    },
+    { title: 'QTY', value: 'quantity', priority: 70, maxWidth: '60px' },
+    {
+      title: 'Customer',
+      value: 'customer',
+      sortByName: 'name',
+      priority: 60,
+      type: TableColumnType.OTHER,
+      minWidth: '200px',
+    },
+    {
+      title: 'Amount',
+      value: 'amount',
+      priority: 50,
+      type: TableColumnType.PRICE,
+    },
+    { title: 'Payment Method', value: 'paymentMethod', priority: 40 },
+  ],
+  hideColumns: ['phone', 'name', 'soldBy'],
+});
 
 watch(_page, x => (page.value = x), { immediate: true, once: true });
 watch(page, x => (_page.value = x));

@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12" class="col">
         <CHInputText
           v-model="form.expressFee1"
@@ -32,12 +32,12 @@ const { data: expressFees } = useCachedGetFetch<ConfigurationExpressFeeDTO>(
 const { expressPrices } = useSharedState();
 
 const pKey = 'configuration/express-price/update';
-const { form, setForm } = useForm<ConfigurationExpressFeeDTO>(
-  pKey,
-  pKey,
-  {},
-  { preferences: { mode: 'update', title: 'Express Fee' } }
-);
+const { form, setForm } = useForm<ConfigurationExpressFeeDTO>({
+  key: pKey,
+  url: pKey,
+  mode: 'update',
+  appearance: { header: { title: 'Express Fee' } },
+});
 
 watch(
   expressPrices,

@@ -2,7 +2,10 @@
   <div class="d-flex flex-column h-100" style="overflow: hidden">
     <CHContainer class="d-flex flex-column gap-10 pb-0" v-if="!smAndDown">
       <div class="d-flex align-center justify-space-between w-100">
-        <h3 class="font-weight-semibold">Pending Touch Up</h3>
+        <div class="d-flex gap-10 align-center">
+          <h3 class="font-weight-semibold">Pending Touch Up</h3>
+          <div class="text-caption">(Total: {{ data?.totalItems }})</div>
+        </div>
         <CHButton color="success" size="small" @click="refresh" icon>
           <Icon name="material-symbols:refresh-rounded" size="18"></Icon>
         </CHButton>
@@ -40,10 +43,8 @@ const { smAndDown } = useMediaQuery();
 
 const branch = useBranchConfig();
 
-const { pKey } = usePage('staff-task/ready-to-touch-up');
-const { data, refresh, search, page, limit } = useServerTable<StaffTaskDTO>(
-  pKey,
-  pKey,
-  { limit: -1 }
-);
+const { pKey } = usePage({ key: 'staff-task/ready-to-touch-up' });
+const { data, refresh, search, page, limit } = useTable<StaffTaskDTO>(pKey, {
+  limit: -1,
+});
 </script>

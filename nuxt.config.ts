@@ -49,6 +49,7 @@ export default defineNuxtConfig({
           primary: '#1b44ad',
           primaryLight: '#e3e8f6',
           warning: '#b38f07',
+          lavender: '#683cc2',
         },
       },
     },

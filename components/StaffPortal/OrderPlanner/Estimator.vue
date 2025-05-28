@@ -7,6 +7,7 @@
       hide-setting
       class="flex-1"
       style="border-radius: 0px !important"
+      hideEstimator
     />
     <v-divider></v-divider>
 

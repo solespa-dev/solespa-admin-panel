@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey class="c-form" @submit="logout" hFitContent>
+    <CHForm :ch-key="pKey" class="c-form" @submit="logout" hFitContent>
       <div class="h-100">
         <!-- <div class="d-flex flex-column align-center mt-6 mb-12">
           <div class="title-1">Change your password</div>
@@ -71,16 +71,12 @@ const props = defineProps({ item: Object, fixedFields: [Object, String] });
 const { logout } = useAuth();
 
 const pKey = 'staff/change-password';
-const { form } = useForm<ChangePasswordDTO & { id?: number }>(
-  pKey,
-  pKey,
-  {},
-  {
-    preferences: {
-      mode: 'update',
-      title: 'Change your password',
-      titleWithoutPrefix: true,
-    },
-  }
-);
+const { form } = useForm<ChangePasswordDTO & { id?: number }>({
+  key: pKey,
+  url: pKey,
+  mode: 'update',
+  appearance: {
+    header: { title: 'Change your password', noTitlePrefix: true },
+  },
+});
 </script>

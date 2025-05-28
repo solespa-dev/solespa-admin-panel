@@ -1,6 +1,6 @@
 <template>
   <div class="c-login">
-    <v-form @submit.prevent="submit" class="login">
+    <v-form @submit.prevent="submit({ onSuccess })" class="login">
       <div class="c-logo">
         <v-img src="/logo-black.png" width="100%" height="100%"></v-img>
       </div>
@@ -54,29 +54,23 @@ const config = useRuntimeConfig();
 const dailyLoginDate = useCookie('daily-login-date');
 const dayjs = useDayjs();
 
-const { pKey, form, submit } = useForm<SignInDTO & { id?: any }>(
-  (config.public.signInPath as string) ?? 'admin/sign-in',
-  (config.public.signInPath as string) ?? 'admin/sign-in',
-  { username: '', password: '' },
-  {
-    handlers: {
-      onSuccess: x => {
-        accessToken.value = x?.accessToken?.token;
-        objectAccessToken.value = x?.objectAccessToken?.token;
-        dailyLoginDate.value = dayjs().format('YYYY-MM-DD');
-        if (props.noRedirect) return;
-        dialogReSignIn.value = false;
-        navigateTo('/');
-      },
+const onSuccess = x => {
+  accessToken.value = x?.accessToken?.token;
+  objectAccessToken.value = x?.objectAccessToken?.token;
+  dailyLoginDate.value = dayjs().format('YYYY-MM-DD');
+  if (props.noRedirect) return;
+  dialogReSignIn.value = false;
+  navigateTo('/');
+};
+
+const { form, submit } = useForm<SignInDTO & { id?: any }>({
+  url: (config.public.signInPath as string) ?? 'admin/sign-in',
+  defaultValue: { username: '', password: '' },
+  afterSuccess: {
+    snackbar: {
+      message: 'Sign in successfully',
+      options: { color: 'success' },
     },
-    preferences: {
-      success: {
-        snackbar: {
-          message: 'Sign in successfully',
-          options: { color: 'success' },
-        },
-      },
-    },
-  }
-);
+  },
+});
 </script>

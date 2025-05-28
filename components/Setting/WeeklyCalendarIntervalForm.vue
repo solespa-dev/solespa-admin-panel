@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey local @submit="handleUpdate" h-fit-content>
+    <CHForm :ch-key="pKey" local @submit="handleUpdate" h-fit-content>
       <v-col cols="12" class="col">
         <CHInputText
           v-model.number="form.intervalStart"
@@ -43,12 +43,12 @@ const weeklyCalendarInterval = useWeeklyCalendarIntervalConfig();
 const stack = useStackState();
 
 const pKey = 'weekly-calendar-interval';
-const { form, setForm } = useForm<WeeklyCalendarIntervalDTO>(
-  pKey,
-  pKey,
-  {},
-  { preferences: { title: 'Weekly Calendar Interval', mode: 'update' } }
-);
+const { form, setForm } = useForm<WeeklyCalendarIntervalDTO>({
+  key: pKey,
+  url: pKey,
+  mode: 'update',
+  appearance: { header: { title: 'Weekly Calendar Interval' } },
+});
 
 watch(weeklyCalendarInterval, x => setForm(x), { immediate: true });
 

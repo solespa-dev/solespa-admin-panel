@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12" class="col">
         <CHInputText
           v-model="form.value"
@@ -18,12 +18,12 @@ import type { ConfigurationQCIntervalDTO } from '@stealzone/shared';
 const { qcInterval } = useSharedState();
 
 const pKey = 'configuration/qc-interval/update';
-const { form, setForm } = useForm<ConfigurationQCIntervalDTO>(
-  pKey,
-  pKey,
-  {},
-  { preferences: { mode: 'update', title: 'QC Interval' } }
-);
+const { form, setForm } = useForm<ConfigurationQCIntervalDTO>({
+  key: pKey,
+  url: pKey,
+  appearance: { header: { title: 'QC Interval' } },
+  mode: 'update',
+});
 
 watch(
   qcInterval,

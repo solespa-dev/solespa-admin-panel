@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content @success="logout">
+    <CHForm :ch-key="pKey" h-fit-content @success="logout">
       <v-col cols="12">
         <CHInputText
           v-model="form.newPassword"
@@ -29,10 +29,10 @@ import type { ChangePasswordDTO } from '@stealzone/shared';
 const { logout } = useAuth();
 
 const pKey = 'staff/profile';
-const { form } = useForm<ChangePasswordDTO & { id?: number }>(
-  pKey,
-  pKey,
-  {},
-  { preferences: { mode: 'update', title: 'Your Password' } }
-);
+const { form } = useForm<ChangePasswordDTO & { id?: number }>({
+  key: pKey,
+  url: pKey,
+  mode: 'update',
+  appearance: { header: { title: 'Your Password' } },
+});
 </script>

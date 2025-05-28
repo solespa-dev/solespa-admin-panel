@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12" class="col">
         <CHInputSelect
           v-model="form.staff"
@@ -34,9 +34,9 @@
           v-if="form.id"
           @success="stack.pop"
           :deleteUrl="`schedule-block-time/${form.id}`"
-          color="error"
-          text="Delete"
-          variant="tonal"
+          button="Delete"
+          button-color="error"
+          button-variant="tonal"
         />
       </template>
     </CHForm>
@@ -54,10 +54,10 @@ const dayjs = useDayjs();
 const weeklyCalendarInterval = useWeeklyCalendarIntervalConfig();
 
 const pKey = 'schedule-block-time';
-const { form, setForm, reset, isUpdate } = useForm<ScheduleBlockTimeDTO>(
-  pKey,
-  pKey,
-  {
+const { form, setForm, reset, isUpdate } = useForm<ScheduleBlockTimeDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: {
     date: dayjs().format('YYYY-MM-DD'),
     startedAt: dayjs()
       .startOf('day')
@@ -66,8 +66,8 @@ const { form, setForm, reset, isUpdate } = useForm<ScheduleBlockTimeDTO>(
       .startOf('day')
       .add(weeklyCalendarInterval.value.intervalEnd, 'hour'),
   },
-  { preferences: { title: 'Block Time' } }
-);
+  appearance: { header: { title: 'Block Time' } },
+});
 
 watch(
   () => props.defaultValue,

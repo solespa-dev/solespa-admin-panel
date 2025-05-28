@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey>
+    <CHForm :ch-key="pKey">
       <v-col cols="12">
         <div class="c-application">
           <div
@@ -100,16 +100,12 @@ watch(
 );
 
 const pKey = 'application-manage';
-useForm(
-  pKey,
-  pKey,
-  {},
-  {
-    preferences: {
-      title: 'Leave Application',
-      titleWithoutPrefix: true,
-      hideFooter: true,
-    },
-  }
-);
+useForm({
+  key: pKey,
+  url: pKey,
+  appearance: {
+    header: { title: 'Leave Application', noTitlePrefix: true },
+    footer: false,
+  },
+});
 </script>

@@ -15,9 +15,9 @@
         label="Quality Check"
         description="Approve / Reject"
       >
-        <CHDialogButton text="Check" width="1000">
+        <CHDialog button="Check" width="1000">
           <PendingListReadyCard :item="props.item" />
-        </CHDialogButton>
+        </CHDialog>
       </OrderDetailBaseActionBar>
 
       <OrderDetailItemRemark

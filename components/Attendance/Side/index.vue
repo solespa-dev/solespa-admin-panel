@@ -11,9 +11,9 @@
       />
       <AttendanceSideLeave v-else-if="tab == 1" :staff="props.staff" />
     </div>
-    <CHDialogButton v-if="tab == 0" text="Attendance" style="height: 60px">
+    <CHDialog v-if="tab == 0" button="Attendance" button-style="height: 60px">
       <AttendanceCheckInForm />
-    </CHDialogButton>
+    </CHDialog>
     <AttendanceSideLeaveIndicatorCard v-else-if="tab == 1" />
   </div>
 </template>

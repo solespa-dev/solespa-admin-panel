@@ -21,9 +21,9 @@
                 </div>
                 <CoreChip v-if="data?.isMember">Member</CoreChip>
               </div>
-              <CHDialogButton text="Edit" width="800">
+              <CHDialog button="Edit" width="800">
                 <CustomerForm :item="data" allowDelete hideMembership />
-              </CHDialogButton>
+              </CHDialog>
             </div>
           </v-col>
 

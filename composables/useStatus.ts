@@ -31,6 +31,15 @@ const orderItemLib: Record<OrderItemStatus, StatusValue> = {
   [OrderItemStatus.PENDING_SHIPPING]: { value: 'Pending Ship', type: 'teal' },
 };
 
+const orderItemStatusOptions = [
+  { id: OrderItemStatus.PENDING, optionName: 'Pending' },
+  { id: OrderItemStatus.IN_PROGRESS, optionName: 'In Progress' },
+  { id: OrderItemStatus.TOUCH_UP, optionName: 'Touch Up' },
+  { id: OrderItemStatus.PENDING_QC, optionName: 'Ready For QC' },
+  { id: OrderItemStatus.PENDING_PICKUP, optionName: 'Pending Collection' },
+  { id: OrderItemStatus.PENDING_SHIPPING, optionName: 'Pending Ship' },
+];
+
 const orderLib: Record<OrderStatus, StatusValue> = {
   [OrderStatus.PENDING]: { value: 'Pending', type: 'pending' },
   [OrderStatus.IN_PROGRESS]: { value: 'In Progress', type: 'warning' },
@@ -51,5 +60,6 @@ export default () => {
     staffTaskConvertor: statusBuilder<StaffTaskStatus>(staffTasklib),
     orderItemConvertor: statusBuilder<OrderItemStatus>(orderItemLib),
     orderConvertor: statusBuilder<OrderStatus>(orderLib),
+    orderItemStatusOptions,
   };
 };

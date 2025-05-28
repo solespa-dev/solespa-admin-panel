@@ -82,7 +82,7 @@ const showCalendar = ref(false);
 const tab = ref(0);
 const editDate = ref();
 
-const { pKey } = usePage('staff-attendance', {});
+const { pKey } = usePage({ key: 'staff-attendance' });
 const { cKey, events, isMonth, start } = useCalendar('attendance-calendar', {
   isMonth: true,
   hideSwitcher: true,

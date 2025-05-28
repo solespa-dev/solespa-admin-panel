@@ -7,14 +7,13 @@
     v-model:loading="loading"
   >
     <template #optional-picker="{ addFiles }">
-      <CHDialog width="320" v-if="value?.length < imageLimit" :disabled>
+      <CHDialog width="360" v-if="value?.length < imageLimit" :disabled>
         <template #activator="{ props: activator }">
           <CHButton v-bind="activator">Camera</CHButton>
         </template>
         <CoreCamera
           @capture="x => addFiles(toFile(x))"
           :disabled="value.length > imageLimit"
-          :lastImagePreview="lastImagePreview"
         />
       </CHDialog>
     </template>
@@ -28,12 +27,10 @@ const props = defineProps({
   hideDisplay: Boolean,
   disabled: Boolean,
   size: { default: 160 },
+  imageLimit:{type: Number, default: 14},
 });
-const imageLimit = 14;
 const value = defineModel({ default: [] });
 const loading = defineModel('loading', { default: false });
-
-const lastImagePreview = ref('');
 
 const toFile = (blob: Blob) => {
   const name = Date.now();

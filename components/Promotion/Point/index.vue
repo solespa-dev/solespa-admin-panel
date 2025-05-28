@@ -10,9 +10,9 @@
             {{ active ? 'Active' : 'Inactive' }}
           </CoreChip>
         </div>
-        <CHDialogButton text="Edit" width="1200">
+        <CHDialog button="Edit" width="1200">
           <PromotionPointForm />
-        </CHDialogButton>
+        </CHDialog>
       </div>
     </CHContainer>
 
@@ -41,7 +41,9 @@ const { data, refresh } = useCachedGetFetch<PromotionPointDTO[]>(key, {
 
 const active = await useConfigFetch('loyalty-stamp-active', true);
 
-const { setForm } = useForm<UpsertPromotionPointDTO>('promotion-point');
+const { setForm } = useForm<UpsertPromotionPointDTO>({
+  key: 'promotion-point',
+});
 
 watch(
   data,

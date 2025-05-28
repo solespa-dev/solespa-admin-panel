@@ -49,7 +49,6 @@
 
 <script lang="ts" setup>
 import type { StaffTaskDTO } from '@stealzone/shared';
-import exportFromJSON from 'export-from-json';
 const props = defineProps({
   staffName: String,
   month: String,
@@ -65,6 +64,8 @@ const penaltyReject = ref(false);
 const dayjs = useDayjs();
 
 const loading = ref(false);
+
+const { exportCSV } = useCSV();
 
 const handleExport = async () => {
   loading.value = true;
@@ -92,10 +93,9 @@ const handleExport = async () => {
         };
       });
 
-      const fileName = `${props.staffName}-${props.month}-task-commission`;
-      const exportType = exportFromJSON.types.csv;
+      const filename = `${props.staffName}-${props.month}-task-commission`;
 
-      exportFromJSON({ data, fileName, exportType });
+      exportCSV(data, { filename });
 
       resolve(null);
     });
@@ -124,10 +124,9 @@ const handleExport = async () => {
         };
       });
 
-      const fileName = `${props.staffName}-${props.month}-early-commission`;
-      const exportType = exportFromJSON.types.csv;
+      const filename = `${props.staffName}-${props.month}-early-commission`;
 
-      exportFromJSON({ data, fileName, exportType });
+      exportCSV(data, { filename });
 
       resolve(null);
     });

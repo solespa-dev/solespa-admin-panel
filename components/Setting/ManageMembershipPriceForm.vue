@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12" class="col">
         <CHInputDuration
           v-model.number="form.value"
@@ -21,12 +21,12 @@ const { membershipPrice } = useSharedState();
 
 const pKey = 'configuration/membership-price/update';
 
-const { form, setForm } = useForm<ConfigurationMembershipPriceDTO>(
-  pKey,
-  pKey,
-  {},
-  { preferences: { mode: 'update', title: 'Membership Price' } }
-);
+const { form, setForm } = useForm<ConfigurationMembershipPriceDTO>({
+  key: pKey,
+  url: pKey,
+  appearance: { header: { title: 'Membership Price' } },
+  mode: 'update',
+});
 
 watch(
   membershipPrice,

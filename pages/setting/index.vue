@@ -35,7 +35,7 @@ useHead({ title: 'Setting' });
 
 const { smAndDown } = useMediaQuery();
 
-const { pKey } = usePage('setting', {});
+const { pKey } = usePage({ key: 'setting' });
 </script>
 
 <style lang="scss">

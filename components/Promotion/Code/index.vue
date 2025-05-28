@@ -3,9 +3,9 @@
     <div :class="['d-flex align-center gap-10 my-4', { 'mt-0': smAndDown }]">
       <CHInputSearch v-model="search" hide-details class="w-100" />
 
-      <CHDialogButton text="Create" width="600">
+      <CHDialog button="Create" width="600">
         <PromotionCodeForm />
-      </CHDialogButton>
+      </CHDialog>
     </div>
     <div class="h-100 d-flex flex-column gap-10 overflow-auto pb-6">
       <div v-for="(promotion, i) in data?.items" class="c-bar">
@@ -22,9 +22,8 @@ import type { PromotionCodeDTO } from '@stealzone/shared';
 
 const { smAndDown } = useMediaQuery();
 
-const { pKey } = usePage('promotion-code');
-const { data, refresh, search, page, limit } = useServerTable<PromotionCodeDTO>(
-  pKey,
+const { pKey } = usePage({ key: 'promotion-code' });
+const { data, refresh, search, page, limit } = useTable<PromotionCodeDTO>(
   pKey,
   { limit: 30 }
 );

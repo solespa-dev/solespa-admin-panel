@@ -40,15 +40,15 @@
                   style="min-width: 140px"
                   class="rounded-lg overflow-hidden"
                 >
-                  <CHObject :objectKey="image" hide-action/>
+                  <CHObject :objectKey="image" hide-action />
                 </div>
               </div>
-              <div v-if="!_isEmpty(item?.image)" class="mt-1 d-flex gap-10">
+              <div v-if="!_isEmpty(item?.imageKeys)" class="mt-1 d-flex gap-10 text-body-2">
                 <div>
                   <v-icon size="16">mdi-camera-outline</v-icon>
                   by:
                 </div>
-                {{ props.item?.photoPIC?.name }}
+                {{ item?.photoPIC?.name }}
               </div>
               <div
                 class="d-flex justify-end mt-2"

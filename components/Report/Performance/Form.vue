@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12" sm="6" class="col">
         <CHInputText
           v-model.number="form.rangeFrom"
@@ -44,9 +44,9 @@
             v-if="form.id"
             @success="stack.pop"
             :deleteUrl="`performance-commision/${form.id}`"
-            color="error"
-            text="Delete"
-            variant="tonal"
+            button="Delete"
+            button-color="error"
+            button-variant="tonal"
           />
         </div>
       </template>
@@ -60,10 +60,10 @@ const props = defineProps({ pKey: { type: String, required: true } });
 
 const stack = useStackState();
 
-const { form } = useForm<PerformanceCommisionDTO>(
-  props.pKey,
-  props.pKey,
-  { rangeFrom: 0, rangeTo: 100 },
-  { preferences: { title: 'Performance Grading' } }
-);
+const { form } = useForm<PerformanceCommisionDTO>({
+  key: props.pKey,
+  url: props.pKey,
+  defaultValue: { rangeFrom: 0, rangeTo: 100 },
+  appearance: { header: { title: 'Performance Grading' } },
+});
 </script>

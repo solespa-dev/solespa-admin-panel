@@ -30,7 +30,7 @@
 <script lang="ts" setup>
 useHead({ title: 'Report' });
 
-const { pKey } = usePage('report');
+const { pKey } = usePage({ key: 'report' });
 
 const sectionTabIndex = ref(0);
 </script>

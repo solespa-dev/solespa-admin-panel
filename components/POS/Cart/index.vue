@@ -1,7 +1,7 @@
 <template>
   <div :class="['c-cart', { 'without-border-radius': props.existingOrder }]">
     <CHContainer
-      :class="[{ 'px-0': props.existingOrder }]"
+      :class="['pb-1', { 'px-0': props.existingOrder }]"
       v-if="!existingOrder"
     >
       <div class="d-flex justify-space-between">
@@ -23,7 +23,7 @@
           >
             <v-icon size="20"> mdi-swap-horizontal-bold </v-icon>
           </v-btn>
-          <v-btn
+          <!-- <v-btn
             size="28"
             icon
             flat
@@ -34,11 +34,13 @@
             <v-icon size="20">
               mdi-arrow-{{ expand ? 'expand' : 'collapse' }}-horizontal
             </v-icon>
-          </v-btn>
+          </v-btn> -->
         </div>
       </div>
     </CHContainer>
-    <CHContainer :class="['c-cart-body pt-0', { 'px-0': props.existingOrder }]">
+    <CHContainer
+      :class="['c-cart-body pt-2 mb-1', { 'px-0': props.existingOrder }]"
+    >
       <POSCartItem
         v-for="(item, i) in orderItemFormProcessed"
         v-bind="{ item, index: i, expand }"
@@ -178,7 +180,6 @@ $padding-x: 30px;
     gap: 30px;
     height: 100%;
     overflow: auto;
-    margin-bottom: 30px;
 
     .service,
     .c-membership {

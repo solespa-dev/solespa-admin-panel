@@ -58,14 +58,8 @@
         :receiptSent="receiptSent"
         :orderDetail="orderReceivedDetail"
       />
-      <POSShipment
-        class="mt-2"
-        v-if="!showMobileCart && ![12, 11, 2, 3].includes(index)"
-        v-model:courier="order.shipment.courier"
-        v-model:address="order.shipment.address"
-        @changeAddress="index = 12"
-        :order
-      />
+      <!-- this is a special tag, you can check the payment page if u remove this -->
+      <div></div>
       <POSPaymentDetail
         :order="order"
         :purchaseMethod="order.payment?.paymentMethod?.method"
@@ -74,6 +68,14 @@
       />
       <div v-if="index === 2 || isMobile">
         <CHCard class="mt-2" v-if="!showMobileCart && isMobile">
+          <POSShipment
+            class="mt-2"
+            v-if="!showMobileCart && ![12, 11, 3].includes(index)"
+            v-model:courier="order.shipment.courier"
+            v-model:address="order.shipment.address"
+            @changeAddress="index = 12"
+            :order
+          />
           <CHContainer class="d-flex justify-space-between py-4 px-5">
             <div class="title-3">Total</div>
             <div class="title-3">{{ toPriceString(total) }}</div>
@@ -91,10 +93,10 @@
               class="w-100"
               v-if="index === 2"
               :disabled="disabled"
-              :text="continueButtonText"
+              :button="continueButtonText"
+              button-style="height: 54px; border-radius: 150px; width: 100%"
               title="Confirm Checkout"
               @confirm.once="handleSubmit"
-              style="height: 54px; border-radius: 150px; width: 100%"
             >
             </CHButtonConfirm>
             <CHButton
@@ -128,14 +130,24 @@
     </div>
     <template #right-sub-page v-if="![11, 12].includes(index) && !isMobile">
       <div :class="['pos-sidebar', { 'expand-body': expandBody }]">
-        <POSCart :order="order" v-model:expand="expandBody" />
+        <CHCard class="flex-1 d-flex flex-column">
+          <POSShipment
+            class="mt-2"
+            v-if="!showMobileCart && ![12, 11, 3].includes(index)"
+            v-model:courier="order.shipment.courier"
+            v-model:address="order.shipment.address"
+            @changeAddress="index = 12"
+            :order
+          />
+          <POSCart :order="order" v-model:expand="expandBody" />
+        </CHCard>
         <CHButtonConfirm
           v-if="index === 2"
           :disabled="disabled"
-          :text="continueButtonText"
+          :button="continueButtonText"
+          button-style="height: 60px; border-radius: 150px"
           title="Confirm Checkout"
           @confirm.once="handleSubmit"
-          style="height: 60px; border-radius: 150px"
         >
           <div class="text-justify">
             Are you sure you want to checkout this order?
@@ -180,7 +192,7 @@ useHead({ title: 'POS' });
 const expandBody = ref(false);
 const showMobileCart = ref(false);
 
-const { pKey } = usePage('point-of-sale');
+const { pKey } = usePage({ key: 'point-of-sale' });
 
 const branch = useBranchConfig();
 

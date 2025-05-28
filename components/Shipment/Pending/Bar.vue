@@ -34,13 +34,13 @@
               v-model="courierCompany"
               density="comfortable"
             />
-            <CHDialogButton
-              icon="mdi-message-fast-outline"
-              text="Message"
-              style="height: 48px"
+            <CHDialog
+              button="Message"
+              button-icon="mdi-message-fast-outline"
+              button-style="height: 48px"
             >
               <ShipmentPendingMessageForm :shipment-id="props.shipment?.id" />
-            </CHDialogButton>
+            </CHDialog>
           </div>
           <div class="d-flex gap-8 align-center">
             <CHInputText
@@ -72,7 +72,7 @@
           <CHButtonConfirm
             :disabled="_isEmpty(trackingNo) || _isEmpty(courierCompany)"
             icon="mdi-package-check"
-            text="Update"
+            button="Update"
             title="Confirm Tracking No."
             @confirm="handleUpdateTrackingNo"
           >

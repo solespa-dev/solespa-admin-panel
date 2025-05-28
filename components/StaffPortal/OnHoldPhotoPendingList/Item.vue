@@ -114,13 +114,14 @@ const snakbar = useSnackbar();
 const stack = useStackState();
 
 const handleUpload = async () => {
-  console.log(imageKeys.value);
+  
   if (imageKeys?.value.length <= 0) return;
 
   await usePatchFetch(`/on-hold/image/${props.onHold?.id}`, {
     body: { imageKeys: imageKeys.value },
     onSuccess: () => {
       snakbar.success('Image uploaded, thanks!');
+      imageKeys.value = [];
       stack.pop();
     },
   });

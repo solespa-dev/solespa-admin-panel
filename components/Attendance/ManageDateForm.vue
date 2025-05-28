@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content v-if="attendance">
+    <CHForm :ch-key="pKey" h-fit-content v-if="attendance">
       <v-col cols="12" sm="4">
         <CHDraggableDropzone
           fliud
@@ -96,7 +96,7 @@
         />
       </template>
     </CHForm>
-    <CHForm :pKey="pKeyLeave" h-fit-content style="min-height: 360px" v-else>
+    <CHForm :ch-key="pKeyLeave" h-fit-content style="min-height: 360px" v-else>
       <v-col cols="12" sm="4">
         <div class="title-3 mb-2 d-flex justify-center">Annual Leave</div>
         <div class="d-flex flex-column gap-10 align-center">
@@ -165,20 +165,29 @@ const disabledOffday = ref(false);
 const isBranchOffday = ref(props.offday != undefined);
 
 const pKey = 'staff-attendance';
-const { form, setTitle, setForm, setUrl } = useForm<UpdateStaffAttendanceDTO>(
-  pKey,
-  pKey,
-  {},
-  { preferences: { titleWithoutPrefix: true, mode: 'update' } }
-);
+const { form, setForm } = useForm<UpdateStaffAttendanceDTO>({
+  url: { update: `/staff-attendance/update/${toDateString(props.item?.date)}` },
+  key: pKey,
+  appearance: {
+    header: () => ({
+      title: toDateString(props.item?.date),
+      noTitlePrefix: true,
+    }),
+  },
+  mode: 'update',
+});
 
 const pKeyLeave = 'manage-leave';
-const { setTitle: setLeaveTitle } = useForm(
-  pKeyLeave,
-  pKeyLeave,
-  {},
-  { preferences: { titleWithoutPrefix: true, hideFooter: true } }
-);
+useForm({
+  key: pKeyLeave,
+  appearance: {
+    header: () => ({
+      title: toDateString(props.item?.date),
+      noTitlePrefix: true,
+    }),
+    footer: false,
+  },
+});
 
 const handleToAttend = (v: { from: string; event: { staff: StaffDTO } }) => {
   console.log(v.from);
@@ -217,8 +226,6 @@ const handleToAbsent = (v: { from: string; event: { staff: StaffDTO } }) => {
 watch(
   () => props.item,
   x => {
-    setTitle(toDateString(x?.date));
-    setLeaveTitle(toDateString(x?.date));
     const attendedList = [];
     const lateList = [];
     const absentList = [];
@@ -228,7 +235,6 @@ watch(
       else if (y?.isAbsent) absentList.push(y);
     }
     setForm({ attendedList, lateList, absentList });
-    setUrl({ update: `/staff-attendance/update/${toDateString(x?.date)}` });
   },
   { immediate: true }
 );

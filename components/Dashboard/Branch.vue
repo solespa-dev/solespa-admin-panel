@@ -4,7 +4,7 @@
       <div class="subtitle-1">{{ props.branch?.name }}</div>
       <div class="title-2">{{ number }}</div>
     </div>
-    <div class="c-list" v-if="props.status == 'progress'">
+    <!-- <div class="c-list" v-if="props.status == 'progress'">
       <div class="list-body">
         <div v-for="[id, task] in Object.entries(staffTaskGroupByStaff)">
           <div class="title-3 mb-2">{{ task[0]?.staff?.name }}</div>
@@ -22,15 +22,44 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
     <!-- <div class="c-list" v-else-if="props.status == 'pending'">
         <DashboardOrderBar v-for="order in data" :order="order" :type="type" />
       </div> -->
+
+    <div class="c-list" v-if="props.status == 'progress'">
+      <DashboardCategory
+        :items="_dashboardInProgress"
+        v-model="selectedCategory"
+      />
+      <CoreDateGrouper
+        :items="_dashboardInProgressFiltered"
+        group-by="date"
+        label="In Progress Task Scheduled On:"
+        bgColor="rgb(239, 237, 238)"
+      >
+        <template v-slot="{ item }">
+          <DashboardOrderItemBar :orderItem="item" :type="type" />
+        </template>
+      </CoreDateGrouper>
+    </div>
+    <div class="c-list" v-else-if="props.status == 'pending-tu'">
+      <CoreDateGrouper
+        :items="_dashboardPendingTUFiltered"
+        group-by="date"
+        label="Ready Touch-up On:"
+        bgColor="rgb(239, 237, 238)"
+      >
+        <template v-slot="{ item }">
+          <DashboardOrderItemBar :orderItem="item" :type="type" />
+        </template>
+      </CoreDateGrouper>
+    </div>
     <div class="c-list" v-else-if="props.status == 'ready-to-qc'">
       <CoreDateGrouper
-        :items="data"
-        group-by="lastTouchedUpAt"
-        label="Ready For QC:"
+        :items="_dashboardPendingQCFiltered"
+        group-by="date"
+        label="Ready QC On:"
         bgColor="rgb(239, 237, 238)"
       >
         <template v-slot="{ item }">
@@ -40,9 +69,9 @@
     </div>
     <div class="c-list" v-else-if="props.status == 'pending-collection'">
       <CoreDateGrouper
-        :items="data"
-        group-by="readyForCollectAt"
-        label="Ready For Collect:"
+        :items="_dashboardPendingCollectionFiltered"
+        group-by="date"
+        label="Ready Collection On:"
         bgColor="rgb(239, 237, 238)"
       >
         <template v-slot="{ item }">
@@ -52,10 +81,14 @@
     </div>
 
     <div class="c-list" v-else>
+      <DashboardCategory
+        :items="_dashboardPending"
+        v-model="selectedCategory"
+      />
       <CoreDateGrouper
-        :items="data"
-        group-by="estimatedStartDate"
-        label="Est. Start At:"
+        :items="_dashboardPendingFiltered"
+        group-by="date"
+        label="Scheduled On:"
         bgColor="rgb(239, 237, 238)"
       >
         <template v-slot="{ item }">
@@ -95,7 +128,7 @@
   }
   .c-list {
     flex: 1;
-    overflow: hidden;
+    overflow: auto;
     display: flex;
     flex-direction: column;
     .list-body {
@@ -105,34 +138,103 @@
 }
 </style>
 <script setup lang="ts">
+type OrderItems = {
+  id: number;
+  no: string;
+  serviceIds?: number[];
+  date: Date;
+  branchId: number;
+}[];
+
 const props = defineProps({
   branch: Object,
   status: { type: String, default: 'pending' },
+  dashboardPending: { type: Array as PropType<OrderItems | null>, default: [] },
+  dashboardInProgress: {
+    type: Array as PropType<OrderItems | null>,
+    default: [],
+  },
+  dashboardPendingTU: {
+    type: Array as PropType<OrderItems | null>,
+    default: [],
+  },
+  dashboardPendingQC: {
+    type: Array as PropType<OrderItems | null>,
+    default: [],
+  },
+  dashboardPendingCollection: {
+    type: Array as PropType<OrderItems | null>,
+    default: [],
+  },
 });
 
-const reg = useRefreshState(['order-item', 'staff-task']);
-const path = computed(() => {
-  if (props.status == 'progress')
-    return `/staff-task/branch/${props.branch?.id}/in-progress`;
-  if (props.status == 'pending-collection')
-    return `/order/branch/${props.branch?.id}/pending-collection`;
-  return `/order-item/branch/${props.branch?.id}/${props.status}`;
-});
-const { data, refresh } = useCachedGetFetch(() => path.value, {
-  watch: [reg.state, path],
-});
+const selectedCategory = ref<number[]>([]);
+
+const _dashboardPending = computed(() =>
+  props.dashboardPending?.filter(x => x.branchId == props.branch?.id)
+);
+const _dashboardInProgress = computed(() =>
+  props.dashboardInProgress?.filter(x => x.branchId == props.branch?.id)
+);
+const _dashboardPendingTU = computed(() =>
+  props.dashboardPendingTU?.filter(x => x.branchId == props.branch?.id)
+);
+const _dashboardPendingQC = computed(() =>
+  props.dashboardPendingQC?.filter(x => x.branchId == props.branch?.id)
+);
+const _dashboardPendingCollection = computed(() =>
+  props.dashboardPendingCollection?.filter(x => x.branchId == props.branch?.id)
+);
+
+const _dashboardPendingFiltered = computed(() =>
+  props.dashboardPending?.filter(x =>
+    _isEmpty(selectedCategory.value)
+      ? true
+      : x.serviceIds?.some(y => selectedCategory.value.includes(y))
+  )
+);
+const _dashboardInProgressFiltered = computed(() =>
+  props.dashboardInProgress?.filter(x =>
+    _isEmpty(selectedCategory.value)
+      ? true
+      : x.serviceIds?.some(y => selectedCategory.value.includes(y))
+  )
+);
+const _dashboardPendingTUFiltered = computed(() =>
+  props.dashboardPendingTU?.filter(x =>
+    _isEmpty(selectedCategory.value)
+      ? true
+      : x.serviceIds?.some(y => selectedCategory.value.includes(y))
+  )
+);
+const _dashboardPendingQCFiltered = computed(() =>
+  props.dashboardPendingQC?.filter(x =>
+    _isEmpty(selectedCategory.value)
+      ? true
+      : x.serviceIds?.some(y => selectedCategory.value.includes(y))
+  )
+);
+const _dashboardPendingCollectionFiltered = computed(() =>
+  props.dashboardPendingCollection?.filter(x =>
+    _isEmpty(selectedCategory.value)
+      ? true
+      : x.serviceIds?.some(y => selectedCategory.value.includes(y))
+  )
+);
 
 const type = computed(() => {
-  if (props.status == 'pending') return 'error';
+  if (props.status == 'pending') return 'grey';
   if (props.status == 'progress') return 'warning';
+  if (props.status == 'pending-tu') return 'info';
   if (props.status == 'ready-to-qc') return 'primary';
 });
 
-const staffTaskGroupByStaff = computed(() => {
-  return props.status == 'progress'
-    ? _groupBy(data.value, x => x?.staff?.id)
-    : {};
+const number = computed(() => {
+  if (props.status == 'pending') return _dashboardPending.value?.length;
+  if (props.status == 'progress') return _dashboardInProgress.value?.length;
+  if (props.status == 'pending-tu') return _dashboardPendingTU.value?.length;
+  if (props.status == 'ready-to-qc') return _dashboardPendingQC.value?.length;
+  if (props.status == 'pending-collection')
+    return _dashboardPendingCollection.value?.length;
 });
-
-const number = computed(() => data.value?.length ?? '-');
 </script>

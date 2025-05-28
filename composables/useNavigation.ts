@@ -38,6 +38,11 @@ export default function () {
         icon: 'material-symbols:delivery-truck-speed-outline-rounded',
       },
       {
+        name: 'Rack',
+        path: '/rack',
+        icon: 'material-symbols:shelves-outline-rounded',
+      },
+      {
         name: 'Customer',
         path: '/customer',
         icon: 'material-symbols:group-search-outline-rounded',

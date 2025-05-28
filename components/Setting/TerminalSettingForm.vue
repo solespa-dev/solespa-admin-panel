@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey local @submit="handleUpdate" h-fit-content>
+    <CHForm :ch-key="pKey" local @submit="handleUpdate" h-fit-content>
       <v-col cols="12" class="col">
         <CHInputText
           v-model.trim="form.terminalIP"
@@ -37,12 +37,12 @@ const terminalSetting = useTerminalConfig();
 const stack = useStackState();
 
 const pKey = 'terminal-setting';
-const { form, setForm, reset } = useForm<TerminalSettingDTO>(
-  pKey,
-  pKey,
-  {},
-  { preferences: { title: 'Terminal Settings', mode: 'update' } }
-);
+const { form, setForm, reset } = useForm<TerminalSettingDTO>({
+  key: pKey,
+  url: pKey,
+  mode: 'update',
+  appearance: { header: { title: 'Terminal Settings' } },
+});
 
 watch(terminalSetting, x => setForm(x), { immediate: true });
 

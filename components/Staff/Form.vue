@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey title="Staff" :handleSubmit>
+    <CHForm :ch-key="pKey" title="Staff" :handleSubmit>
       <v-col cols="12" sm="3" class="col">
         <CHInputText v-model="form.name" label="Staff Name" required />
       </v-col>
@@ -156,9 +156,9 @@
             v-if="form.id"
             @success="stack.pop"
             :deleteUrl="`staff/${form.id}`"
-            color="error"
-            text="Delete"
-            variant="tonal"
+            button="Delete"
+            button-color="error"
+            button-variant="tonal"
           />
           <v-divider vertical class="ml-4"></v-divider>
           <CHInputSwitch
@@ -188,12 +188,12 @@ const emits = defineEmits(['delete']);
 const stack = useStackState();
 
 const pKey = 'staff';
-const { form, setForm, reset, isUpdate } = useForm<StaffDTO>(
-  pKey,
-  pKey,
-  { active: true, person: { address: {} }, offdays: [] },
-  { preferences: { title: 'Staff' } }
-);
+const { form, setForm, reset, isUpdate } = useForm<StaffDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { active: true, person: { address: {} }, offdays: [] },
+  appearance: { header: { title: 'Staff' } },
+});
 
 watch(
   () => props.item,

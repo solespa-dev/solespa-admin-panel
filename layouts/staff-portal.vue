@@ -1,5 +1,5 @@
 <template>
-  <v-layout :class="['c-layout', { 'c-layout-dense': dense }]">
+  <v-layout :class="['c-layout-phone', { 'c-layout-dense': dense }]">
     <CHDialog>
       <template #activator="{ props: activator }">
         <v-fab
@@ -42,7 +42,7 @@
       </div>
       <v-bottom-navigation
         bg-color="primary"
-        class="bottom-bar"
+        class="bottom-bar-phone"
         height="72"
         grow
       >
@@ -147,7 +147,7 @@ const { data: onholdPhoneTotal } = useCachedGetFetch<number>(
 body {
   background-color: $grey-color;
 }
-.c-layout {
+.c-layout-phone {
   position: relative;
   &::after {
     content: '';
@@ -178,7 +178,7 @@ body {
     }
   }
 }
-.bottom-bar {
+.bottom-bar-phone {
   // border-top-left-radius: $primary-border-radius !important;
   border-radius: $primary-border-radius !important;
   margin: 10px;

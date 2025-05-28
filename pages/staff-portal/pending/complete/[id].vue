@@ -59,6 +59,7 @@
           v-for="image in orderItem?.imageBeforeKeys"
           style="min-width: 180px"
           class="rounded-lg overflow-hidden"
+          :key="image"
         >
           <CHObject :objectKey="image" hide-action />
         </div>

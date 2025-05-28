@@ -1,6 +1,11 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content @error="handleError" @success="handleSuccess">
+    <CHForm
+      :ch-key="pKey"
+      h-fit-content
+      @error="handleError"
+      @success="handleSuccess"
+    >
       <v-col cols="12" class="col">
         <CHInputText v-model="form.email" label="Email" required />
       </v-col>
@@ -25,12 +30,11 @@ const loading = ref(false);
 const stack = useStackState();
 
 const pKey = 'staff-attendance/sign';
-const { form, setForm, reset, isUpdate } = useForm<CheckInDTO>(
-  pKey,
-  pKey,
-  {},
-  { preferences: { title: 'Check In' } }
-);
+const { form } = useForm<CheckInDTO>({
+  key: pKey,
+  url: pKey,
+  appearance: { header: { title: 'Check In' } },
+});
 
 // const handleSubmit = async (model, func, func2, reset) => {
 //   loading.value = true;

@@ -2,7 +2,6 @@
   <qrcode-stream
     @detect="handleDetect"
     :style="{ height: `${props.height}px`, width: `${props.width}px` }"
-    :paused="paused"
   />
 </template>
 
@@ -14,6 +13,6 @@ const props = defineProps({ height: { default: 320 }, width: { default: 320 } })
 const emits = defineEmits(["detect"]);
 const handleDetect = (x) => {
   if (_isArray(x) && !_isEmpty(x)) emits("detect", x[0].rawValue);
-  paused.value = true;
+  // paused.value = true;
 };
 </script>

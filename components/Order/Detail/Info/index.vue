@@ -66,7 +66,7 @@ const props = defineProps({
     gap: 20px;
     .c-identity {
       display: flex;
-      gap: 2px 20px;
+      gap: 2px 10px;
       align-items: center;
       flex-wrap: wrap;
     }

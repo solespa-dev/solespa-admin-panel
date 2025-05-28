@@ -27,7 +27,7 @@ import { Chart } from 'vue-chartjs';
 const dayjs = useDayjs();
 
 const from = ref(
-  dayjs().subtract(3, 'month').startOf('month').format('YYYY-MM-DD')
+  dayjs().subtract(1, 'month').startOf('month').format('YYYY-MM-DD')
 );
 const serviceCategory = ref();
 

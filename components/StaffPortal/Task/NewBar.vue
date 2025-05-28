@@ -1,6 +1,6 @@
 <template>
   <CHContainer
-    :class="['c-task-bar']"
+    :class="['c-task-bar pt-b']"
     v-ripple="!disabled"
     @click="
       disabled
@@ -9,9 +9,18 @@
     "
   >
     <div class="c-header">
+      <div class="c-image">
+        <CHObject
+          v-if="!_isEmpty(props.task?.mainImageKeys)"
+          :objectKey="props.task?.mainImageKeys![0]!"
+          hide-action
+        />
+      </div>
       <div class="d-flex flex-column">
         <div class="d-flex gap-8 align-center">
-          <div class="title-2">{{ props.task?.itemNo }}</div>
+          <div class="text-body-1 font-weight-bold">
+            {{ props.task?.itemNo }}
+          </div>
           <Icon
             v-if="props.task?.isExpress"
             name="fluent:flash-32-filled"
@@ -25,31 +34,29 @@
             name="material-symbols:mark-unread-chat-alt-rounded"
           />
         </div>
-        <div class="body-1">{{ props.task?.serviceName }}</div>
-      </div>
-      <div
-        class="d-flex flex-column gap-5 mb-1 align-end"
-        style="max-width: 50%"
-      >
-        <div class="d-flex gap-5">
-          <CoreChip :type="status.type">{{ status.value }}</CoreChip>
+        <div class="text-body-2">{{ props.task?.serviceName }}</div>
+        <div class="text-caption rack-text">
+          {{ props.task?.rackName ?? 'Off Rack' }}
         </div>
       </div>
     </div>
-    <div class="d-flex justify-space-between align-end gap-5">
-      <!-- <StaffTaskTag :task :orderItem="props.task?.orderItem" /> -->
-      <div class="body-1" style="text-align: end">
+
+    <div class="d-flex align-center w-100 justify-space-between">
+      <CoreChip :type="status.type" class="px-3 text-caption">
+        {{ status.value }}
+      </CoreChip>
+      <div class="text-caption text-disabled">
         {{ $dayjs(props.task?.estStartedAt).format('hh:mm a') }} -
         {{ $dayjs(props.task?.estEndedAt).format('hh:mm a') }}
-        <span style="white-space: nowrap"
-          >({{
+        <span style="white-space: nowrap">
+          ({{
             $dayjs(props.task?.estEndedAt).diff(
               props.task?.estStartedAt,
               'minute'
             )
           }}
-          mins)</span
-        >
+          mins)
+        </span>
       </div>
     </div>
   </CHContainer>
@@ -68,7 +75,7 @@ const status = computed(() => staffTaskConvertor(props.task?.status));
 
 <style lang="scss" scoped>
 .c-task-bar {
-  border-bottom: 1px solid $grey-color;
+  border-bottom: 1px solid $grey-color !important;
   padding-bottom: 15px;
   padding-top: 15px;
   &:last-child {
@@ -76,8 +83,8 @@ const status = computed(() => staffTaskConvertor(props.task?.status));
   }
   .c-header {
     display: flex;
-    justify-content: space-between;
     margin-bottom: 5px;
+    gap: 15px;
   }
 }
 
@@ -86,5 +93,24 @@ const status = computed(() => staffTaskConvertor(props.task?.status));
   border-radius: 150%;
   width: 12px;
   height: 12px;
+}
+.c-image {
+  min-height: 80px;
+  min-width: 80px;
+  border-radius: $secondary-border-radius;
+  overflow: hidden;
+}
+.rack-text {
+  position: relative;
+  padding-left: 8px;
+  margin-top: 2px;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background-color: $primary-color;
+  }
 }
 </style>

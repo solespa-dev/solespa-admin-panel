@@ -10,28 +10,28 @@
       </CHContainer>
     </div>
     <CHContainer class="mb-2 d-flex justify-end gap-10">
-      <CHDialogButton
-        text="History"
+      <CHDialog
         width="800"
         :disabled="_isEmpty(data)"
-        variant="outlined"
-        color="info"
+        button="History"
+        button-variant="outlined"
+        button-color="info"
       >
         <CHCard>
-          <CHForm :pKey>
+          <CHForm :ch-key="pKey">
             <v-col cols="12" class="py-0">
               <AttendanceSideLeaveBar :applications="groupedApplication[1]" />
             </v-col>
           </CHForm>
         </CHCard>
-      </CHDialogButton>
-      <CHDialogButton text="Manage" width="800" :disabled="_isEmpty(data)">
+      </CHDialog>
+      <CHDialog button="Manage" width="800" :disabled="_isEmpty(data)">
         <AttendanceSideLeaveForm
           :items="
             data?.filter(x => x.approvedAt == null && x.rejectedAt == null)
           "
         />
-      </CHDialogButton>
+      </CHDialog>
     </CHContainer>
   </div>
 </template>
@@ -53,18 +53,14 @@ const groupedApplication = computed(() =>
 );
 
 const pKey = 'application-history';
-useForm(
-  pKey,
-  pKey,
-  {},
-  {
-    preferences: {
-      title: 'Application History',
-      titleWithoutPrefix: true,
-      hideFooter: true,
-    },
-  }
-);
+useForm({
+  key: pKey,
+  url: pKey,
+  appearance: {
+    header: { title: 'Application History', noTitlePrefix: true },
+    footer: false,
+  },
+});
 </script>
 
 <style lang="scss" scoped>

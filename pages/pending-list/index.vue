@@ -71,5 +71,5 @@ const { smAndDown } = useMediaQuery();
 
 const tabIndex = ref(0);
 
-const { pKey } = usePage('pending-list');
+const { pKey } = usePage({ key: 'pending-list' });
 </script>

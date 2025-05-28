@@ -46,24 +46,14 @@
     >
       <ReportPerformanceCommision class="flex-fill" />
       <div class="h-100 pb-4" style="min-height: 540px">
-        <CHTable
-          v-model:limit="limit"
-          v-model:page="page"
-          v-model:search="search"
-          v-model:sortBy="sortBy"
-          :items="performanceCommission?.items"
-          :totalItems="performanceCommission?.totalItems"
-          :headers
-          :appearance
-          @click:row="handleEdit"
-        >
+        <CHTable :ch-key="pKey" @click:row="handleEdit">
           <template #top-prepend>
             <h3>Grading</h3>
           </template>
           <template #top-append>
-            <CHDialogButton v-model="subPage" text="New">
+            <CHDialog v-model="subPage" button="New">
               <ReportPerformanceForm :pKey />
-            </CHDialogButton>
+            </CHDialog>
           </template>
           <template #[TableColumnType.TABLE_CHIP]="{ item }">
             <OrderChip :status="item"></OrderChip>
@@ -131,18 +121,9 @@ const { data: performanceTotalService } = useCachedGetFetch(
   { query: () => query.value, watch: [query] }
 );
 
-const { subPage, pKey } = usePage('performance-commision');
-const { setForm } = useForm(pKey);
-const {
-  data: performanceCommission,
-  refresh,
-  search,
-  page,
-  limit,
-  headers,
-  appearance,
-  sortBy,
-} = useServerTable<PerformanceCommisionDTO>(pKey, pKey, {
+const { subPage, pKey } = usePage({ key: 'performance-commision' });
+const { setForm } = useForm({ key: pKey });
+useTable<PerformanceCommisionDTO>(pKey, {
   limit: -1,
   appearance: { hideSearch: true },
   columns: [
@@ -162,6 +143,7 @@ const {
     },
   ],
   hideColumns: ['rangeFrom', 'rangeTo'],
+  key: pKey,
 });
 
 const data = computed(() => {

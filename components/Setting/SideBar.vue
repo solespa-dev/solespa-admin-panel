@@ -127,7 +127,12 @@
               </SettingProfileButton>
             </template>
             <CHCard>
-              <CHForm :pKey local @submit="handleReschedule" h-fit-content>
+              <CHForm
+                :pKey="key"
+                local
+                @submit="handleReschedule"
+                h-fit-content
+              >
                 <v-col cols="12">
                   <CHInputSelect
                     v-model="rescheduleType"
@@ -155,7 +160,7 @@
             To Staff Portal
           </SettingProfileButton>
           <!-- <SettingProfileButton @click="handleReset">Reset</SettingProfileButton> -->
-          <div class="d-flex justify-center w-100 caption my-1">V 1.3.0</div>
+          <div class="d-flex justify-center w-100 caption my-1">V 1.4.8</div>
         </div>
       </CHCard>
     </v-fade-transition>
@@ -174,18 +179,13 @@ const dayjs = useDayjs();
 const rescheduleType = ref('on-time');
 const taskLockingPeriod = ref(3);
 
-const { pKey } = useForm(
-  'manual reschedule',
-  {},
-  {},
-  {
-    preferences: {
-      title: 'Manual Reschedule',
-      titleWithoutPrefix: true,
-      button: { reset: { hide: true }, save: { text: 'Reschedule' } },
-    },
-  }
-);
+const { key } = useForm({
+  key: 'manual reschedule',
+  appearance: {
+    header: { title: 'Manual Reschedule', noTitlePrefix: true },
+    footer: { button: { reset: false, save: 'Reschedule' } },
+  },
+});
 
 const handleReschedule = async () => {
   await usePatchFetch(

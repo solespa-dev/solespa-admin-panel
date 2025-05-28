@@ -5,13 +5,15 @@
     :style="{ 'background-color': props.color }"
   >
     <div class="tab-body">
-      <div class="d-flex justify-space-between w-100">
-        <div><slot name="icon"></slot></div>
-        <div class="title-1 mt-6" style="line-height: 110%">
+      <div class="d-flex justify-space-between w-100 align-center mb-2">
+        <slot name="icon"></slot>
+        <h3 class="font-weight-semibold">
           <slot name="number"></slot>
-        </div>
+        </h3>
       </div>
-      <div class="subtitle-2">{{ props.title }}</div>
+      <div class="font-weight-semibold text-body-2">
+        {{ props.title }}
+      </div>
     </div>
   </div>
 </template>
@@ -19,7 +21,7 @@
 .c-tab {
   border-radius: $primary-border-radius;
   border-radius: $primary-border-radius;
-  padding: 12px 24px;
+  padding: 15px 20px;
   transition: 0.15s all;
   min-width: 90%;
   scroll-snap-align: center;

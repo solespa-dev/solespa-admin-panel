@@ -29,21 +29,41 @@
               </div>
             </div>
           </div>
-          <div class="d-flex gap-10" v-if="!smAndDown">
-            <CHDialog width="800">
-              <template #activator="{ props }">
-                <v-btn icon flat v-bind="props" color="white">
+          <div class="d-flex align-center gap-5">
+            <CHDialog>
+              <template #activator="{ props: activator }">
+                <v-btn
+                  v-bind="activator"
+                  icon
+                  flat
+                  color="primary"
+                  variant="text"
+                >
                   <Icon
-                    name="material-symbols:qr-code-scanner-rounded"
+                    name="material-symbols:shelves-outline-rounded"
+                    class="text-white"
                     size="24"
                   ></Icon>
                 </v-btn>
               </template>
-              <OrderPickupCard />
+              <StaffPortalRackManager></StaffPortalRackManager>
             </CHDialog>
-            <v-btn icon flat @click="handleLogout" color="white">
-              <Icon name="material-symbols:logout-rounded" size="24" />
-            </v-btn>
+            <div class="d-flex gap-10" v-if="!smAndDown">
+              <CHDialog width="800">
+                <template #activator="{ props }">
+                  <v-btn icon flat v-bind="props" color="white">
+                    <Icon
+                      name="material-symbols:qr-code-scanner-rounded"
+                      size="24"
+                    ></Icon>
+                  </v-btn>
+                </template>
+                <OrderPickupCard />
+              </CHDialog>
+              <v-btn icon flat @click="handleLogout" color="white">
+                <Icon name="material-symbols:logout-rounded" size="24" />
+              </v-btn>
+            </div>
           </div>
         </div>
       </v-app-bar>

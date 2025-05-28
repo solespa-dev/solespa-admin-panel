@@ -81,10 +81,12 @@ const toReadable = (minutes: number) => {
 const timer = ref(toReadable(dayjs().diff(props.task?.startedAt, 'minutes')));
 const interval = ref();
 
+const countdown = () => {
+  timer.value = toReadable(dayjs().diff(props.task?.startedAt, 'minutes'));
+};
+
 onBeforeMount(() => {
-  interval.value = setInterval(() => {
-    timer.value = toReadable(dayjs().diff(props.task?.startedAt, 'minutes'));
-  }, 1000);
+  interval.value = setInterval(countdown, 1000);
 });
 
 onBeforeUnmount(() => {

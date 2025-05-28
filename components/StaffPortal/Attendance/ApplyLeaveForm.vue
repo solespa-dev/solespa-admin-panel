@@ -1,5 +1,5 @@
 <template>
-  <CHForm :pKey h-fit-content @success="reset()">
+  <CHForm :ch-key="pKey" h-fit-content @success="reset()">
     <v-col cols="12" class="col">
       <CHInputSelect
         :disabled="isUpdate"
@@ -42,9 +42,9 @@
           v-if="form.id"
           @success="stack.pop"
           :deleteUrl="`staff-leave/${form.id}`"
-          color="error"
-          text="Delete"
-          variant="tonal"
+          button="Delete"
+          button-color="error"
+          button-variant="tonal"
         />
       </div>
     </template>
@@ -80,18 +80,15 @@ const { data: switchableOffdays } = useCachedGetFetch(
 const dayjs = useDayjs();
 
 const pKey = 'staff-leave/staff-portal';
-const { form, setForm, reset, isUpdate } = useForm<StaffLeaveDTO>(
-  pKey,
-  pKey,
-  { date: dayjs().format('YYYY-MM-DD') },
-  {
-    preferences: {
-      title: 'Leave Application',
-      titleWithoutPrefix: true,
-      button: { save: { text: 'Save & Apply' }, reset: { hide: true } },
-    },
-  }
-);
+const { form, setForm, reset, isUpdate } = useForm<StaffLeaveDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { date: dayjs().format('YYYY-MM-DD') },
+  appearance: {
+    header: { title: 'Leave Application', noTitlePrefix: true },
+    footer: { button: { save: 'Save & Apply', reset: false } },
+  },
+});
 
 watch(
   () => props.item,

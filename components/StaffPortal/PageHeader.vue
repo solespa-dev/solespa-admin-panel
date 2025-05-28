@@ -26,7 +26,29 @@
                 color="primary"
                 variant="text"
               >
-                <v-icon color="white">mdi-qrcode-scan</v-icon>
+                <Icon
+                  name="material-symbols:shelves-outline-rounded"
+                  class="text-white"
+                  size="24"
+                ></Icon>
+              </v-btn>
+            </template>
+            <StaffPortalRackManager></StaffPortalRackManager>
+          </CHDialog>
+          <CHDialog>
+            <template #activator="{ props: activator }">
+              <v-btn
+                v-bind="activator"
+                icon
+                flat
+                color="primary"
+                variant="text"
+              >
+                <Icon
+                  name="material-symbols:qr-code-scanner-rounded"
+                  class="text-white"
+                  size="24"
+                ></Icon>
               </v-btn>
             </template>
             <OrderPickupCard />

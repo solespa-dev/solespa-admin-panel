@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12" class="col mb-4" style="text-align: center">
         <div class="body-1">Are you sure you want to reassign this task?</div>
         <div class="subtitle-1 mt-3">
@@ -38,12 +38,11 @@ const props = defineProps({
 const stack = useStackState();
 
 const pKey = 'staff-task/reassign';
-const { form, setForm, reset, isUpdate } = useForm<ReassignDTO>(
-  pKey,
-  pKey,
-  {},
-  { preferences: { title: 'Reassign Task' } }
-);
+const { form, setForm, reset, isUpdate } = useForm<ReassignDTO>({
+  key: pKey,
+  url: pKey,
+  appearance: { header: { title: 'Reassign Task' } },
+});
 
 watch(
   () => props.taskId,

@@ -102,10 +102,8 @@ const { smAndDown } = useMediaQuery();
 
 const customerSelected = ref<CustomerDTO | null>(null);
 
-const { pKey } = usePage('customer');
-const { data, refresh, search, page, limit } = useServerTable<CustomerDTO>(
-  pKey,
-  pKey,
-  { limit: 30 }
-);
+const { pKey } = usePage({ key: 'customer' });
+const { data, refresh, search, page, limit } = useTable<CustomerDTO>(pKey, {
+  limit: 30,
+});
 </script>

@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12">
         <PromotionPointFormMilestone
           v-for="(_, i) in form.promotionPointList"
@@ -45,12 +45,13 @@ import type {
 } from '@stealzone/shared';
 
 const pKey = 'promotion-point';
-const { form } = useForm<UpsertPromotionPointDTO>(
-  pKey,
-  pKey,
-  { promotionPointList: [] },
-  { preferences: { title: 'Promotion Point', success: { reset: false } } }
-);
+const { form } = useForm<UpsertPromotionPointDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { promotionPointList: [] },
+  appearance: { header: { title: 'Promotion Point' } },
+  afterSuccess: { reset: false },
+});
 
 const handleRemove = (arr: PromotionPointDTO[], targetIndex: number) => {
   const target = { ...arr[targetIndex] };

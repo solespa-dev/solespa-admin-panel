@@ -103,40 +103,38 @@
         label="Quality Check"
         v-else-if="smAndDown"
       >
-        <CHDialogButton
-          color="error"
+        <CHDialog
+          button-icon="mdi-close"
+          button-color="error"
           :disabled="_isEmpty(selected)"
-          icon="mdi-close"
           width="280px"
           :loading
         >
-          <CHCard
-            :min-height="120"
-            :min-width="100"
-            title="Type of Reject"
-            title-align="center"
-          >
-            <CHButton
-              @click.once="handleReject"
-              class="w-100 mb-3"
-              size="48"
-              text="Reject Whole Process"
-              icon="mdi-close"
-              color="error"
-              :loading
-            />
-            <CHButton
-              @click.once="handleRejectTouchUp"
-              class="w-100 mb-5"
-              size="48"
-              text="Reject Touch Up"
-              icon="mdi-close"
-              color="error"
-              variant="outlined"
-              :loading
-            />
+          <CHCard :min-height="120" :min-width="100">
+            <CHContainer>
+              <h3 class="font-weight-semibold mt-4 mb-6 text-center">Type of Reject</h3>
+              <CHButton
+                @click.once="handleReject"
+                class="w-100 mb-3"
+                size="48"
+                text="Reject Whole Process"
+                icon="mdi-close"
+                color="error"
+                :loading
+              />
+              <CHButton
+                @click.once="handleRejectTouchUp"
+                class="w-100 mb-5"
+                size="48"
+                text="Reject Touch Up"
+                icon="mdi-close"
+                color="error"
+                variant="outlined"
+                :loading
+              />
+            </CHContainer>
           </CHCard>
-        </CHDialogButton>
+        </CHDialog>
         <CHButton @click.once="handleApprove" icon="mdi-check" />
       </OrderDetailBaseActionBar>
       <OrderDetailBaseActionBar

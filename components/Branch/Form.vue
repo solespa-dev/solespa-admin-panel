@@ -1,15 +1,15 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <template #footer-prepend>
         <div class="d-flex gap-8">
           <CHButtonConfirm
             v-if="form.id"
             @success="stack.pop"
             :deleteUrl="`branch/${form.id}`"
-            color="error"
-            text="Delete"
-            variant="tonal"
+            button="Delete"
+            button-color="error"
+            button-variant="tonal"
           />
         </div>
       </template>
@@ -37,12 +37,12 @@ const props = defineProps({ item: Object });
 const stack = useStackState();
 
 const pKey = 'branch';
-const { form, setForm, reset } = useForm<BranchDTO>(
-  pKey,
-  pKey,
-  { active: true, address: { shortAddress: '' } },
-  { preferences: { title: 'Branch' } }
-);
+const { form, setForm, reset } = useForm<BranchDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { active: true, address: { shortAddress: '' } },
+  appearance: { header: { title: 'Branch' } },
+});
 
 watch(
   () => props.item,

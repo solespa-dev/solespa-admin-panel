@@ -24,9 +24,9 @@
                 <!-- <CoreChip v-if="data?.isMember">Member</CoreChip> -->
               </div>
 
-              <CHDialogButton text="Edit" width="1000">
+              <CHDialog button="Edit" width="1000">
                 <StaffForm :item="data" @delete="value = null" />
-              </CHDialogButton>
+              </CHDialog>
             </div>
           </v-col>
 

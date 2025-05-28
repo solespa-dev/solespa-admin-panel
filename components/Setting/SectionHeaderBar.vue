@@ -8,9 +8,9 @@
       </div>
       <h3 class="font-weight-semibold">{{ props.title }}</h3>
     </div>
-    <CHDialogButton icon="mdi-plus" text="Create" :width>
+    <CHDialog button-icon="mdi-plus" button="Create" :width>
       <slot></slot>
-    </CHDialogButton>
+    </CHDialog>
   </CHContainer>
 </template>
 <style lang="scss" scoped>

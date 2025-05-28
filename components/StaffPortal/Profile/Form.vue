@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey class="c-form">
+    <CHForm :ch-key="pKey" class="c-form">
       <v-col cols="12" class="col">
         <CHInputFileUploader v-model="iconKeys" :accept="['image']" />
       </v-col>
@@ -44,12 +44,12 @@ const user = useUser();
 const stack = useStackState();
 
 const pKey = 'staff/profile';
-const { form, setForm } = useForm<StaffDTO>(
-  pKey,
-  pKey,
-  { person: { address: {} } },
-  { preferences: { title: 'Profile' } }
-);
+const { form, setForm } = useForm<StaffDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { person: { address: {} } },
+  appearance: { header: { title: 'Profile' } },
+});
 
 const iconKeys = computed({
   get: () => (form.value.iconKey ? [form.value.iconKey] : []),

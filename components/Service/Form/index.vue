@@ -1,5 +1,5 @@
 <template>
-  <CHForm :pKey h-fit-content>
+  <CHForm :ch-key="pKey" h-fit-content>
     <template #header-append>
       <CHInputSelect
         v-model="type"
@@ -16,9 +16,9 @@
           v-if="form.id"
           @success="stack.pop"
           :deleteUrl="`service/${form.id}`"
-          color="error"
-          text="Delete"
-          variant="tonal"
+          button="Delete"
+          button-color="error"
+          button-variant="tonal"
         />
       </div>
     </template>
@@ -225,7 +225,6 @@ const props = defineProps({ item: Object, fixedFields: [Object, String] });
 const pageIndex = ref(1);
 const errorOptionIndex = ref([]);
 
-
 const { data: expressTypeOptions } = await useExpressTypeOptions();
 
 const stack = useStackState();
@@ -257,12 +256,15 @@ const handleRemove = (form, confirmationDialogOpened) => {
 };
 
 const pKey = 'service';
-const { form, setForm, reset, isUpdate } = useForm<ServiceDTO>(
-  pKey,
-  pKey,
-  { active: true, serviceOption: [{ serviceOptionBundlePrice: [] }] },
-  { preferences: { title: 'Service' } }
-);
+const { form, setForm, reset, isUpdate } = useForm<ServiceDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: {
+    active: true,
+    serviceOption: [{ serviceOptionBundlePrice: [] }],
+  },
+  appearance: { header: { title: 'Service' } },
+});
 
 // watch(
 //   () => props.item,

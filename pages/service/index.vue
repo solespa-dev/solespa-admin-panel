@@ -37,7 +37,7 @@
 <script lang="ts" setup>
 useHead({ title: 'Service' });
 
-const { pKey } = usePage('service');
+const { pKey } = usePage({ key: 'service' });
 
 const { smAndDown } = useMediaQuery();
 const reg = useRefreshState(['item-category', 'service-category', 'service']);

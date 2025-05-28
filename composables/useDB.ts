@@ -84,12 +84,12 @@ export default () => {
     );
 
   const findOneLatest = async <T extends Item>(storeName: string) => {
-    const result = await findAll<T[]>(storeName);
+    const result = await findAll<T>(storeName);
     return _maxBy(result, x => x.updatedAt);
   };
 
   const findAll = <T extends Item>(storeName: string) =>
-    _actionBuilder<T>(storeName, 'readonly', objectStore =>
+    _actionBuilder<T[]>(storeName, 'readonly', objectStore =>
       objectStore.getAll()
     );
 

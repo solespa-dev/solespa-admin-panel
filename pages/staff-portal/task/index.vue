@@ -48,12 +48,15 @@
       <StaffPortalTaskBar v-else :id="item.id" :task="item" />
     </div> -->
     <v-window v-model="tab" class="h-100" continuous>
-      <v-window-item class="tab-window" value="to-respond" disabled>
+      <v-window-item class="tab-window" value="to-arrange">
+        <StaffPortalTaskToArrange></StaffPortalTaskToArrange>
+      </v-window-item>
+      <!-- <v-window-item class="tab-window" value="to-respond">
         <StaffPortalTaskToRespond></StaffPortalTaskToRespond>
       </v-window-item>
-      <v-window-item class="tab-window" value="to-fulfill" disabled>
+      <v-window-item class="tab-window" value="to-fulfill">
         <StaffPortalTaskToFulfill></StaffPortalTaskToFulfill>
-      </v-window-item>
+      </v-window-item> -->
       <v-window-item class="tab-window" value="to-do">
         <StaffPortalTaskToDo></StaffPortalTaskToDo>
       </v-window-item>
@@ -84,8 +87,9 @@ definePageMeta({ layout: 'staff-portal' });
 
 const tab = useState('task-tab', () => 'to-do');
 const tabs = [
-  // { title: 'To Respond', value: 'to-respond', },
-  // { title: 'To Fulfill', value: 'to-fulfill', },
+  { title: 'To Arrange', value: 'to-arrange' },
+  // { title: 'To Respond', value: 'to-respond' },
+  // { title: 'To Fulfill', value: 'to-fulfill' },
   { title: 'To Do', value: 'to-do' },
   { title: 'To Touch Up', value: 'to-touch-up' },
   { title: 'Quality Check', value: 'quality-check' },

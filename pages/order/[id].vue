@@ -63,7 +63,7 @@
 <script lang="ts" setup>
 import type { OrderDTO } from '@stealzone/shared';
 
-const { pKey } = usePage('order');
+const { pKey } = usePage({ key: 'order' });
 
 const { smAndDown } = useMediaQuery();
 

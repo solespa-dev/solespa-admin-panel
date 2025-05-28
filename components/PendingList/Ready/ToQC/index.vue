@@ -2,7 +2,10 @@
   <div class="d-flex flex-column h-100 overflow-hidden">
     <CHContainer class="d-flex flex-column gap-10 pb-0" v-if="!smAndDown">
       <div class="d-flex align-center justify-space-between w-100">
-        <h3 class="font-weight-semibold">Pending Quality Check</h3>
+        <div class="d-flex gap-10 align-center">
+          <h3 class="font-weight-semibold">Pending Quality Check</h3>
+          <div class="text-caption">(Total: {{ data?.totalItems }})</div>
+        </div>
         <CHButton color="success" size="small" @click="refresh" icon>
           <Icon name="material-symbols:refresh-rounded" size="18"></Icon>
         </CHButton>
@@ -40,12 +43,10 @@ const { smAndDown } = useMediaQuery();
 
 const branch = useBranchConfig();
 
-const { pKey } = usePage('order-item/ready-to-qc');
-const { data, refresh, search, page, limit } = useServerTable<OrderItemDTO>(
-  pKey,
-  pKey,
-  { limit: -1 }
-);
+const { pKey } = usePage({ key: 'order-item/ready-to-qc' });
+const { data, refresh, search, page, limit } = useTable<OrderItemDTO>(pKey, {
+  limit: -1,
+});
 
 const transform = (x: any) => {
   return dayjs(x).add(qcInterval.value?.value ?? 0, 'hour');

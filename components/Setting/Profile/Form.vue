@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12" class="col">
         <CHInputFileUploader v-model="iconKeys" />
       </v-col>
@@ -40,12 +40,12 @@ import type { StaffDTO } from '@stealzone/shared';
 const user = useUser();
 
 const pKey = 'staff/profile';
-const { form, setForm } = useForm<StaffDTO>(
-  pKey,
-  pKey,
-  { person: { address: {} } },
-  { preferences: { title: 'Profile' } }
-);
+const { form, setForm } = useForm<StaffDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { person: { address: {} } },
+  appearance: { header: { title: 'Profile' } },
+});
 
 const iconKeys = computed({
   get: () => (form.value.iconKey ? [form.value.iconKey] : []),

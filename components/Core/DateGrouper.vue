@@ -11,16 +11,48 @@
           <span class="body-2 mr-2">{{ props.label }}</span>
           {{ item }}
         </div>
-        <slot v-else :item="item" />
+        <slot v-else :item="item"></slot>
       </div>
     </div>
   </div>
 </template>
 
+<script setup lang="ts">
+const props = defineProps({
+  items: { type: [Array, null], default: [] },
+  groupBy: { type: String, required: true },
+  label: String,
+  bgColor: String,
+  transform: { type: Function, default: (x: any) => x },
+  sortDirection: { type: String as PropType<'asc' | 'desc'>, default: 'asc' },
+});
+
+const dayjs = useDayjs();
+
+const data = computed(() => {
+  const sortedItem = _orderBy(
+    props.items,
+    x => dayjs(props.transform(_get(x, props.groupBy))).valueOf(),
+    props.sortDirection
+  );
+  const group = _groupBy(sortedItem ?? [], x =>
+    dayjs(props.transform(_get(x, props.groupBy))).format('DD.MM.YYYY')
+  );
+
+  let arr: any[] = [];
+  for (const [date, tasks] of Object.entries(group)) {
+    arr.push(date == dayjs().format('DD.MM.YYYY') ? 'Today' : date);
+    arr = [...arr, ..._flatten(tasks)];
+  }
+  return arr;
+});
+</script>
+
 <style lang="scss" scoped>
 .c-body {
   flex: 1;
   overflow: hidden;
+  min-height: 500px;
   .body {
     height: 100%;
     background-color: white;
@@ -58,34 +90,3 @@
   }
 }
 </style>
-
-<script setup lang="ts">
-const props = defineProps({
-  items: Array,
-  groupBy: String,
-  label: String,
-  bgColor: String,
-  transform: { type: Function, default: (x: any) => x },
-  sortDirection: { type: String as PropType<'asc' | 'desc'>, default: 'asc' },
-});
-
-const dayjs = useDayjs();
-
-const data = computed(() => {
-  const sortedItem = _orderBy(
-    props.items,
-    x => dayjs(props.transform(_get(x, props.groupBy))).valueOf(),
-    props.sortDirection
-  );
-  const group = _groupBy(sortedItem ?? [], x =>
-    dayjs(props.transform(_get(x, props.groupBy))).format('DD.MM.YYYY')
-  );
-
-  let arr: any[] = [];
-  for (const [date, tasks] of Object.entries(group)) {
-    arr.push(date == dayjs().format('DD.MM.YYYY') ? 'Today' : date);
-    arr = [...arr, ..._flatten(tasks)];
-  }
-  return arr;
-});
-</script>

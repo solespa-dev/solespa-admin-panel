@@ -5,6 +5,8 @@ import type {
   CustomerDTO,
   PaymentMethodDTO,
   PromotionCodeDTO,
+  RackDTO,
+  RackRowDTO,
   RoleDTO,
   ServiceCategoryDTO,
   ServiceDTO,
@@ -56,6 +58,12 @@ export const useStaffSoldByOptions = (options?: OptionsOptions) =>
 export const useExpressTypeOptions = () =>
   useOptions<{ id: number; optionName: string }[]>('service/express-type');
 
+export const useRackOptions = (options?: OptionsOptions) =>
+  useOptions<RackDTO[]>('rack', options);
+
+export const useRackRowOptions = (options?: OptionsOptions) =>
+  useOptions<RackRowDTO[]>('rack-row', options);
+
 export const leaveTypeOptions = [
   'Annual Leave',
   'Unpaid Leave',
@@ -79,6 +87,7 @@ export const adminAccessPermissionOptions = [
   { id: 11, optionName: 'Promotion', path: 'promotion' },
   { id: 12, optionName: 'Settings', path: 'setting' },
   { id: 13, optionName: 'Shipment', path: 'shipment' },
+  { id: 14, optionName: 'Rack', path: 'rack' },
 ];
 
 export const staffAccessPermissionOptions = [

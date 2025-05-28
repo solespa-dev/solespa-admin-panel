@@ -143,7 +143,8 @@ export default (fetch?: boolean) => {
 
     const { data: _redeemableService } = useCachedGetFetch<PointTrackingDTO[]>(
       () =>
-        `point-tracking/customer/redeemable-service/${order.value?.customer?.id}`
+        `point-tracking/customer/redeemable-service/${order.value?.customer?.id}`,
+      { watch: [() => order.value?.customer?.id] }
     );
 
     watch(_redeemableService, x => (redeemableService.value = x ?? []));

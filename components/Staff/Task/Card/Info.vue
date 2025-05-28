@@ -97,6 +97,7 @@
             v-for="image in orderItem?.imageBeforeKeys"
             style="min-width: 140px"
             class="rounded-lg overflow-hidden"
+            :key="image"
           >
             <CHObject :objectKey="image" hide-action />
           </div>
@@ -114,9 +115,9 @@
       label="Reassign Task"
       description="Reassign task to another staff manually."
     >
-      <CHDialogButton text="Reassign" width="600">
+      <CHDialog button="Reassign" width="600">
         <StaffTaskReassignForm :taskId="focusedTask?.id" />
-      </CHDialogButton>
+      </CHDialog>
     </OrderDetailBaseActionBar>
     <!-- start ======================================================================== -->
 

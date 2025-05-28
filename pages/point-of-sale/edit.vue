@@ -71,11 +71,11 @@
             class="w-100"
             v-if="index === 1"
             :disabled="disabled"
-            :text="continueButtonText"
+            :button="continueButtonText"
+            button-style="height: 54px; border-radius: 150px; width: 100%"
             title="Update Order"
             @confirm.once="handleSubmit"
             :loading="updateLoading"
-            style="height: 54px; border-radius: 150px; width: 100%"
           >
             <div class="text-justify">
               Are you sure you want to update this order?
@@ -100,11 +100,11 @@
         <CHButtonConfirm
           v-if="index === 1"
           :disabled="disabled"
-          :text="continueButtonText"
+          :button="continueButtonText"
+          button-style="height: 54px; border-radius: 150px; width: 100%"
           title="Update Order"
           @confirm.once="handleSubmit"
           :loading="updateLoading"
-          style="height: 54px; border-radius: 150px; width: 100%"
         >
           <div class="text-justify">
             Are you sure you want to update this order?
@@ -162,13 +162,14 @@ if (orderDefaultValue.value)
 const { order, reset } = usePOS(true);
 const { total } = usePOSCart(order);
 
-const { pKey } = usePage('point-of-sale-edit');
+const { pKey } = usePage({ key: 'point-of-sale-edit' });
 
 watch(orderDefaultValue, x => {
   if (x) {
     order.value = {
       ...order.value,
       ...orderDefaultValue.value,
+      orderItem: _orderBy(orderDefaultValue.value?.orderItem, x => x.no?.split('/')[0]),
       payment: { ...orderDefaultValue.value?.payment, total: null },
       needToSendReceipt: false,
     } as unknown as OrderDTO;

@@ -81,7 +81,7 @@
                       </v-btn>
                     </div>
                     <CHButtonConfirm
-                      text="Export"
+                      button="Export"
                       title="Export POS History"
                       :size="smAndDown ? 'small' : ''"
                       @confirm="handleExportHistory"
@@ -89,11 +89,11 @@
                       <div class="text-justify">Export POS History?</div>
                     </CHButtonConfirm>
                     <CHButtonConfirm
-                      text="Reset"
-                      color="error"
+                      button="Reset"
+                      button-color="error"
+                      button-variant="outlined"
                       :disabled="!requiredResetConfirmation"
                       :size="smAndDown ? 'small' : ''"
-                      variant="outlined"
                       @confirm="handleResetOrderItem"
                     >
                       <div class="text-justify">
@@ -108,6 +108,89 @@
           </div>
         </CHContainer>
         <POSServiceOption />
+
+        <CHContainer class="c-service-estimation" v-if="!hideEstimator">
+          <div class="d-flex gap-10 flex-wrap">
+            <div
+              class="d-flex gap-5 text-body-2 flex-column flex-1"
+              style="min-width: 250px"
+            >
+              <div size="small" color="primary" class="mb-1 chip text-caption">
+                Based on history
+              </div>
+              <div class="ml-2 d-flex justify-space-between">
+                <div>This Item:</div>
+                <div v-if="_isEmpty(historyEstimation)">-</div>
+                <div v-else class="font-weight-semibold">
+                  {{
+                    $dayjs()
+                      .add(historyEstimation![0].avg, 'day')
+                      .format('DD.MM.YYYY')
+                  }}
+                  ({{ historyEstimation![0].avg }} d)
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="d-flex gap-5 text-body-2 flex-column rounded-lg flex-1"
+              v-ripple
+              @click="handleRealtimeEstimation"
+              style="min-width: 280px"
+            >
+              <div
+                :class="[
+                  'd-flex gap-10 align-center mb-1 realtime-label text-caption',
+                  { updatable: changed },
+                ]"
+              >
+                <div size="small" color="primary" class="chip flex-1">
+                  Real-time estimation
+                </div>
+
+                <div v-if="changed" class="mr-3" style="line-height: 100%">
+                  Click to update
+                </div>
+                <div v-else class="mr-3" style="line-height: 100%">Updated</div>
+              </div>
+
+              <div class="ml-2 d-flex justify-space-between">
+                <div>This Item:</div>
+
+                <v-progress-circular
+                  v-if="pending"
+                  size="14"
+                  indeterminate
+                  width="3"
+                />
+                <div v-else-if="(realtimeEstimation ?? [])?.length < index + 1">
+                  -
+                </div>
+                <div v-else class="font-weight-semibold">
+                  {{ $dayjs(realtimeEstimation![index]).format('DD.MM.YYYY') }}
+                  ({{
+                    $dayjs(realtimeEstimation![index]).diff($dayjs(), 'day')
+                  }}
+                  d)
+                </div>
+              </div>
+              <div class="ml-2 d-flex justify-space-between">
+                <div>All Item:</div>
+                <v-progress-circular
+                  v-if="pending"
+                  size="14"
+                  indeterminate
+                  width="3"
+                />
+                <div v-else-if="_isEmpty(realtimeEstimation)">-</div>
+                <div v-else class="font-weight-semibold">
+                  {{ $dayjs(allItemCollectionDate).format('DD.MM.YYYY') }}
+                  ({{ $dayjs(allItemCollectionDate).diff($dayjs(), 'day') }} d)
+                </div>
+              </div>
+            </div>
+          </div>
+        </CHContainer>
       </div>
     </CHContainer>
   </CHCard>
@@ -115,7 +198,6 @@
 
 <script setup lang="ts">
 import type { ItemCategoryDTO } from '@stealzone/shared';
-import exportFromJSON from 'export-from-json';
 const { smAndDown } = useMediaQuery();
 
 const props = defineProps({
@@ -127,6 +209,7 @@ const props = defineProps({
   disabledBackward: Boolean,
   hideRemark: Boolean,
   hideSetting: Boolean,
+  hideEstimator: Boolean,
 });
 const { data: itemCategoryOption } = useCachedGetFetch<ItemCategoryDTO[]>(
   '/item-category/options'
@@ -208,11 +291,58 @@ const handleResetOrderItem = () => {
 
 const db = useDB();
 
+const { exportCSV } = useCSV();
+
 const handleExportHistory = async () => {
   const data = await db.POSHistory.findAll();
-  exportFromJSON({ data, fileName: 'pos-log', exportType: 'csv' });
+  exportCSV(data, { filename: 'pos-log' });
   stack.pop();
 };
+
+// estimation ---------------------------------------------------------------
+
+const key = 'service-option/time-estimation/by-combination';
+const { data: historyEstimation } = useCachedGetFetch<
+  { avg: number; exptCompleteWithins: number[] }[]
+>(key, key, {
+  query: () => ({
+    serviceOptionIds: JSON.stringify(currentOrderItem.value.serviceOptionIds),
+  }),
+  watch: [currentOrderItem],
+});
+
+const realtimeEstimation = ref<number[]>();
+
+const pending = ref(false);
+const changed = ref(false);
+
+const handleRealtimeEstimation = async () => {
+  pending.value = true;
+  realtimeEstimation.value = await useGetFetch<number[]>(
+    'staff-task/estimate-collection-date',
+    {
+      query: {
+        order: {
+          orderItem: order.value?.orderItem?.map(x => ({
+            ...x,
+            itemCategory: _pick(x?.itemCategory, ['id']),
+            serviceOption: x.serviceOption?.map(y => ({ id: y.id })),
+          })),
+        },
+      },
+    }
+  );
+  pending.value = false;
+  changed.value = false;
+};
+
+watch(
+  () => order.value.orderItem,
+  () => (changed.value = true),
+  { deep: true }
+);
+
+const allItemCollectionDate = computed(() => _max(realtimeEstimation.value));
 </script>
 
 <style lang="scss">
@@ -312,6 +442,31 @@ const handleExportHistory = async () => {
 
   > div {
     padding: 20px 10px 5px;
+  }
+}
+
+.c-service-estimation {
+  border-top: 1px solid $grey-color;
+  .realtime-label {
+    background-color: $light-green-color;
+    color: $success-dark-color;
+    border-radius: 150px;
+  }
+
+  .chip {
+    background-color: $primary-light-color;
+    color: $primary-color;
+    border-radius: 150px;
+    padding: 0 12px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    line-height: 100%;
+  }
+
+  .updatable {
+    background-color: $warning-color;
+    color: $warning-dark-color !important;
   }
 }
 </style>

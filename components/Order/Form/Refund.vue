@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12" class="col">
         <CHInputText
           v-model.number="form.refundedAmount"
@@ -21,12 +21,11 @@ import type { RefundOrderDTO, OrderDTO } from '@stealzone/shared';
 const props = defineProps({ item: Object as PropType<OrderDTO> });
 
 const pKey = 'order/refund';
-const { form, setForm, isUpdate } = useForm<RefundOrderDTO>(
-  pKey,
-  pKey,
-  {},
-  { preferences: { title: 'Order Refund', titleWithoutPrefix: true } }
-);
+const { form, setForm, isUpdate } = useForm<RefundOrderDTO>({
+  key: pKey,
+  url: pKey,
+  appearance: { header: { title: 'Order Refund', noTitlePrefix: true } },
+});
 
 watch(
   () => props.item,

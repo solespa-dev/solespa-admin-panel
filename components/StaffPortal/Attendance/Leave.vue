@@ -53,12 +53,12 @@
       </CHDialog>
     </CHContainer>
     <CHContainer class="c-action mt-3 pt-0">
-      <CHDialogButton style="width: 100%" text="Apply Leave">
+      <CHDialog button-style="width: 100%" button="Apply Leave">
         <StaffPortalAttendanceApplyLeaveForm
           :dateDisabledSelect="dateDisabledSelect"
           :item="{ type: 'Annual Leave' }"
         />
-      </CHDialogButton>
+      </CHDialog>
     </CHContainer>
   </StaffPortalPageBody>
 </template>

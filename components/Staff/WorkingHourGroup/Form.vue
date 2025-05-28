@@ -1,6 +1,6 @@
 <template>
   <CHCard>
-    <CHForm :pKey h-fit-content>
+    <CHForm :ch-key="pKey" h-fit-content>
       <v-col cols="12" md="9">
         <CHCalendar :cKey @click:event="handleSelectEvent"></CHCalendar>
       </v-col>
@@ -86,9 +86,9 @@
             v-if="form.id"
             @success="stack.pop"
             :deleteUrl="`staff-working-hour-group/${form.id}`"
-            color="error"
-            text="Delete"
-            variant="tonal"
+            button="Delete"
+            button-color="error"
+            button-variant="tonal"
           />
           <CHInputSwitch
             v-model="form.active"
@@ -138,12 +138,12 @@ const { data } = useCachedGetFetch<StaffWorkingHourDTO[]>(
 const dayjs = useDayjs();
 
 const pKey = 'staff-working-hour-group';
-const { form, setForm, reset } = useForm<StaffWorkingHourGroupDTO>(
-  pKey,
-  pKey,
-  { staffWorkingHour: [] },
-  { preferences: { title: 'Working Hour Template' } }
-);
+const { form, setForm, reset } = useForm<StaffWorkingHourGroupDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: { staffWorkingHour: [] },
+  appearance: { header: { title: 'Working Hour Template' } },
+});
 
 const selectedIndex = computed(() =>
   form.value.staffWorkingHour?.findIndex(x => x.id == selectedIds.value[0])

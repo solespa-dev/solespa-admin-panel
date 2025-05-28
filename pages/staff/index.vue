@@ -20,9 +20,9 @@
               <div class="text-caption mr-2">
                 Total: {{ data?.totalItems ?? 0 }}
               </div>
-              <CHDialogButton text="Create" width="1000" icon="mdi-plus">
+              <CHDialog button="Create" width="1000" button-icon="mdi-plus">
                 <StaffForm :fixedFields="['branch']" />
-              </CHDialogButton>
+              </CHDialog>
               <CHButton @click="refresh" color="success" icon size="small">
                 <Icon name="material-symbols:refresh-rounded" size="18"></Icon>
               </CHButton>
@@ -88,12 +88,11 @@ const { smAndDown } = useMediaQuery();
 
 const staffSelected = ref<StaffDTO>();
 
-const { pKey } = usePage('staff');
-const { data, refresh, search, page, limit } = useServerTable<StaffDTO>(
-  pKey,
-  pKey,
-  { limit: 30 }
-);
+const { pKey } = usePage({ key: 'staff' });
+
+const { data, refresh, search, page, limit } = useTable<StaffDTO>(pKey, {
+  limit: 30,
+});
 
 const handleDelete = async () => {
   await useDeleteFetch(`staff/${staffSelected.value?.id}`);

@@ -19,116 +19,134 @@
       <div style="width: 200px"></div>
     </div>
 
-    <CHContainer class="d-flex flex-column pb-4 flex-1">
-      <v-row dense>
-        <v-col cols="12">
-          <div class="text-body-1 font-weight-semibold my-1 ml-4">
-            Your Name *
-          </div>
-          <CHInputText
-            v-model="form.name"
-            placeholder=""
-            hide-details
-            class="mb-3"
-          />
-        </v-col>
-        <v-col cols="12" md="6">
-          <div class="text-body-1 font-weight-semibold my-1 ml-4">
-            Phone Number *
-          </div>
-          <CHInputPhone
-            v-model:phone="form.person.phone"
-            v-model:country-code="countryCode"
-          />
-        </v-col>
-        <v-col cols="12" md="6">
-          <div class="text-body-1 font-weight-semibold my-1 ml-4">Email *</div>
-          <CHInputText
-            v-model="form.person.email"
-            email
-            :rules="[checkEmailExist]"
-            placeholder=""
-            hide-details
-            class="mb-3"
-          />
-        </v-col>
-        <v-col cols="12" md="6">
-          <div class="text-body-1 font-weight-semibold my-1 ml-4">
-            Date of Birth
-          </div>
-          <CHInputDatePicker
-            v-model="form.person.dob"
-            hide-details
-            class="mb-3"
-          />
-        </v-col>
-        <v-col cols="12" md="6">
-          <div class="text-body-1 font-weight-semibold my-1 ml-4">Gender</div>
-          <CHInputSelect
-            v-model="form.person.gender"
-            :options="genderOptions"
-            hide-details
-            :return-object="false"
-            class="mb-3"
-          />
-        </v-col>
-        <v-col cols="12">
-          <div class="text-body-1 font-weight-semibold my-1 ml-4">Address</div>
-          <CHInputText
-            v-model="form.person.address.shortAddress"
-            placeholder=""
-            hide-details
-            class="mb-8"
-          />
-        </v-col>
-        <v-col cols="12">
-          <v-divider class="mt-4 mb-5"></v-divider>
-          <div class="d-flex justify-space-between flex-wrap gap-10">
-            <div>
-              <div class="text-body-1 font-weight-semibold my-1 ml-4">
-                Membership
-              </div>
-              <div
-                class="d-flex align-center gap-10"
-                style="width: fit-content"
-              >
-                <v-checkbox-btn
-                  class="ml-5"
-                  color="primary"
-                  v-model="isMember"
-                  :disabled="disabledMembership"
+    <v-form @submit.prevent="handlePopupConfirmation" ref="formRef">
+      <CHContainer class="d-flex flex-column pb-4 flex-1">
+        <v-row dense>
+          <v-col cols="12">
+            <CHInputText
+              class="mb-2"
+              v-model="form.name"
+              label="Name"
+              density="comfortable"
+              required
+            />
+          </v-col>
+          <v-col cols="12" md="6">
+            <CHInputPhone
+              class="mb-2"
+              v-model:phone="form.person.phone"
+              v-model:country-code="countryCode"
+              label="Phone"
+              density="comfortable"
+              required
+              :error-messages="phoneErrorMessage"
+            />
+          </v-col>
+          <v-col cols="12" md="6">
+            <CHInputText
+              class="mb-2"
+              v-model="form.person.email"
+              label="Email"
+              email
+              density="comfortable"
+              required
+              :error-messages="emailErrorMessage"
+            />
+          </v-col>
+          <v-col cols="12" md="6">
+            <CHInputDatePicker
+              class="mb-2"
+              v-model="form.person.dob"
+              label="Date of Birth"
+              density="comfortable"
+              required
+            />
+          </v-col>
+          <v-col cols="12" md="6">
+            <CHInputSelect
+              class="mb-2"
+              v-model="form.person.gender"
+              :options="genderOptions"
+              label="Gender"
+              :return-object="false"
+              density="comfortable"
+              required
+            />
+          </v-col>
+          <v-col cols="12">
+            <CHInputText
+              class="mb-2"
+              v-model="form.person.address.shortAddress"
+              label="Address"
+              hide-details
+              density="comfortable"
+            />
+          </v-col>
+          <v-col cols="12">
+            <v-divider class="mt-4 mb-5"></v-divider>
+          </v-col>
+          <v-col cols="12" sm="6">
+            <div class="d-flex justify-space-between flex-wrap gap-10">
+              <div>
+                <div class="text-body-2 font-weight-semibold my-1 ml-4">
+                  Membership
+                </div>
+                <div
+                  class="d-flex align-center gap-10"
+                  style="width: fit-content"
                 >
-                  <template #label>
-                    <div style="color: black; opacity: 1 !important">
-                      I would like to join member.
-                    </div>
-                  </template>
-                </v-checkbox-btn>
+                  <v-checkbox-btn
+                    class="ml-5"
+                    color="primary"
+                    v-model="isMember"
+                    :disabled="disabledMembership"
+                  >
+                    <template #label>
+                      <div style="color: black; opacity: 1 !important">
+                        I would like to join member.
+                      </div>
+                    </template>
+                  </v-checkbox-btn>
+                </div>
               </div>
             </div>
-            <div class="c-error-area text-body-2 font-weight-semibold">
-              <v-slide-x-transition group>
-                <li v-if="nameErrorMessage">{{ nameErrorMessage }}</li>
-                <li v-if="phoneErrorMessage">{{ phoneErrorMessage }}</li>
-                <li v-if="emailErrorMessage">{{ emailErrorMessage }}</li>
-              </v-slide-x-transition>
-            </div>
+          </v-col>
+          <v-col cols="12" sm="6" class="d-flex align-end justify-end">
+            <CHButton
+              v-bind="props"
+              style="height: 60px; min-width: 200px; border-radius: 150px"
+              submit
+            >
+              Save
+            </CHButton>
+          </v-col>
+        </v-row>
+      </CHContainer>
+    </v-form>
+    <CHDialog v-model="confirmationDialog">
+      <CHCard>
+        <CHContainer class="pt-5 pb-6">
+          <h3 class="font-weight-semibold mb-5">
+            Please confirm your phone number and email
+          </h3>
+          <div class="d-flex gap-10 text-body-1 mb-3">
+            <div style="min-width: 120px" class="text-disabled">Phone:</div>
+            <div>{{ form.person.fullPhone }}</div>
           </div>
-        </v-col>
-      </v-row>
-
-      <div>
-        <div class="d-flex justify-end align-end mt-4 mb-1">
+          <div class="d-flex gap-10 text-body-1 mb-3">
+            <div style="min-width: 120px" class="text-disabled">Email:</div>
+            <div>{{ form.person.email }}</div>
+          </div>
           <CHButton
-            style="height: 60px; min-width: 200px; border-radius: 150px"
+            class="w-100 mt-3"
+            :disabled="confirmationTimer > 0"
             @click="handleSubmit"
-            :disabled="pending"
           >
-            Save
+            {{ confirmationTimer > 0 ? confirmationTimer : 'Confirm' }}
           </CHButton>
-        </div>
-      </div>
-    </CHContainer>
+        </CHContainer>
+      </CHCard>
+    </CHDialog>
   </CHCard>
 </template>
 
@@ -145,25 +163,26 @@ const props = defineProps({
 });
 const emits = defineEmits(['back', 'done']);
 
-const pending = ref(false);
+const formRef = ref<{
+  validate: () => Promise<{
+    valid: boolean;
+    errors: { errorMessages: string[] }[];
+  }>;
+} | null>(null);
 
 const pKey = 'customer';
-const { form, setForm, reset, isUpdate } = useForm<CustomerDTO>(
-  pKey,
-  pKey,
-  {
+const { form, setForm, reset, isUpdate } = useForm<CustomerDTO>({
+  key: pKey,
+  url: pKey,
+  defaultValue: {
     active: true,
     person: { address: {}, countryCode: '+60' },
     createdAt: undefined,
   },
-  { preferences: { title: 'Customer' } }
-);
+  appearance: { header: { title: 'Customer' } },
+});
 
 const handleBack = () => emits('back');
-
-const nameErrorMessage = ref<string | null>(null);
-const phoneErrorMessage = ref<string | null>(null);
-const emailErrorMessage = ref<string | null>(null);
 
 const existsPhone = ref<boolean>(false);
 const existsEmail = ref<boolean>(false);
@@ -182,6 +201,22 @@ watch(
   { immediate: true }
 );
 
+const confirmationTimer = ref(5);
+const confirmationDialog = ref(false);
+
+watch(confirmationDialog, x => {
+  if (x) {
+    const intervalId = setInterval(() => {
+      confirmationTimer.value--;
+      if (confirmationTimer.value <= 0) clearInterval(intervalId);
+      console.log(confirmationTimer.value);
+    }, 700);
+  } else confirmationTimer.value = 5;
+});
+
+const phoneErrorMessage = ref();
+const emailErrorMessage = ref();
+
 const checkPhoneExist = _debounce(async () => {
   if (form.value.person.phone == undefined) return;
   const phone = `${form.value.person.countryCode}${form.value.person.phone}`;
@@ -197,7 +232,11 @@ const checkPhoneExist = _debounce(async () => {
     if (phoneErrorMessage.value == errorMessage) phoneErrorMessage.value = null;
     existsPhone.value = false;
   }
-}, 600);
+}, 300);
+
+watch([() => form.value.person.phone, () => form.value.person.countryCode], x =>
+  checkPhoneExist()
+);
 
 const checkEmailExist = _debounce(async v => {
   if (v == undefined) return;
@@ -212,7 +251,12 @@ const checkEmailExist = _debounce(async v => {
     if (emailErrorMessage.value == errorMessage) emailErrorMessage.value = null;
     existsEmail.value = false;
   }
-}, 600);
+}, 300);
+
+watch(
+  () => form.value.person.email,
+  x => checkEmailExist(x)
+);
 
 const isMember = computed({
   get() {
@@ -225,40 +269,15 @@ const isMember = computed({
 });
 const disabledMembership = computed(() => props.item?.isMember);
 
-const validateEmail = (email: string) => {
-  return String(email)
-    .toLowerCase()
-    .match(/^\S+@\S+\.\S+$/);
+const handlePopupConfirmation = async () => {
+  if (!formRef.value) return;
+  const result = await formRef.value?.validate();
+  if (result.valid) {
+    confirmationDialog.value = true;
+  }
 };
 
 const handleSubmit = async () => {
-  pending.value = true;
-  if (_isEmpty(_trim(form.value.name)))
-    nameErrorMessage.value = 'Name is required.';
-  else nameErrorMessage.value = null;
-
-  if (_isEmpty(_trim(form.value.person.email)))
-    emailErrorMessage.value = 'Email is required.';
-  else if (!validateEmail(form.value.person.email))
-    emailErrorMessage.value = 'Email format invalid.';
-  else if (existsEmail.value) emailErrorMessage.value = 'Email already exists.';
-  else emailErrorMessage.value = null;
-
-  if (_isEmpty(_trim(form.value.person.phone)))
-    phoneErrorMessage.value = 'Phone number is required.';
-  else if (existsPhone.value)
-    phoneErrorMessage.value = 'Phone number already exists.';
-  else phoneErrorMessage.value = null;
-
-  if (
-    nameErrorMessage.value != null ||
-    emailErrorMessage.value != null ||
-    phoneErrorMessage.value != null
-  ) {
-    pending.value = false;
-    return;
-  }
-
   const handleDone = (customer: any) => {
     return emits('done', {
       ...(customer ?? {}),
@@ -277,8 +296,6 @@ const handleSubmit = async () => {
       body: form.value,
       onSuccess: x => handleDone(x),
     });
-
-  pending.value = false;
 };
 
 onBeforeUnmount(() => {
