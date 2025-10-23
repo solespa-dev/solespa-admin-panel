@@ -51,12 +51,12 @@
       <v-window-item class="tab-window" value="to-arrange">
         <StaffPortalTaskToArrange></StaffPortalTaskToArrange>
       </v-window-item>
-      <!-- <v-window-item class="tab-window" value="to-respond">
+      <v-window-item class="tab-window" value="to-respond">
         <StaffPortalTaskToRespond></StaffPortalTaskToRespond>
       </v-window-item>
       <v-window-item class="tab-window" value="to-fulfill">
         <StaffPortalTaskToFulfill></StaffPortalTaskToFulfill>
-      </v-window-item> -->
+      </v-window-item>
       <v-window-item class="tab-window" value="to-do">
         <StaffPortalTaskToDo></StaffPortalTaskToDo>
       </v-window-item>
@@ -88,8 +88,8 @@ definePageMeta({ layout: 'staff-portal' });
 const tab = useState('task-tab', () => 'to-do');
 const tabs = [
   { title: 'To Arrange', value: 'to-arrange' },
-  // { title: 'To Respond', value: 'to-respond' },
-  // { title: 'To Fulfill', value: 'to-fulfill' },
+  { title: 'To Respond', value: 'to-respond' },
+  { title: 'To Fulfill', value: 'to-fulfill' },
   { title: 'To Do', value: 'to-do' },
   { title: 'To Touch Up', value: 'to-touch-up' },
   { title: 'Quality Check', value: 'quality-check' },
@@ -107,33 +107,23 @@ const { data, status, refresh } = useCachedGetFetch<StaffTaskDTO[]>(
     watch: [reg.state],
   } as FetchOptions<any>
 );
-const pending = computed(() => status.value == 'pending');
 
 const route = useRoute();
-const _data = computed(() => {
-  let d = data.value ?? [];
-  if (route.hash == '#today')
-    d = d?.filter(
-      x =>
-        dayjs(x.estStartedAt).format('ddd - DD.MM.YYYY') ==
-        dayjs().format('ddd - DD.MM.YYYY')
-    );
-  else if (route.hash == '#pending') d = d?.filter(x => !x.startedAt);
-  else if (route.hash == '#in-progress')
-    d = d?.filter(x => x.startedAt && !x.completedAt);
-  const group = _groupBy(d, x =>
-    dayjs(x.estStartedAt).format('ddd - DD.MM.YYYY')
-  );
-  let arr: any[] = [];
-  for (const [date, tasks] of Object.entries(group)) {
-    arr.push(date == dayjs().format('ddd - DD.MM.YYYY') ? 'Today' : date);
-    arr = [
-      ...arr,
-      ..._orderBy(_flatten(tasks), x => dayjs(x.estStartedAt).valueOf()),
-    ];
+
+watch(
+  () => route.hash,
+  x => {
+    if (x) tab.value = route.hash.replace('#', '');
+  },
+  { immediate: true }
+);
+
+watch(
+  () => tab.value,
+  x => {
+    if (route.hash != `#${x}`) navigateTo({ hash: `#${x}` });
   }
-  return arr;
-});
+);
 </script>
 
 <style lang="scss" scoped>

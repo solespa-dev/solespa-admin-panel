@@ -2,7 +2,10 @@
   <CHContainer
     :class="[
       'c-person-bar py-0',
-      { active: props.active, 'person-inactive': props.personInactive },
+      {
+        active: props.active,
+        'person-inactive': props.personInactive,
+      },
     ]"
     v-ripple
     @click="$emit('view')"
@@ -12,7 +15,6 @@
       <div class="c-prepend">
         <div class="c-identify mb-1">
           <h3 class="font-weight-semibold">{{ person.name }}</h3>
-          <slot name="identity-append"></slot>
         </div>
         <div class="description text-body-1">
           <slot></slot>
@@ -32,12 +34,13 @@ const props = defineProps({
 });
 </script>
 
-
 <style lang="scss" scoped>
 .c-person-bar {
   width: 100%;
   cursor: pointer;
   overflow-x: auto;
+  transition: border-left 0.2s ease-in-out;
+  border-left: 0px solid $primary-color;
   .person-bar {
     display: flex;
     justify-content: space-between;
@@ -60,6 +63,6 @@ const props = defineProps({
   color: $grey-dark-color;
 }
 .active {
-  background-color: $grey-color;
+  border-left: 5px solid $primary-color;
 }
 </style>

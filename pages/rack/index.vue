@@ -1,40 +1,21 @@
 <template>
-  <CHPage :pKey hide-header>
-    <CHCard class="h-100 d-flex flex-column overflow-hidden">
-      <CHContainer width-free>
-        <div class="d-flex justify-space-between align-center">
-          <h3 class="font-weight-semibold">Rack</h3>
-          <CHButton @click="handleUpsert"> New Rack</CHButton>
-        </div>
-      </CHContainer>
-      <CHContainer class="overflow-auto pt-0 d-flex gap-15" width-free>
-        <div v-for="rack in data" class="d-flex flex-column c-rack pb">
-          <div class="d-flex justify-space-between mb-3 gap-10">
-            <div class="d-flex gap-5 mt-2">
-              <h3 class="font-weight-semibold">
-                {{ rack.name }}
-                <CHDialog>
-                  <template #activator="{ props }">
-                    <v-btn v-bind="props" icon size="28" variant="text">
-                      <Icon
-                        name="material-symbols:qr-code-rounded"
-                        size="18"
-                      ></Icon>
-                    </v-btn>
-                  </template>
-                  <QRCode :code="`rack-${rack.id}`" :name="rack.name"></QRCode>
-                </CHDialog>
-              </h3>
-            </div>
-            <CHButton @click="handleUpsert(rack)">Edit</CHButton>
-          </div>
-          <Rack
-            :rack="rack"
-            :rows="rack.rackRows"
-            class="pb-6"
-            :items="orderItem?.filter(x => x.rackRow?.rack?.id === rack.id)"
-          >
-            <template #label="{ row, label }">
+  <CHCard class="h-100 d-flex flex-column overflow-hidden">
+    <CHContainer width-free>
+      <div class="d-flex justify-space-between align-center">
+        <h3 class="font-weight-semibold">Rack</h3>
+        <CHButton @click="handleUpsert"> New Rack</CHButton>
+      </div>
+    </CHContainer>
+    <CHContainer class="overflow-auto pt-0 d-flex gap-15" width-free>
+      <div
+        v-for="(rack, index) in data"
+        :key="`${rack?.id}-${index}`"
+        class="d-flex flex-column c-rack pb"
+      >
+        <div class="d-flex justify-space-between mb-3 gap-10">
+          <div class="d-flex gap-5 mt-2">
+            <h3 class="font-weight-semibold">
+              {{ rack.prefix }}. {{ rack.name }}
               <CHDialog>
                 <template #activator="{ props }">
                   <v-btn v-bind="props" icon size="28" variant="text">
@@ -44,17 +25,47 @@
                     ></Icon>
                   </v-btn>
                 </template>
-                <QRCode
-                  :code="`rack-${rack.id}-row-${row.id}`"
-                  :name="`${rack.name} (${label})`"
-                ></QRCode>
+                <CHCard>
+                  <CHContainer>
+                    <QRCode :code="`rack-${rack.id}`" :name="rack.name" />
+                  </CHContainer>
+                </CHCard>
               </CHDialog>
-            </template>
-          </Rack>
+            </h3>
+          </div>
+          <CHButton @click="handleUpsert(rack)">Edit</CHButton>
         </div>
-      </CHContainer>
-    </CHCard>
-  </CHPage>
+        <Rack
+          :rack="rack"
+          :rows="rack.rackRows"
+          class="pb-6"
+          :items="orderItem?.filter(x => x.rackRow?.rack?.id === rack.id)"
+        >
+          <template #label="{ row, label }">
+            <CHDialog>
+              <template #activator="{ props }">
+                <v-btn v-bind="props" icon size="28" variant="text">
+                  <Icon
+                    name="material-symbols:qr-code-rounded"
+                    size="18"
+                  ></Icon>
+                </v-btn>
+              </template>
+
+              <CHCard>
+                <CHContainer>
+                  <QRCode
+                    :code="`rack-${rack.id}-row-${row.id}`"
+                    :name="`${rack.name} (${label})`"
+                  ></QRCode>
+                </CHContainer>
+              </CHCard>
+            </CHDialog>
+          </template>
+        </Rack>
+      </div>
+    </CHContainer>
+  </CHCard>
   <CHDialog v-model="rackForm" width="1000">
     <RackForm></RackForm>
   </CHDialog>
@@ -75,7 +86,7 @@ const handleUpsert = (item: RackDTO) => {
 
 const reg = useRefreshState('rack');
 const { data } = useCachedGetFetch<RackDTO[]>('/rack', {
-  query: { limit: -1 },
+  query: { limit: -1, sortBy: JSON.stringify([{ key: 'prefix', order: 'asc' }]) },
   watch: [reg.state],
 });
 

@@ -86,6 +86,14 @@ const address = defineModel<string>('address', { default: null });
 
 const { order } = usePOS();
 
+watch(
+  () => order.value?.customer?.person?.address?.shortAddress,
+  x => {
+    if (address.value == null) address.value = x;
+  },
+  { immediate: true }
+);
+
 const expand = ref(true);
 </script>
 

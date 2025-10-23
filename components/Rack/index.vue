@@ -4,7 +4,11 @@
       <div class="pillar"></div>
     </div>
     <div class="c-row">
-      <div class="row" v-for="(row, i) in rows" :key="row.id ?? row.tempId">
+      <div
+        class="row"
+        v-for="(row, i) in sortedRows"
+        :key="row.id ?? row.tempId"
+      >
         <div class="d-flex align-center my-2">
           <div class="row-base" style="max-width: 10px"></div>
           <CoreChip
@@ -21,7 +25,7 @@
             class="font-weight-semibold px-4 d-flex align-center justify-center flex-column"
             style="margin-bottom: 22px"
           >
-            <div>{{ indexToLetter(i) }}.</div>
+            <div>{{ row.name ?? indexToLetter(i) }}.</div>
             <slot name="label" :row :index="i" :label="indexToLetter(i)"></slot>
           </div>
           <div class="flex-1 overflow-hidden">
@@ -31,7 +35,9 @@
                 v-for="item in groupedItems[row?.id ?? ''] ?? []"
                 class="capacity"
               >
-                <v-tooltip :text="`#${item.order?.no} ${item.no}`">
+                <v-tooltip
+                  :text="`#${item.order?.no} ${item.no} (Arranged By: ${item?.arrangedBy?.name ?? '-'})`"
+                >
                   <template v-slot:activator="{ props }">
                     <div v-bind="props">
                       <CHObject
@@ -43,8 +49,11 @@
                 </v-tooltip>
               </div>
               <div
-                v-for="cap in (row.capacity == -1 ? 20 : row.capacity) -
-                (groupedItems[row?.id ?? '']?.length ?? 0)"
+                v-for="cap in Math.max(
+                  (row.capacity == -1 ? 20 : row.capacity) -
+                    (groupedItems[row?.id ?? '']?.length ?? 0),
+                  0
+                )"
                 class="capacity"
               >
                 <slot name="capacity"></slot>
@@ -78,6 +87,16 @@ const props = defineProps({
 const { orderItemConvertor } = useStatus();
 
 const groupedItems = computed(() => _groupBy(props.items, x => x.rackRow?.id));
+
+const sortedRows = computed(() => {
+  const arr = [...(props.rows ?? [])];
+  arr.sort((a, b) => {
+    const numA = parseInt(a?.name?.match(/\d+/)?.[0] ?? '', 10);
+    const numB = parseInt(b?.name?.match(/\d+/)?.[0] ?? '', 10);
+    return numA - numB;
+  });
+  return arr;
+});
 
 const indexToLetter = (index: number): string => {
   return `${props.rack.prefix ?? ''}${index + 1}`;

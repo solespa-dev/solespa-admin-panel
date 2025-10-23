@@ -17,6 +17,13 @@
           - {{ props.onHold?.serviceOption?.name }}
         </span>
       </div>
+      <div class="text-caption rack-text mt-1">
+        {{
+          props?.onHold?.orderItem?.rackRow
+            ? `${props?.onHold?.orderItem?.rackRow?.rack?.name ?? ''} ${props?.onHold?.orderItem?.rackRow?.name ?? ''}`
+            : 'Off Rack'
+        }}
+      </div>
     </div>
     <div>
       <CHDialog width="700">
@@ -101,6 +108,21 @@
   width: 12px;
   height: 12px;
 }
+
+.rack-text {
+  position: relative;
+  padding-left: 8px;
+  margin-top: 2px;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background-color: $primary-color;
+  }
+}
 </style>
 <script lang="ts" setup>
 import type { OnHoldDTO } from '@stealzone/shared';
@@ -114,7 +136,6 @@ const snakbar = useSnackbar();
 const stack = useStackState();
 
 const handleUpload = async () => {
-  
   if (imageKeys?.value.length <= 0) return;
 
   await usePatchFetch(`/on-hold/image/${props.onHold?.id}`, {

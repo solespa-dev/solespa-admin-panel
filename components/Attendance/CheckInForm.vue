@@ -1,6 +1,13 @@
 <template>
   <CHCard>
-    <CHForm
+    <CHContainer class="d-flex justify-center">
+      <QRCode
+        :code="() => code"
+        hide-actions
+        name="Scan to check in/check out"
+      ></QRCode>
+    </CHContainer>
+    <!-- <CHForm
       :ch-key="pKey"
       h-fit-content
       @error="handleError"
@@ -17,7 +24,7 @@
           password
         />
       </v-col>
-    </CHForm>
+    </CHForm> -->
   </CHCard>
 </template>
 <script setup lang="ts">
@@ -28,6 +35,32 @@ const snackbar = useSnackbar();
 const loading = ref(false);
 
 const stack = useStackState();
+
+const dayjs = useDayjs();
+
+const code = ref(dayjs().format('YYYYMMDDHHmmss'));
+
+const intervalId = ref();
+
+const simpleEncrypt = (text: string, key = 'mySecret') => {
+  const encoded = [...text]
+    .map((char, i) =>
+      String.fromCharCode(char.charCodeAt(0) ^ key.charCodeAt(i % key.length))
+    )
+    .join('');
+  return btoa(encoded);
+};
+
+onMounted(() => {
+  intervalId.value = setInterval(() => {
+    code.value = simpleEncrypt(
+      dayjs().add(1, 'second').format('YYYYMMDDHHmmss'),
+      'attendance'
+    );
+  }, 500);
+});
+
+onUnmounted(() => clearInterval(intervalId.value));
 
 const pKey = 'staff-attendance/sign';
 const { form } = useForm<CheckInDTO>({

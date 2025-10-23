@@ -1,6 +1,61 @@
 <template>
   <v-fade-transition>
-    <CHPage :pKey v-if="data" hide-header left-page-width="25vw">
+    <div v-if="data" class="d-flex h-100">
+      <div
+        class="h-100 overflow-hidden d-flex flex-column"
+        style="width: 25vw; min-width: 320px"
+        v-if="!smAndDown"
+      >
+        <div
+          class="c-order-detail overflow-hidden"
+          v-if="!smAndDown || tabIndex == 0"
+        >
+          <OrderLeftSide
+            :order="data"
+            @refresh="handleRefresh"
+            @copy-qr-code-link="handleCopyQrCodeLink"
+          ></OrderLeftSide>
+        </div>
+        <OrderDetailSide
+          v-else-if="smAndDown"
+          :order="data"
+          :staffOptions
+          :defaultSelectedItem="defaultSelectedItem"
+        />
+        <div>
+          <OrderDetailSideShipment
+            class="mt-2"
+            :order="data"
+            v-if="data.shipment && smAndDown"
+          />
+        </div>
+      </div>
+      <div class="d-flex flex-column w-100 h-100 overflow-hidden">
+        <OrderDetailSectionTab v-model="tabIndex" v-if="smAndDown" />
+        <OrderLeftSide
+          v-if="smAndDown && tabIndex == 0"
+          :order="data"
+          style="border-top-left-radius: unset !important"
+          class="flex-1"
+          @refresh="handleRefresh"
+          @copy-qr-code-link="handleCopyQrCodeLink"
+        />
+        <OrderDetailSide
+          v-else
+          :style="[smAndDown ? 'border-top-left-radius: unset !important' : '']"
+          :order="data"
+          :staffOptions
+          :defaultSelectedItem="defaultSelectedItem"
+          class="flex-1"
+        />
+        <OrderDetailSideShipment
+          class="mt-2"
+          :order="data"
+          v-if="data.shipment"
+        />
+      </div>
+    </div>
+    <!-- <CHPage :pKey v-if="data" hide-header left-page-width="25vw">
       <template #left-sub-page v-if="!smAndDown">
         <div class="h-100 overflow-hidden d-flex flex-column">
           <div
@@ -52,7 +107,7 @@
           v-if="data.shipment"
         />
       </div>
-    </CHPage>
+    </CHPage> -->
   </v-fade-transition>
 </template>
 <style lang="scss">

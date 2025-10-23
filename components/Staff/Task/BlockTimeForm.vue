@@ -72,19 +72,18 @@ const { form, setForm, reset, isUpdate } = useForm<ScheduleBlockTimeDTO>({
 watch(
   () => props.defaultValue,
   x => {
-    console.log(x);
     if (x)
       setForm({
         ...x,
         date: dayjs(x.date).format('YYYY-MM-DD'),
         startedAt:
           x?.estStartedAt ??
-          dayjs()
+          dayjs(x.date)
             .startOf('day')
             .add(weeklyCalendarInterval.value.intervalStart, 'hour'),
         endedAt:
           x?.estEndedAt ??
-          dayjs()
+          dayjs(x.date)
             .startOf('day')
             .add(weeklyCalendarInterval.value.intervalEnd, 'hour'),
       });

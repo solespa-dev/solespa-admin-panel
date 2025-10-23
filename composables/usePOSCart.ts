@@ -58,7 +58,7 @@ export default (order: Ref<OrderDTO>) => {
         if (priceFoundInOISO) price = priceFoundInOISO.price;
         else if (!disallowRedeem) {
           const index = redeemableService.findIndex(
-            x => x.service.id == y?.service?.id
+            x => x?.service?.id == y?.service?.id
           );
           if (index > -1) {
             price = 0;
@@ -122,13 +122,17 @@ export default (order: Ref<OrderDTO>) => {
     if (order.value?.payment?.discount) return order.value?.payment?.discount;
     const promotion = order.value?.promotionCode;
     if (promotion && promotion?.isPercentageMode)
-      return (subtotal.value * +promotion?.percentage) / 100;
+      return (
+        ((subtotal.value - (order.value?.shipment?.courier?.price ?? 0)) *
+          +promotion?.percentage) /
+        100
+      );
     if (promotion) return Math.min(+promotion?.amount, subtotal.value);
     return 0;
   });
   const total = computed(() => {
     const _total = order.value?.payment?.total - order.value?.refundedAmount;
-    if (_total) return _total;
+    if (order.value?.payment?.total) return _total;
     return subtotal.value - discount.value;
   });
 

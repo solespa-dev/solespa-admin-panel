@@ -25,13 +25,16 @@
     >
       <template v-slot="{ item }">
         <CHContainer class="c-bar py-0">
-          <PendingListReadyBar :item="item">
-            <PendingListReadyCard :item="item" />
+          <PendingListReadyBar :item @click="handleOpenCard(item)">
           </PendingListReadyBar>
         </CHContainer>
       </template>
     </CoreDateGrouper>
   </div>
+
+  <CHDialog :width="1000" v-model="cardDialogOpen">
+    <PendingListReadyCard v-if="selected" :item="selected" />
+  </CHDialog>
 </template>
 <script lang="ts" setup>
 import type { OrderItemDTO } from '@stealzone/shared';
@@ -50,5 +53,16 @@ const { data, refresh, search, page, limit } = useTable<OrderItemDTO>(pKey, {
 
 const transform = (x: any) => {
   return dayjs(x).add(qcInterval.value?.value ?? 0, 'hour');
+};
+
+const selected = ref<any>();
+const cardDialogOpen = ref(false);
+watch(cardDialogOpen, val => {
+  if (!val) selected.value = null;
+});
+
+const handleOpenCard = (item: any) => {
+  selected.value = item;
+  cardDialogOpen.value = true;
 };
 </script>

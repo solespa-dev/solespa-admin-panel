@@ -68,7 +68,14 @@
 }
 </style>
 <script setup lang="ts">
-const props = defineProps({ staffAttendance: Array });
+import type { StaffAttendanceDTO } from '@stealzone/shared';
+
+const props = defineProps({
+  staffAttendance: {
+    type: Array as PropType<StaffAttendanceDTO[]>,
+    default: [],
+  },
+});
 const dayjs = useDayjs();
 const todayAttended = computed(() =>
   !_isEmpty(props.staffAttendance)

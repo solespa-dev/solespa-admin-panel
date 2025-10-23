@@ -20,7 +20,7 @@
     <CoreDateGrouper
       :items="data?.items"
       group-by="createdAt"
-      label="Order Date :"
+      label="Order Date"
     >
       <template v-slot="{ item }">
         <CHContainer class="c-bar pl-lg-4 pl-2 py-0">

@@ -4,7 +4,8 @@
       <v-col cols="12" class="col">
         <CHInputText
           v-model="form.expressFee1"
-          label="Express Fee 1 (RM)"
+          label="Express Fee 1"
+          prefix="RM"
           required
           number
         />
@@ -12,7 +13,8 @@
       <v-col cols="12" class="col">
         <CHInputText
           v-model="form.expressFee2"
-          label="Express Fee 2 (RM)"
+          label="Express Fee 2"
+          prefix="RM"
           required
           number
         />

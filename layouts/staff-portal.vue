@@ -152,7 +152,7 @@ body {
   &::after {
     content: '';
     width: 100%;
-    height: 180px;
+    height: 200px;
     position: absolute;
     background-color: $primary-color;
     z-index: -1;
@@ -183,6 +183,7 @@ body {
   border-radius: $primary-border-radius !important;
   margin: 10px;
   width: calc(100% - 20px) !important;
+  overflow-x: auto;
 }
 *::-webkit-scrollbar {
   width: 0 !important;

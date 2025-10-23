@@ -1,34 +1,32 @@
 <template>
-  <CHPage :pKey hide-header>
-    <div class="h-100 overflow-hidden d-flex flex-column">
-      <PromotionSectionTab v-model="tabIndex" v-if="smAndDown" />
-      <CHCard
-        :class="[
-          'h-100 d-flex flex-column overflow-hidden',
-          { 'has-tab': smAndDown },
-        ]"
-      >
-        <CHContainer width-free class="pb-0" v-if="!smAndDown">
-          <h2 class="font-weight-semibold">Promotion</h2>
+  <div class="h-100 overflow-hidden d-flex flex-column">
+    <PromotionSectionTab v-model="tabIndex" v-if="smAndDown" />
+    <CHCard
+      :class="[
+        'h-100 d-flex flex-column overflow-hidden',
+        { 'has-tab': smAndDown },
+      ]"
+    >
+      <CHContainer width-free class="pb-0" v-if="!smAndDown">
+        <h2 class="font-weight-semibold">Promotion</h2>
+      </CHContainer>
+      <div class="c-promotion">
+        <CHContainer
+          class="c-promotion-code"
+          v-if="!smAndDown || tabIndex == 0"
+        >
+          <div class="c-section-title" v-if="!smAndDown">Promo Code</div>
+          <PromotionCode />
         </CHContainer>
-        <div class="c-promotion">
-          <CHContainer
-            class="c-promotion-code"
-            v-if="!smAndDown || tabIndex == 0"
-          >
-            <div class="c-section-title" v-if="!smAndDown">Promo Code</div>
-            <PromotionCode />
+        <div class="c-loyalty-stamp" v-if="!smAndDown || tabIndex == 1">
+          <CHContainer class="c-section-title pb-0" v-if="!smAndDown">
+            Loyalty Stamp
           </CHContainer>
-          <div class="c-loyalty-stamp" v-if="!smAndDown || tabIndex == 1">
-            <CHContainer class="c-section-title pb-0" v-if="!smAndDown">
-              Loyalty Stamp
-            </CHContainer>
-            <PromotionPoint />
-          </div>
+          <PromotionPoint />
         </div>
-      </CHCard>
-    </div>
-  </CHPage>
+      </div>
+    </CHCard>
+  </div>
 </template>
 <style lang="scss" scoped>
 .has-tab {

@@ -9,7 +9,7 @@
           >
             No Pending Application
           </div>
-          <div class="application" v-for="app in props?.items">
+          <div class="application" v-for="app in props?.items" :key="app?.id">
             <div class="prepend">
               <div class="d-flex gap-15">
                 <div class="title-3 mb-2">{{ app?.staff?.name }}</div>
@@ -21,21 +21,28 @@
                   {{ app?.type }}
                 </CoreChip>
               </div>
-              <div>
-                <span class="title-4 mr-2">Date:</span>
-                <span class="body-2">
-                  {{ $dayjs(app?.date).format('DD.MM.YYYY (dddd)') }}
+              <div class="text-body-2">
+                <span class="title-4 mr-2">Apply :</span>
+                <span>
+                  {{
+                    (app?.dates as StaffLeaveDateDTO[])
+                      ?.map(x => $dayjs(x.date).format('DD.MM.YYYY (dddd)'))
+                      ?.join(', ')
+                  }}
+                </span>
+                <span v-if="app?.startTime" class="ml-2">
+                  {{ app?.startTime }} - {{ app?.endTime }}
                 </span>
               </div>
               <div v-if="app?.switchFrom">
                 <span class="title-4 mr-2">Switch From:</span>
-                <span class="body-2">
+                <span class="text-body-2">
                   {{ $dayjs(app?.switchFrom).format('DD.MM.YYYY (dddd)') }}
                 </span>
               </div>
               <div>
                 <span class="title-4 mr-2">Reason:</span>
-                <span class="body-2">{{ app?.reason }}</span>
+                <span class="text-body-2">{{ app?.reason }}</span>
               </div>
             </div>
             <div class="d-flex gap-10 justify-end">
@@ -55,7 +62,6 @@
   display: flex;
   flex-direction: column;
   gap: 15px;
-  padding-bottom: 24px;
   .application {
     display: flex;
     background-color: $grey-color;
@@ -74,7 +80,7 @@
 }
 </style>
 <script setup lang="ts">
-import type { StaffLeaveDTO } from '@stealzone/shared';
+import type { StaffLeaveDateDTO, StaffLeaveDTO } from '@stealzone/shared';
 
 const props = defineProps({
   items: { type: Array<StaffLeaveDTO>, default: [] },

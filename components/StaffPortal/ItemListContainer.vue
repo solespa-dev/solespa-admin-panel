@@ -37,6 +37,8 @@ const props = defineProps({
   status: String,
 });
 
+const dayjs = useDayjs();
+
 const pending = computed(() => props.status == 'pending');
 
 const _data = computed(() => {
@@ -45,7 +47,10 @@ const _data = computed(() => {
   let arr: any[] = [];
 
   for (const [no, t] of Object.entries(group)) {
-    arr.push({ titleType: 'normal', text: no });
+    arr.push({
+      titleType: 'normal',
+      text: `${no} - ${dayjs(t[0].createdAt).format('DD.MM.YYYY')}`,
+    });
     arr = [
       ...arr,
       ..._orderBy(_flatten(t as OrderItemDTO[]), x => x?.no?.split('/')[0]),

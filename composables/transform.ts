@@ -9,7 +9,6 @@ export enum OrderStatus {
 }
 
 export const orderStatusTransform = (status: string) => {
-  console.log(status);
   switch (status) {
     case OrderStatus.CANCELED:
       return 'Canceled';

@@ -8,7 +8,7 @@
           incomplete to the selected assignee.
         </div>
       </v-col>
-      <v-col cols="12" class="col">
+      <v-col cols="12">
         <CHInputSelect
           v-model="form.to"
           label="Please select the intended assignee"

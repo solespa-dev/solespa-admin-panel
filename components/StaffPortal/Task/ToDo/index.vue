@@ -1,5 +1,8 @@
 <template>
   <div class="d-flex flex-column overflow-hidden h-100">
+    <CHContainer class="pb-0">
+      <StaffPortalTaskPrecondition />
+    </CHContainer>
     <CHContainer width-free class="px-0 py-3">
       <StaffPortalTaskInnerTab v-model="tab" :tabs></StaffPortalTaskInnerTab>
     </CHContainer>
@@ -30,8 +33,10 @@ const tabs = computed(() => [
   },
 ]);
 
+
 const key = '/staff-task/staff-portal/task/to-do';
 const { data, status } = useCachedGetFetch<StaffPortalTaskDTO[]>(key, key, {});
+
 
 const inProgressTasks = computed(() =>
   data?.value?.filter(x => x.status !== 'P ')
@@ -47,6 +52,7 @@ const tasks = computed(() => {
   if (tab.value === 'to-redo') return toRedoTasks.value;
   return data?.value;
 });
+
 </script>
 
 <style lang="scss" scoped></style>

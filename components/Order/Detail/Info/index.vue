@@ -2,10 +2,13 @@
   <CHContainer class="c-order-info pt-2">
     <div class="c-order-prepend">
       <div class="flex-1">
-        <div class="c-identity justify-space-between">
+        <div class="c-identity justify-space-between mb-1">
           <h2 style="line-height: 110%">#{{ props.order.no }}</h2>
-          <div class="d-flex gap-10">
+          <div class="d-flex gap-5">
             <OrderChip :status="order?.status" />
+            <CoreChip type="dangerous" small v-if="order?.refundedAt != null">
+              Refunded
+            </CoreChip>
           </div>
         </div>
         <div class="subtitle-2">

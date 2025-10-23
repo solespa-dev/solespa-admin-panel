@@ -74,7 +74,7 @@
               class="rounded-lg overflow-hidden"
               :key="image"
             >
-              <CHObject :objectKey="image" hide-action/>
+              <CoreImage :image :images="props.item?.imageBeforeKeys" />
             </div>
           </div>
         </div>

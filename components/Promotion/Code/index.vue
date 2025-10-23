@@ -25,6 +25,6 @@ const { smAndDown } = useMediaQuery();
 const { pKey } = usePage({ key: 'promotion-code' });
 const { data, refresh, search, page, limit } = useTable<PromotionCodeDTO>(
   pKey,
-  { limit: 30 }
+  { limit: -1 }
 );
 </script>

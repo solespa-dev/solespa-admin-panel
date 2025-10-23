@@ -22,9 +22,14 @@
         <StaffTaskTag :task="focusedTask" :orderItem class="mt-2" />
       </div>
       <div>
+        <OrderDetailBaseInfo label="Arranged By">
+          {{ orderItem?.arrangedBy?.name ?? '-' }}
+        </OrderDetailBaseInfo>
+
         <OrderDetailBaseInfo label="Assigned To">
           {{ focusedTask?.staff?.name }}
         </OrderDetailBaseInfo>
+
         <OrderDetailBaseInfo
           :label="`${props.forTask ? 'Estimated ' : ''}Start At`"
         >
@@ -99,7 +104,7 @@
             class="rounded-lg overflow-hidden"
             :key="image"
           >
-            <CHObject :objectKey="image" hide-action />
+            <CoreImage :image :images="orderItem?.imageBeforeKeys" />
           </div>
         </div>
       </div>
@@ -130,46 +135,15 @@
         label="Unable to Start Task"
         description="Please complete all tasks for today before starting this task."
       />
-      <OrderDetailBaseActionBar
-        v-else-if="
-          attended == 'true' &&
-          _isEmpty(focusedTask?.startedAt) &&
-          !hideAction &&
-          focusedTask?.archivedAt == null
-        "
-        label="Start Your Task"
-        description="Please take a photo before starting the task."
-      >
-        <CHButton
-          @click="handleStart"
-          :disabled="
-            _isEmpty(orderItem?.imageBeforeKeys) &&
-            (imageBeforeKeys.length < 1 || startPending)
-          "
-          :loading="uploading"
-        >
-          Start
-        </CHButton>
-      </OrderDetailBaseActionBar>
       <!-- complete ======================================================================== -->
       <OrderDetailBaseActionBar
-        v-else-if="
-          attended == 'true' &&
-          _isEmpty(focusedTask?.completedAt) &&
-          !hideAction &&
-          focusedTask?.archivedAt == null
-        "
+        v-else-if="canComplete"
         label="Mark as complete"
       >
         <CHButton @click="handleComplete" color="success">Confirm</CHButton>
       </OrderDetailBaseActionBar>
       <!-- redo ======================================================================== -->
-      <OrderDetailBaseActionBar
-        v-else-if="
-          attended == 'true' && !hideAction && focusedTask?.archivedAt == null
-        "
-        label="Redo the task"
-      >
+      <OrderDetailBaseActionBar v-else-if="canRedo" label="Redo the task">
         <CHButton
           @click="handleRedo"
           color="error"
@@ -183,6 +157,36 @@
         label="Sign Attendance"
         description="Please sign your attendance before starting the task."
       >
+      </OrderDetailBaseActionBar>
+
+      <OrderDetailBaseActionBar
+        v-else-if="!precondition?.isAbleToStartTask"
+        label="Check Pre-Conditions"
+        description="Please make sure every pre-condition is met."
+      >
+        <CHDialog button="Check" button-color="error">
+          <CHCard>
+            <CHContainer class="py-6">
+              <StaffPortalTaskPrecondition />
+            </CHContainer>
+          </CHCard>
+        </CHDialog>
+      </OrderDetailBaseActionBar>
+      <OrderDetailBaseActionBar
+        v-else-if="canStart"
+        label="Start Your Task"
+        description="Please take a photo before starting the task."
+      >
+        <CHButton
+          @click="handleStart"
+          :disabled="
+            _isEmpty(orderItem?.imageBeforeKeys) &&
+            (imageBeforeKeys.length < 1 || startPending)
+          "
+          :loading="uploading"
+        >
+          Start
+        </CHButton>
       </OrderDetailBaseActionBar>
     </div>
   </div>
@@ -198,6 +202,8 @@ const props = defineProps({
   reassignModel: Object,
   forTask: Boolean,
 });
+
+const emits = defineEmits(['toRack']);
 
 const route = useRoute();
 
@@ -215,6 +221,33 @@ const { data: attended } = useCachedGetFetch<string>(
 const { data: allTaskDone } = useCachedGetFetch<string>(
   `/staff-task/check-today-all-task-complete`,
   { watch: [regTask.state] }
+);
+
+const { precondition } = useStartTaskPrecondition();
+
+const canComplete = computed(
+  () =>
+    attended.value == 'true' &&
+    _isEmpty(focusedTask.value?.completedAt) &&
+    !_isEmpty(focusedTask.value?.startedAt) &&
+    !props.hideAction &&
+    focusedTask.value?.archivedAt == null
+);
+
+const canRedo = computed(
+  () =>
+    attended.value == 'true' &&
+    !props.hideAction &&
+    !_isEmpty(focusedTask.value?.completedAt) &&
+    focusedTask.value?.archivedAt == null
+);
+
+const canStart = computed(
+  () =>
+    attended.value == 'true' &&
+    _isEmpty(focusedTask.value?.startedAt) &&
+    !props.hideAction &&
+    focusedTask.value?.archivedAt == null
 );
 
 const isStaffPortal = computed(() => route.path.startsWith('/staff-portal'));
@@ -244,7 +277,10 @@ const handleStart = () => {
 };
 const handleComplete = () =>
   usePatchFetch(`/staff-task/complete/${focusedTask.value?.id}`, {
-    onSuccess: () => snakbar.success('Task Completed! 🥳🎉'),
+    onSuccess: () => {
+      snakbar.success('Task Completed! 🥳🎉');
+      emits('toRack');
+    },
   });
 const handleRedo = () =>
   usePatchFetch(`/staff-task/redo/${focusedTask.value?.id}`, {

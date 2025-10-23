@@ -1,11 +1,8 @@
 <template>
-  <CHPage :pKey hide-header right-page-width="280px">
-    <template #header-prepend>
-      <CHButton v-if="index > 0" icon="mdi-chevron-left" @click="index--" />
-    </template>
+  <div class="d-flex h-100">
     <div
       :class="[
-        'd-flex flex-column overflow-hidden h-100',
+        'd-flex flex-column overflow-hidden h-100 flex-1',
         { 'pr-4': !isMobile },
       ]"
     >
@@ -128,57 +125,59 @@
         </div>
       </div>
     </div>
-    <template #right-sub-page v-if="![11, 12].includes(index) && !isMobile">
-      <div :class="['pos-sidebar', { 'expand-body': expandBody }]">
-        <CHCard class="flex-1 d-flex flex-column">
-          <POSShipment
-            class="mt-2"
-            v-if="!showMobileCart && ![12, 11, 3].includes(index)"
-            v-model:courier="order.shipment.courier"
-            v-model:address="order.shipment.address"
-            @changeAddress="index = 12"
-            :order
-          />
-          <POSCart :order="order" v-model:expand="expandBody" />
-        </CHCard>
-        <CHButtonConfirm
-          v-if="index === 2"
-          :disabled="disabled"
-          :button="continueButtonText"
-          button-style="height: 60px; border-radius: 150px"
-          title="Confirm Checkout"
-          @confirm.once="handleSubmit"
-        >
-          <div class="text-justify">
-            Are you sure you want to checkout this order?
-            <b>This action cannot be undone</b>.
-          </div>
-        </CHButtonConfirm>
-        <CHButton
-          v-else-if="index === 3 && !checkoutOrderPending"
-          @click="handleBack"
-          style="height: 60px; border-radius: 150px"
-        >
-          New Order
-        </CHButton>
-        <CHButton
-          v-else-if="index === 3"
-          @click="handleSubmit"
-          style="height: 60px; border-radius: 150px"
-          :disabled="!orderError"
-        >
-          Checkout Again
-        </CHButton>
-        <CHButton
-          v-else
-          :text="continueButtonText"
-          @click="handleContinue"
-          :disabled="disabled"
-          style="height: 60px; border-radius: 150px"
+    <div
+      :class="['pos-sidebar', { 'expand-body': expandBody }]"
+      v-if="![11, 12].includes(index) && !isMobile"
+      style="width: 20vw; min-width: 280px"
+    >
+      <CHCard class="flex-1 d-flex flex-column">
+        <POSShipment
+          class="mt-2"
+          v-if="!showMobileCart && ![12, 11, 3].includes(index)"
+          v-model:courier="order.shipment.courier"
+          v-model:address="order.shipment.address"
+          @changeAddress="index = 12"
+          :order
         />
-      </div>
-    </template>
-  </CHPage>
+        <POSCart :order="order" v-model:expand="expandBody" />
+      </CHCard>
+      <CHButtonConfirm
+        v-if="index === 2"
+        :disabled="disabled"
+        :button="continueButtonText"
+        button-style="height: 60px; border-radius: 150px"
+        title="Confirm Checkout"
+        @confirm="handleSubmit"
+      >
+        <div class="text-justify">
+          Are you sure you want to checkout this order?
+          <b>This action cannot be undone</b>.
+        </div>
+      </CHButtonConfirm>
+      <CHButton
+        v-else-if="index === 3 && !checkoutOrderPending"
+        @click="handleBack"
+        style="height: 60px; border-radius: 150px"
+      >
+        New Order
+      </CHButton>
+      <CHButton
+        v-else-if="index === 3"
+        @click="handleSubmit"
+        style="height: 60px; border-radius: 150px"
+        :disabled="!orderError"
+      >
+        Checkout Again
+      </CHButton>
+      <CHButton
+        v-else
+        :text="continueButtonText"
+        @click="handleContinue"
+        :disabled="disabled"
+        style="height: 60px; border-radius: 150px"
+      />
+    </div>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -215,7 +214,7 @@ const db = useDB();
 const startRecord = ref(false);
 const historyKeys = ref<string[]>([
   order.value?.historyKey,
-  ..._orderBy(await db.POSHistory.findAllKeys(), x => x.split('-')[0], 'desc'),
+  ...(await db.POSHistory.findAllKeys()),
 ]);
 
 const historyIndex = ref(0);
@@ -236,6 +235,7 @@ const recordHistory = async () => {
     ['historyKey']
   );
   if (historyIndex.value == 0) currentOrderHistory.value = value;
+
   if (startRecord.value) await db.POSHistory.upsert(value);
 };
 
@@ -314,7 +314,24 @@ const handleSaveCustomer = (customer: CustomerDTO) => {
   order.value.customer = customer;
 };
 
+const loading = ref(false);
+const startLoading = () => {
+  loading.value = true;
+  setTimeout(() => (loading.value = false), 20000);
+};
 const handleSubmit = async () => {
+  if (loading.value) return;
+  startLoading();
+
+  if (
+    order.value.shipment?.courier?.id != null &&
+    _isEmpty(order.value.shipment?.address)
+  ) {
+    snackbar.error('Address required');
+    loading.value = false;
+    return;
+  }
+
   const form = toRaw(order.value);
   orderError.value = false;
   const payload = Object.assign(
@@ -352,6 +369,8 @@ const handleSubmit = async () => {
       orderError.value = true;
     },
   });
+
+  loading.value = false;
 };
 
 const handleRestoreOrder = async () => {

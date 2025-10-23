@@ -6,6 +6,29 @@
     <v-card-text class="c-dialog-body px-4 px-md-8">
       <div class="dialog-body">
         <v-row class="px-md-6" dense>
+          <v-col cols="12" class="col" sm="3">
+            <div class="text-body-2">Order Date</div>
+            <div class="font-weight-semibold mb-3">
+              {{ $dayjs(props.item?.createdAt).format('DD.MM.YYYY') }}
+            </div>
+          </v-col>
+          <v-col cols="12" class="col" sm="5">
+            <div class="text-body-2">Estimate Release Before</div>
+            <div class="font-weight-semibold mb-3">
+              {{ $dayjs(props.item?.estDueAt).format('DD.MM.YYYY') }}
+            </div>
+          </v-col>
+
+          <v-col cols="12" class="col" sm="3">
+            <div class="text-body-2">Delay</div>
+            <div
+              class="font-weight-semibold mb-3"
+              v-if="$dayjs(props.item?.estDueAt).isBefore($dayjs())"
+            >
+              {{ $dayjs().diff($dayjs(props.item?.estDueAt), 'day') }} days
+            </div>
+            <div v-else class="font-weight-semibold mb-2">Within Deadline</div>
+          </v-col>
           <v-col cols="12" class="col">
             <PendingListOnHoldBar :onHold="props.item" readOnly />
           </v-col>
@@ -40,10 +63,13 @@
                   style="min-width: 140px"
                   class="rounded-lg overflow-hidden"
                 >
-                  <CHObject :objectKey="image" hide-action />
+                  <CoreImage :image :images="item?.imageKeys" />
                 </div>
               </div>
-              <div v-if="!_isEmpty(item?.imageKeys)" class="mt-1 d-flex gap-10 text-body-2">
+              <div
+                v-if="!_isEmpty(item?.imageKeys)"
+                class="mt-1 d-flex gap-10 text-body-2"
+              >
                 <div>
                   <v-icon size="16">mdi-camera-outline</v-icon>
                   by:

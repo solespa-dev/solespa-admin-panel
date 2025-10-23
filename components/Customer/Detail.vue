@@ -92,7 +92,7 @@
 
         <div class="d-flex justify-space-between align-end w-100">
           <div class="body-1">{{ $dayjs(o.createdAt).format('DD.MM.YY') }}</div>
-          <div class="title-2">RM {{ o.payment?.total }}</div>
+          <div class="title-2" v-if="!hidePrice">RM {{ o.payment?.total }}</div>
         </div>
       </div>
     </CHContainer>
@@ -105,6 +105,9 @@ import type { CustomerDTO } from '@stealzone/shared';
 const { smAndDown } = useMediaQuery();
 
 const value = defineModel<CustomerDTO>();
+
+const user = useUser();
+const hidePrice = computed(() => user.value?.role?.hidePrice);
 
 const reg = useRefreshState('customer');
 const { data, refresh } = useCachedGetFetch<CustomerDTO>(

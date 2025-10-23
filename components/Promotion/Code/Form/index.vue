@@ -6,7 +6,7 @@
           <CHButtonConfirm
             v-if="form.id"
             @success="stack.pop"
-            :deleteUrl="`service/${form.id}`"
+            :deleteUrl="`promotion-code/${form.id}`"
             button="Delete"
             button-color="error"
             button-variant="tonal"
@@ -90,7 +90,10 @@ const pKey = 'promotion-code';
 const { form, setForm, reset, isUpdate } = useForm<PromotionCodeDTO>({
   key: pKey,
   url: pKey,
-  defaultValue: { active: true },
+  defaultValue: {
+    active: true,
+    isPercentageMode: true,
+  },
   appearance: { header: { title: 'Promotion Code' } },
 });
 

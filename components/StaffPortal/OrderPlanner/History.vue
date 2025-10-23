@@ -1,8 +1,7 @@
 <template>
   <CHContainer>
     <h3 class="mb-2 font-weight-semibold">Top 10 Order Combination</h3>
-    <Chart :data :options style="max-height: 50vh" class="mb-3" />
-    <div class="d-flex flex-column gap-10">
+    <div class="d-flex flex-column gap-10 mt-1">
       <CHInputDatePicker
         label="History From"
         hide-details
@@ -17,6 +16,7 @@
         v-model="serviceCategory"
       />
     </div>
+    <Chart :data :options style="max-height: 50vh" class="mt-2" />
   </CHContainer>
 </template>
 
@@ -27,7 +27,7 @@ import { Chart } from 'vue-chartjs';
 const dayjs = useDayjs();
 
 const from = ref(
-  dayjs().subtract(1, 'month').startOf('month').format('YYYY-MM-DD')
+  dayjs().subtract(2, 'month').startOf('month').format('YYYY-MM-DD')
 );
 const serviceCategory = ref();
 

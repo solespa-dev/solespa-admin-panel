@@ -24,8 +24,13 @@
 <script lang="ts" setup>
 import type { StaffDTO } from '@stealzone/shared';
 
-const props = defineProps({ staff: Array<StaffDTO> });
 const branch = useBranchConfig();
+
+const staffReg = useRefreshState('staff');
+const { data: staffWorkingToday } = useCachedGetFetch<StaffDTO[]>(
+  () => `/staff/staff-working-today/${branch.value?.id}`,
+  { watch: [staffReg.state] }
+);
 
 const reg = useRefreshState('staff-attendance');
 const { data } = useCachedGetFetch<any[]>(
@@ -41,7 +46,9 @@ const late = computed(() =>
 );
 const staffIds = computed(() => (data.value ?? [])?.map(x => x.staff.id));
 const absent = computed(() =>
-  (props.staff ?? [])?.filter(x => !(staffIds.value ?? [])?.includes(x?.id))
+  (staffWorkingToday.value ?? [])?.filter(
+    x => !(staffIds.value ?? [])?.includes(x?.id)
+  )
 );
 </script>
 

@@ -31,10 +31,12 @@
           </v-col>
 
           <v-col cols="12">
-            <div class="d-flex flex-wrap w-100" style="gap: 48px">
+            <div class="d-flex flex-wrap w-100" style="gap: 12px 48px">
               <PersonInfo label="Date of Birth">
                 {{
-                  $dayjs(data?.person?.dob).local().format('DD.MM.YYYY') ?? '-'
+                  data?.person?.dob
+                    ? $dayjs(data?.person?.dob).local().format('DD.MM.YYYY')
+                    : '-'
                 }}
               </PersonInfo>
               <PersonInfo label="Gender">

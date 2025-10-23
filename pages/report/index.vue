@@ -1,16 +1,12 @@
 <template>
   <ReportSectionTab v-model="sectionTabIndex" />
   <CHCard class="no-top-left-radius">
-    <CHPage :pKey hide-header>
-      <div class="h-100 overflow-hidden d-flex flex-column">
-        <div class="c-card">
-          <v-fade-transition>
-            <ReportSale v-if="sectionTabIndex == 0" />
-            <ReportPerformance v-if="sectionTabIndex == 1" />
-          </v-fade-transition>
-        </div>
+    <div class="h-100 overflow-hidden d-flex flex-column">
+      <div class="c-card">
+        <ReportSale v-if="sectionTabIndex == 0 && isAdmin" />
+        <ReportPerformance v-if="sectionTabIndex == 1" />
       </div>
-    </CHPage>
+    </div>
   </CHCard>
 </template>
 
@@ -30,7 +26,8 @@
 <script lang="ts" setup>
 useHead({ title: 'Report' });
 
-const { pKey } = usePage({ key: 'report' });
+const user = useUser();
+const isAdmin = computed(() => user.value?.role?.reportPermission == 'A');
 
-const sectionTabIndex = ref(0);
+const sectionTabIndex = ref(isAdmin ? 1 : 0);
 </script>

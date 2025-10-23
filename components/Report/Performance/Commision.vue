@@ -3,21 +3,17 @@
     <div class="d-flex gap-10 align-end">
       <CHInputSelect
         hideDetails
-        v-model="selectedStaff"
-        label="Staff"
-        :useOptions="useStaffReportOptions"
-      />
-      <CHInputSelect
-        hideDetails
         v-model="selectedMonth"
         label="Month"
         :options="monthOptions"
+        density="comfortable"
       />
       <CHInputSelect
         hideDetails
         v-model="selectedYear"
         label="Year"
         :options="_orderBy(yearOptions, x => x.optionName, 'desc')"
+        density="comfortable"
       />
     </div>
     <div class="pb-4">
@@ -156,7 +152,7 @@
         <div class="title-3" v-else>{{ average?.toFixed(2) }} %</div>
       </div>
     </div>
-    <div>
+    <div v-if="isAdmin">
       <div>
         <div class="d-flex justify-space-between align-center">
           <div class="title-2 mb-2">Commision</div>
@@ -266,6 +262,10 @@
 
 <script setup lang="ts">
 const dayjs = useDayjs();
+
+const user = useUser();
+const isAdmin = computed(() => user.value?.role?.reportPermission == 'A');
+
 const yearOptions = computed(() =>
   Array(dayjs().year() + 1 - 2024)
     .fill(2024)
@@ -276,9 +276,7 @@ const { data: grading } = useCachedGetFetch('performance-commision');
 
 const { data: staffOptions } = await useStaffReportOptions();
 
-const selectedStaff = ref(
-  _isEmpty(staffOptions.value) ? null : staffOptions.value[0]
-);
+const selectedStaff = defineModel('staff');
 const selectedMonth = ref(monthOptions.find(x => x.id == dayjs().month()));
 const selectedYear = ref({ id: dayjs().year(), optionName: dayjs().year() });
 

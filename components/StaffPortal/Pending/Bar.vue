@@ -1,40 +1,56 @@
 <template>
-  <CHContainer class="c-order-item-bar" v-ripple @click="$router.push(toPath)">
-    <div class="order-item-bar">
-      <div class="d-flex flex-column">
-        <div class="d-flex gap-8 align-center">
-          <div class="title-2">
-            #{{ orderItem?.order?.no }} - {{ orderItem?.no }}
-            {{ orderItem?.itemCategory?.name }}
-          </div>
-          <v-icon color="yellow-darken-2" size="18" v-if="orderItem?.isExpress">
-            mdi-flash
-          </v-icon>
-          <v-icon
-            v-if="props.orderItem?.hasRemark || props.staffTask?.hasRemark"
-            color="red"
-            size="18"
-          >
-            mdi-message-bulleted
-          </v-icon>
+  <CHContainer
+    class="c-order-item-bar d-flex gap-10"
+    v-ripple
+    @click="$router.push(toPath)"
+  >
+    <div class="c-image">
+      <CHObject
+        v-if="!_isEmpty(orderItem?.mainImageKeys)"
+        :objectKey="orderItem?.mainImageKeys![0]!"
+        hide-action
+      />
+    </div>
+    <div class="d-flex flex-column flex-1">
+      <div class="d-flex gap-8 align-center">
+        <div class="text-body-1 font-weight-bold">
+          #{{ orderItem?.order?.no }} - {{ orderItem?.no }}
+          {{ orderItem?.itemCategory?.name }}
         </div>
-        <div v-if="props.staffTask" class="body-1 mt-1">
-          {{ props.staffTask?.serviceOption?.service?.name }}
-        </div>
-        <div v-else class="body-1 mt-1">
-          <div
-            v-for="so in _slice(
-              orderItem.serviceOption,
-              0,
-              orderItem.serviceOption?.length > 3 ? 2 : 3
-            )"
-          >
-            {{ so.service?.name }}
-          </div>
-          <div v-if="orderItem.serviceOption?.length > 3">More ...</div>
-        </div>
+        <v-icon color="yellow-darken-2" size="18" v-if="orderItem?.isExpress">
+          mdi-flash
+        </v-icon>
+        <v-icon
+          v-if="props.orderItem?.hasRemark || props.staffTask?.hasRemark"
+          color="red"
+          size="18"
+        >
+          mdi-message-bulleted
+        </v-icon>
       </div>
-      <div class="d-flex align-end flex-column">
+      <div v-if="props.staffTask" class="text-body-2 mt-1">
+        {{ props.staffTask?.serviceOption?.service?.name }}
+      </div>
+      <div v-else class="text-body-2 mt-1">
+        <div
+          v-for="so in _slice(
+            orderItem.serviceOption,
+            0,
+            orderItem.serviceOption?.length > 3 ? 2 : 3
+          )"
+        >
+          {{ so.service?.name }}
+        </div>
+        <div v-if="orderItem.serviceOption?.length > 3">More ...</div>
+      </div>
+      <div class="text-caption rack-text mt-1">
+        {{
+          props?.orderItem?.rackRow
+            ? `${props?.orderItem?.rackRow?.rack?.name ?? ''} ${props?.orderItem?.rackRow?.name ?? ''}`
+            : 'Off Rack'
+        }}
+      </div>
+      <div class="d-flex align-end flex-column mt-1">
         <b
           class="font-weight-semibold text-body-2"
           style="color: red"
@@ -44,7 +60,7 @@
         </b>
         <div
           :class="[
-            'title-3 timer text-end text-no-wrap',
+            'font-weight-semibold text-body-2 timer text-end text-no-wrap',
             { 'error-timer': _startsWith(timer, '-') },
           ]"
         >
@@ -54,25 +70,7 @@
     </div>
   </CHContainer>
 </template>
-<style lang="scss" scoped>
-.c-order-item-bar {
-  border-bottom: 1px solid $grey-color;
-  padding-bottom: 15px;
-  padding-top: 15px;
-  .order-item-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 5px;
-    .timer {
-      color: $success-dark-color;
-    }
-    .error-timer {
-      color: $error-dark-color;
-    }
-  }
-}
-</style>
+
 <script lang="ts" setup>
 import type { OrderItemDTO, StaffTaskDTO } from '@stealzone/shared';
 
@@ -126,3 +124,41 @@ onBeforeUnmount(() => {
 //             {{ props.orderItem?.itemCategory?.name }}
 // })
 </script>
+
+<style lang="scss" scoped>
+.c-order-item-bar {
+  border-bottom: 1px solid $grey-color;
+  padding-bottom: 15px;
+  padding-top: 15px;
+
+  .timer {
+    color: $success-dark-color;
+  }
+  .error-timer {
+    color: $error-dark-color;
+  }
+}
+.c-image {
+  min-height: 90px;
+  height: 90px;
+  min-width: 90px;
+  width: 90px;
+  border-radius: $secondary-border-radius;
+  overflow: hidden;
+}
+
+.rack-text {
+  position: relative;
+  padding-left: 8px;
+  margin-top: 2px;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background-color: $primary-color;
+  }
+}
+</style>

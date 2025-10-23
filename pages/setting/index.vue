@@ -1,9 +1,9 @@
 <template>
-  <CHPage :pKey max-height="unset" hideHeader fluid rightPageWidth="320px">
-    <template #right-sub-page v-if="!smAndDown">
-      <SettingSideBar />
-    </template>
-    <SettingSideBar v-if="smAndDown" />
+  <!-- <template #right-sub-page v-if="!smAndDown">
+    <SettingSideBar />
+  </template> -->
+  <div class="d-flex h-100">
+    <SettingSideBar v-if="smAndDown" class="w-100" />
     <CHCard class="c-setting-page mr-4" v-else fluid>
       <div class="c-setting">
         <CHContainer width-free>
@@ -27,7 +27,8 @@
         </div>
       </div>
     </CHCard>
-  </CHPage>
+    <SettingSideBar v-if="!smAndDown" />
+  </div>
 </template>
 
 <script lang="ts" setup>

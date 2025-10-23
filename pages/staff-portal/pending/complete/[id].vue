@@ -16,6 +16,18 @@
           </v-btn>
           <div class="title-2 header-text">{{ title }}</div>
         </div>
+        <CHDialog v-model="openRackManager">
+          <template #activator="{ props: activator }">
+            <v-btn v-bind="activator" icon flat color="primary" variant="text">
+              <Icon
+                name="material-symbols:shelves-outline-rounded"
+                class="text-white"
+                size="24"
+              ></Icon>
+            </v-btn>
+          </template>
+          <StaffPortalRackManager :orderItem="data?.orderItem" />
+        </CHDialog>
       </CHContainer>
       <CHContainer
         class="d-flex justify-space-between w-100 header-text mb-1 py-0"
@@ -61,7 +73,7 @@
           class="rounded-lg overflow-hidden"
           :key="image"
         >
-          <CHObject :objectKey="image" hide-action />
+          <CoreImage :image :images="orderItem?.imageBeforeKeys" />
         </div>
       </CHContainer>
     </div>
@@ -134,11 +146,14 @@ const handleTouchUp = () => {
     body: formData,
     onSuccess: () => {
       snakbar.success('Updated');
-      router.back();
+      openRackManager.value = true;
+      // router.back();
     },
     onError: () => (confirmPending.value = false),
   });
 };
+
+const openRackManager = ref(false);
 </script>
 
 <style lang="scss" scoped>
@@ -174,6 +189,7 @@ const handleTouchUp = () => {
       .service-item {
         padding: 15px 0;
         border-bottom: 1px solid $primary-border-color;
+        border-radius: unset !important;
         &:first-child {
           margin-top: 5px;
         }

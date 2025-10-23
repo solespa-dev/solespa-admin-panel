@@ -68,6 +68,7 @@
             style="overflow: hidden"
           >
             <StaffTaskCardService
+              @click="handleRedirect(opt)"
               class="service-item"
               :serviceOption="opt"
               :orderItem="data"
@@ -89,12 +90,77 @@
           class="rounded-lg overflow-hidden"
           :key="image"
         >
-          <CHObject :objectKey="image" hide-action />
+          <CoreImage :image :images="data?.imageBeforeKeys" />
         </div>
       </CHContainer>
     </div>
   </div>
 </template>
+
+<script lang="ts" setup>
+import type { OrderItemDTO, ServiceOptionDTO } from '@stealzone/shared';
+
+useHead({ title: 'Staff Portal - QC' });
+definePageMeta({ layout: 'staff-portal' });
+
+const route = useRoute();
+const user = useUser();
+const isQCMaster = computed(() => user.value?.role.isQCMaster);
+
+const selected = ref([]);
+const loading = ref(false);
+
+const reg = useRefreshState('order-item/ready-to-qc');
+const { data, refresh } = useCachedGetFetch<OrderItemDTO>(
+  `/order-item/one/${route.params?.id}`,
+  { watch: [reg.state] }
+);
+
+const serviceOption = computed(() => {
+  return _orderBy(
+    (data.value?.serviceOption ?? []).map(x => ({
+      ...x,
+      latestStaffTask: _maxBy(
+        data.value?.staffTask?.filter(y => y.serviceOption.id == x.id),
+        y => y.version
+      ),
+    })),
+    x => x.latestStaffTask?.estStartedAt
+  );
+});
+
+const title = computed(() => {
+  const order = data.value?.order;
+  return `#${order?.no} - ${data.value?.no} ${data.value?.itemCategory?.name}`;
+});
+
+const { orderItemConvertor } = useStatus();
+
+const orderItemStatus = computed(() => orderItemConvertor(data.value?.status));
+const canQC = computed(
+  () =>
+    data.value?.approvedAt == null &&
+    isQCMaster &&
+    orderItemStatus.value.value == 'Pending QC'
+);
+
+const handleToggle = v => {
+  if (selected.value.includes(v))
+    selected.value = selected.value.filter(x => x != v);
+  else selected.value.push(v);
+};
+
+const router = useRouter();
+
+const handleRedirect = (opt: ServiceOptionDTO) => {
+  if (user.value?.id != opt.latestStaffTask?.staff?.id) return;
+  if (['P ', 'IP'].includes(opt.latestStaffTask?.status))
+    router.push(`/staff-portal/task/${opt.latestStaffTask?.id}`);
+  if (opt.latestStaffTask?.status == 'TU')
+    router.push(`/staff-portal/pending/complete/${opt.latestStaffTask?.id}`);
+};
+</script>
+
 <style lang="scss" scoped>
 .c-qc-page {
   display: flex;
@@ -167,58 +233,3 @@
   }
 }
 </style>
-<script lang="ts" setup>
-import type { OrderItemDTO } from '@stealzone/shared';
-
-useHead({ title: 'Staff Portal - QC' });
-definePageMeta({ layout: 'staff-portal' });
-
-const route = useRoute();
-const user = useUser();
-const isQCMaster = computed(() => user.value?.role.isQCMaster);
-
-const selected = ref([]);
-const loading = ref(false);
-
-const reg = useRefreshState('order-item/ready-to-qc');
-const { data, refresh } = useCachedGetFetch<OrderItemDTO>(
-  `/order-item/one/${route.params?.id}`,
-  { watch: [reg.state] }
-);
-
-const serviceOption = computed(() => {
-  return _orderBy(
-    (data.value?.serviceOption ?? []).map(x => ({
-      ...x,
-      latestStaffTask: _maxBy(
-        data.value?.staffTask?.filter(y => y.serviceOption.id == x.id),
-        y => y.version
-      ),
-    })),
-    x => x.latestStaffTask?.estStartedAt
-  );
-});
-
-const title = computed(() => {
-  const order = data.value?.order;
-  return `#${order?.no} - ${data.value?.no} ${data.value?.itemCategory?.name}`;
-});
-
-const { orderItemConvertor } = useStatus();
-
-const orderItemStatus = computed(() => orderItemConvertor(data.value?.status));
-const canQC = computed(
-  () =>
-    data.value?.approvedAt == null &&
-    isQCMaster &&
-    orderItemStatus.value.value == 'Ready For QC'
-);
-
-const handleToggle = v => {
-  if (selected.value.includes(v))
-    selected.value = selected.value.filter(x => x != v);
-  else selected.value.push(v);
-};
-
-const router = useRouter();
-</script>

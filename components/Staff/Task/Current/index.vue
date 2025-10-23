@@ -208,8 +208,6 @@ watch([staffWorkingHour, start, leave], ([staffWorkingHours]) => {
   }
 
   for (const leave of leaveLib.value) {
-    console.log(leave);
-    console.log(backgroundEvents.value);
     if (leave.type == 'Offday Switching') {
       const from = backgroundEvents.value.filter(x =>
         x.start.isSame(leave.date, 'day')

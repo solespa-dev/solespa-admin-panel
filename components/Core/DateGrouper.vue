@@ -25,6 +25,7 @@ const props = defineProps({
   bgColor: String,
   transform: { type: Function, default: (x: any) => x },
   sortDirection: { type: String as PropType<'asc' | 'desc'>, default: 'asc' },
+  subOrderBy: String,
 });
 
 const dayjs = useDayjs();
@@ -42,7 +43,11 @@ const data = computed(() => {
   let arr: any[] = [];
   for (const [date, tasks] of Object.entries(group)) {
     arr.push(date == dayjs().format('DD.MM.YYYY') ? 'Today' : date);
-    arr = [...arr, ..._flatten(tasks)];
+    let _tasks = _flatten(tasks);
+    if (props.subOrderBy) {
+      _tasks = _orderBy(_tasks, props.subOrderBy, 'asc');
+    }
+    arr = [...arr, ..._tasks];
   }
   return arr;
 });

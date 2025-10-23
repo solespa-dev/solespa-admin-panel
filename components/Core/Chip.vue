@@ -14,7 +14,13 @@
 const props = defineProps({
   type: {
     type: String as PropType<
-      'info' | 'success' | 'error' | 'warning' | 'pending' | 'dangerous' | string
+      | 'info'
+      | 'success'
+      | 'error'
+      | 'warning'
+      | 'pending'
+      | 'dangerous'
+      | string
     >,
     default: 'info',
   },
@@ -39,7 +45,6 @@ const props = defineProps({
 }
 
 .info-chip {
-  background-color: $blue-color;
   color: $info-color;
 }
 

@@ -38,6 +38,9 @@
         <div class="text-caption rack-text">
           {{ props.task?.rackName ?? 'Off Rack' }}
         </div>
+        <div class="text-caption text-end mt-1" v-if="props.task?.qcBy">
+          Reject By: {{ props.task?.qcBy }}
+        </div>
       </div>
     </div>
 
@@ -45,7 +48,7 @@
       <CoreChip :type="status.type" class="px-3 text-caption">
         {{ status.value }}
       </CoreChip>
-      <div class="text-caption text-disabled">
+      <div class="text-caption text-grey">
         {{ $dayjs(props.task?.estStartedAt).format('hh:mm a') }} -
         {{ $dayjs(props.task?.estEndedAt).format('hh:mm a') }}
         <span style="white-space: nowrap">
@@ -108,6 +111,7 @@ const status = computed(() => staffTaskConvertor(props.task?.status));
     content: '';
     position: absolute;
     left: 0;
+    top: 0;
     width: 3px;
     height: 100%;
     background-color: $primary-color;

@@ -70,23 +70,33 @@
       </v-col>
 
       <v-col cols="12">
-        <CHFormSection title="Offdays & Annual Leave Limit">
+        <CHFormSection title="Offdays">
           <v-col cols="12" sm="6" class="col">
             <CHInputSelect
               v-model="offdays"
               :options="dayOptions"
               label="Offdays"
-              required
               multiple
             />
           </v-col>
 
-          <v-col cols="12" sm="6" class="col">
+          <v-col cols="12" sm="3" class="col">
             <CHInputText
-              v-model="form.leaveLimit"
-              label="Annual Leave Limit (Days)"
+              v-model="form.annualLeaveLimit"
+              label="Annual Leave Limit"
               required
               number
+              suffix="days"
+            />
+          </v-col>
+
+          <v-col cols="12" sm="3" class="col">
+            <CHInputText
+              v-model="form.paternityLeaveLimit"
+              label="Paternity Leave Limit"
+              required
+              number
+              suffix="days"
             />
           </v-col>
         </CHFormSection>
@@ -105,7 +115,7 @@
               {{
                 form.validEndAt
                   ? $dayjs(form.validEndAt).format('DD/MM/YYYY')
-                  : ''
+                  : 'Forever'
               }}
             </b>
           </template>
@@ -118,7 +128,64 @@
           </v-col>
 
           <v-col cols="12" sm="6" class="col">
-            <CHInputDatePicker v-model="form.validEndAt" label="Valid End At" />
+            <CHInputDatePicker
+              v-model="form.validEndAt"
+              label="Valid End At"
+              clearable
+            />
+          </v-col>
+        </CHFormSection>
+      </v-col>
+
+      <v-col cols="12">
+        <CHFormSection title="Start Task Precondition">
+          <v-col cols="6" sm="2" class="col">
+            <CHInputText
+              label="To Arrange"
+              v-model.number="form.startTaskPrecondition.toArrange"
+              number
+              :min="0"
+              required
+            />
+          </v-col>
+
+          <v-col cols="6" sm="2" class="col">
+            <CHInputText
+              label="To Photo"
+              v-model.number="form.startTaskPrecondition.toPhoto"
+              number
+              :min="0"
+              required
+            />
+          </v-col>
+
+          <v-col cols="6" sm="2" class="col">
+            <CHInputText
+              label="To Respond"
+              v-model.number="form.startTaskPrecondition.toRespond"
+              number
+              :min="0"
+              required
+            />
+          </v-col>
+          <v-col cols="6" sm="2" class="col">
+            <CHInputText
+              label="To Fulfill"
+              v-model.number="form.startTaskPrecondition.toFulfill"
+              number
+              :min="0"
+              required
+            />
+          </v-col>
+
+          <v-col cols="12" sm="4" class="col">
+            <CHInputText
+              label="To IP + TU + QC"
+              v-model.number="form.startTaskPrecondition.toIpTuQc"
+              number
+              :min="0"
+              required
+            />
           </v-col>
         </CHFormSection>
       </v-col>
@@ -160,7 +227,7 @@
             button-color="error"
             button-variant="tonal"
           />
-          <v-divider vertical class="ml-4"></v-divider>
+          <v-divider v-if="form.id" vertical class="ml-3 mr-4"></v-divider>
           <CHInputSwitch
             v-model="form.active"
             label="Active"
@@ -187,18 +254,43 @@ const emits = defineEmits(['delete']);
 
 const stack = useStackState();
 
+const dayjs = useDayjs();
+
 const pKey = 'staff';
 const { form, setForm, reset, isUpdate } = useForm<StaffDTO>({
   key: pKey,
   url: pKey,
-  defaultValue: { active: true, person: { address: {} }, offdays: [] },
+  defaultValue: {
+    active: true,
+    person: { address: {} },
+    offdays: [],
+    specialisedService: [],
+    validStartFrom: dayjs().format('YYYY-MM-DD'),
+    startTaskPrecondition: {
+      toArrange: 0,
+      toPhoto: 0,
+      toRespond: 0,
+      toFulfill: 30,
+      toIpTuQc: 30,
+    },
+  },
   appearance: { header: { title: 'Staff' } },
 });
 
 watch(
   () => props.item,
   x => {
-    if (x) setForm(x);
+    if (x)
+      setForm({
+        ...x,
+        startTaskPrecondition: {
+          toArrange: x.startTaskPrecondition?.toArrange ?? 0,
+          toPhoto: x.startTaskPrecondition?.toPhoto ?? 0,
+          toRespond: x.startTaskPrecondition?.toRespond ?? 0,
+          toFulfill: x.startTaskPrecondition?.toFulfill ?? 30,
+          toIpTuQc: x.startTaskPrecondition?.toIpTuQc ?? 30,
+        },
+      });
     else reset();
   },
   { immediate: true }

@@ -324,9 +324,10 @@ const handleRealtimeEstimation = async () => {
       query: {
         order: {
           orderItem: order.value?.orderItem?.map(x => ({
-            ...x,
+            id: x.id,
             itemCategory: _pick(x?.itemCategory, ['id']),
             serviceOption: x.serviceOption?.map(y => ({ id: y.id })),
+            isExpress: x.isExpress,
           })),
         },
       },

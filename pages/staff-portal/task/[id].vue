@@ -9,12 +9,24 @@
           size="32"
           flat
           color="primary"
-          @click="$router.replace(`/staff-portal/task#${route.params.id}`)"
+          @click="$router.back()"
         >
           <v-icon size="24">mdi-chevron-left</v-icon>
         </v-btn>
         <div class="title-2 header-text">{{ title }}</div>
       </div>
+      <CHDialog v-model="openRackManager">
+        <template #activator="{ props: activator }">
+          <v-btn v-bind="activator" icon flat color="primary" variant="text">
+            <Icon
+              name="material-symbols:shelves-outline-rounded"
+              class="text-white"
+              size="24"
+            ></Icon>
+          </v-btn>
+        </template>
+        <StaffPortalRackManager :orderItem="data?.orderItem" />
+      </CHDialog>
     </CHContainer>
     <CHContainer
       class="d-flex justify-space-between w-100 header-text mb-1 py-0"
@@ -74,6 +86,7 @@
         :orderItem="data?.orderItem"
         for-task
         class="pt-5"
+        @to-rack="openRackManager = true"
       />
     </CHContainer>
   </StaffPortalPageBody>
@@ -120,6 +133,8 @@ const title = computed(() => {
   const order = data.value?.orderItem?.order;
   return `#${order?.no} - ${data.value?.orderItem?.no} ${data.value?.orderItem?.itemCategory?.name}`;
 });
+
+const openRackManager = ref(false);
 </script>
 
 <style lang="scss" scoped>

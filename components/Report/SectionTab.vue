@@ -1,6 +1,7 @@
 <template>
   <div class="c-tab">
     <div
+      v-if="isAdmin"
       :class="['tab', { 'tab-active': value == 0 }]"
       @click="handleSelect(0)"
     >
@@ -14,6 +15,25 @@
     </div>
   </div>
 </template>
+<script setup lang="ts">
+const value = defineModel('modelValue');
+
+const router = useRouter();
+
+const user = useUser();
+const isAdmin = computed(() => user.value?.role?.reportPermission == 'A');
+
+const handleSelect = (index: number) => {
+  value.value = index;
+  router.push('#' + index);
+};
+
+onBeforeMount(() => {
+  const hash = window.location.hash;
+  if (hash) value.value = parseInt(hash.replace('#', ''));
+});
+</script>
+
 <style lang="scss" scoped>
 .c-tab {
   display: flex;
@@ -49,18 +69,3 @@
   }
 }
 </style>
-<script setup lang="ts">
-const value = defineModel('modelValue');
-
-const router = useRouter();
-
-const handleSelect = (index: number) => {
-  value.value = index;
-  router.push('#' + index);
-};
-
-onBeforeMount(() => {
-  const hash = window.location.hash;
-  if (hash) value.value = parseInt(hash.replace('#', ''));
-});
-</script>

@@ -10,6 +10,8 @@
 import { Chart } from 'vue-chartjs';
 const props = defineProps({ startDate: String, endDate: String });
 
+const dayjs = useDayjs();
+
 const reg = useRefreshState('order');
 const { data: branchSale } = useCachedGetFetch<any[]>('payment/sale/branch', {
   query: () => ({ startDate: props.startDate, endDate: props.endDate }),
@@ -50,7 +52,9 @@ const data = computed(() => {
     const xDic = Object.fromEntries(x.map(y => [y.date, y.total]));
     return dates.map(y => _get(xDic, y as string) ?? 0);
   };
-  labels = dates;
+  labels = dates.map(x =>
+    dayjs(x).format(dates?.length > 30 ? 'DD MMM' : 'DD')
+  );
   const lengthOfSale = (branchSale.value ?? [])?.length;
   datasets = (branchSale.value ?? [])?.map((x, i) => ({
     type: 'line',

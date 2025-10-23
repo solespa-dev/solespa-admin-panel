@@ -23,7 +23,7 @@ const tab = ref('all');
 const tabs = computed(() => [
   { title: 'All', value: 'all', amount: data?.value?.length },
   { title: 'Overdue', value: 'overdue', amount: overdueTasks?.value?.length },
-  { title: 'To Redo', value: 'to-redo', amount: toRedoTasks?.value?.length },
+  { title: 'To Re-TU', value: 'to-re-tu', amount: toRedoTasks?.value?.length },
 ]);
 
 const dayjs = useDayjs();
@@ -37,12 +37,12 @@ const overdueTasks = computed(() => {
   );
 });
 const toRedoTasks = computed(() => {
-  return data?.value?.filter(task => task.isRedoTask);
+  return data?.value?.filter(task => task.qcBy);
 });
 
 const tasks = computed(() => {
   if (tab.value === 'overdue') return overdueTasks.value;
-  if (tab.value === 'to-redo') return toRedoTasks.value;
+  if (tab.value === 'to-re-tu') return toRedoTasks.value;
   return data?.value;
 });
 </script>

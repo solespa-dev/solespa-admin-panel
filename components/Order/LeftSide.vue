@@ -52,8 +52,8 @@
     </CHContainer>
     <div class="c-order-body">
       <OrderDetailInfo :order>
-        <v-divider></v-divider>
-        <POSCart :order existing-order />
+        <v-divider v-if="!hidePrice"></v-divider>
+        <POSCart v-if="!hidePrice" :order existing-order />
       </OrderDetailInfo>
     </div>
   </CHCard>
@@ -64,6 +64,9 @@ import type { OrderDTO } from '@stealzone/shared';
 
 const props = defineProps({ order: Object as PropType<OrderDTO> });
 const emits = defineEmits(['refresh', 'copyQrCodeLink']);
+
+const user = useUser();
+const hidePrice = computed(() => user.value?.role?.hidePrice);
 </script>
 
 <style lang="scss" scoped>

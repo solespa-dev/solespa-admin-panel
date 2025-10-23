@@ -1,28 +1,29 @@
 <template>
-  <CHPage :pKey hide-header>
-    <CHCard class="h-100 d-flex flex-column overflow-hidden">
-      <CHContainer width-free class="pb-0">
-        <div class="d-flex justify-space-between align-center">
-          <h3 class="font-weight-semibold">Order</h3>
-        </div>
-      </CHContainer>
-      <CHContainer class="flex-1 h-100 overflow-auto" width-free>
-        <CHTable @click:row="handleView">
-          <template #[TableColumnType.TABLE_CHIP]="{ item }">
-            <OrderChip :status="item"></OrderChip>
-          </template>
-          <template #other="{ item, col }">
-            <div v-if="col.value == 'customer'">
-              <div class="text-body-2 font-weight-semibold">
-                {{ item['name'] }}
-              </div>
-              <div class="text-caption">{{ item['phone'] }}</div>
+  <CHCard class="h-100 d-flex flex-column overflow-hidden">
+    <CHContainer width-free class="pb-0">
+      <div class="d-flex justify-space-between align-center">
+        <h3 class="font-weight-semibold">Order</h3>
+      </div>
+    </CHContainer>
+    <CHContainer class="flex-1 h-100 overflow-auto" width-free>
+      <CHTable @click:row="handleView">
+        <template #other="{ item, col }">
+          <div v-if="col.value == 'customer'">
+            <div class="text-body-2 font-weight-semibold">
+              {{ item['name'] }}
             </div>
-          </template>
-        </CHTable>
-      </CHContainer>
-    </CHCard>
-  </CHPage>
+            <div class="text-caption">{{ item['phone'] }}</div>
+          </div>
+          <div v-else-if="col.value == 'status'" class="d-flex gap-5">
+            <OrderChip :status="item?.status"></OrderChip>
+            <CoreChip type="dangerous" small v-if="item?.refundedAt != null">
+              Refunded
+            </CoreChip>
+          </div>
+        </template>
+      </CHTable>
+    </CHContainer>
+  </CHCard>
 </template>
 <script setup lang="ts">
 import type { OrderDTO } from '@stealzone/shared';
@@ -38,6 +39,9 @@ const { smAndDown } = useMediaQuery();
 
 const _page = useState('page-order', () => 1);
 
+const user = useUser();
+const hidePrice = computed(() => user.value?.role?.hidePrice);
+
 const { pKey } = usePage({ key: 'order' });
 const { page } = useTable(pKey, {
   columns: [
@@ -45,7 +49,7 @@ const { page } = useTable(pKey, {
       title: 'Status',
       value: 'status',
       priority: 100,
-      type: TableColumnType.TABLE_CHIP,
+      type: TableColumnType.OTHER,
     },
     {
       title: 'No',
@@ -77,7 +81,12 @@ const { page } = useTable(pKey, {
     },
     { title: 'Payment Method', value: 'paymentMethod', priority: 40 },
   ],
-  hideColumns: ['phone', 'name', 'soldBy'],
+  hideColumns: () => [
+    'phone',
+    'name',
+    'soldBy',
+    hidePrice.value ? 'amount' : '',
+  ],
 });
 
 watch(_page, x => (page.value = x), { immediate: true, once: true });

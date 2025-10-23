@@ -10,9 +10,9 @@
     </template>
     <CHCard>
       <CHContainer>
-        <h3>Setting</h3>
+        <h3>Export</h3>
       </CHContainer>
-      <CHContainer>
+      <CHContainer class="pt-2">
         <div class="d-flex gap-10 mb-3">
           <div class="flex-1 text-body-1">
             Staff: <b>{{ staffName }}</b>
@@ -24,11 +24,17 @@
         <!-- <div class="mb-3">
           <CHInputText hideDetails v-model="penaltyLimit" label="Reject Penalty Limit" number />
         </div> -->
-        <v-checkbox v-model="taskComplete" label="Task Complete" hide-details />
+        <v-checkbox
+          v-model="taskComplete"
+          label="Task Complete"
+          hide-details
+          density="comfortable"
+        />
         <v-checkbox
           v-model="taskCompleteEarly"
           label="Task Complete (Early)"
           hide-details
+          density="comfortable"
         />
       </CHContainer>
       <!-- <v-checkbox v-model="penaltyReturn" label="Penalty (Return Service)" hide-details />
@@ -37,6 +43,7 @@
         <CHButton
           class="w-100"
           @click="handleExport"
+          color="success"
           :disabled="!taskComplete && !taskCompleteEarly"
           :loading
         >

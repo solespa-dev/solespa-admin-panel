@@ -8,14 +8,26 @@
 
 <script lang="ts" setup>
 import { Chart } from 'vue-chartjs';
-const props = defineProps({ startDate: String, endDate: String });
+const props = defineProps({
+  variant: {
+    type: String as PropType<'amount' | 'quantity'>,
+    default: 'amount',
+  },
+  startDate: String,
+  endDate: String,
+});
 
 const reg = useRefreshState('order');
 const { data: serviceSale } = useCachedGetFetch<any[]>(
-  'order-item/sale/service',
+  () => `order-item/sale/service/${props.variant}`,
   {
     query: () => ({ startDate: props.startDate, endDate: props.endDate }),
-    watch: [() => props.startDate, () => props.endDate, reg.state],
+    watch: [
+      () => props.startDate,
+      () => props.endDate,
+      () => props.variant,
+      reg.state,
+    ],
   }
 );
 
@@ -24,7 +36,12 @@ const options = computed(() => {
     indexAxis: 'y',
     scales: {
       y: { ticks: { autoSkip: false }, beginAtZero: true },
-      x: { ticks: { callback: (value: any) => `RM ${value}` } },
+      x: {
+        ticks: {
+          callback: (value: any) =>
+            `${props.variant == 'amount' ? 'RM' : ''} ${value}`,
+        },
+      },
     },
     maintainAspectRatio: false,
     plugins: { legend: { display: false }, datalabels: { display: false } },

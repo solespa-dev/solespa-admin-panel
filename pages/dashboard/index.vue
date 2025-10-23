@@ -1,99 +1,91 @@
 <template>
-  <CHPage :pKey hide-header>
-    <div class="h-100 overflow-hidden d-flex flex-column">
-      <DashboardSectionTab v-model="sectionTabIndex" />
-      <div class="c-card">
-        <v-fade-transition>
-          <div
-            class="d-flex h-100 pb-4 pt-4 pr-4"
-            :style="`overflow-y: hidden; ${smAndDown ? 'flex-direction: column; padding-right: 0 !important;' : ''}`"
-            v-if="sectionTabIndex == 0"
+  <div class="h-100 overflow-hidden d-flex flex-column">
+    <DashboardSectionTab v-model="sectionTabIndex" />
+    <div class="c-card">
+      <v-fade-transition>
+        <div
+          class="d-flex h-100 pb-4 pt-4 pr-4"
+          :style="`overflow-y: hidden; ${smAndDown ? 'flex-direction: column; padding-right: 0 !important;' : ''}`"
+          v-if="sectionTabIndex == 0"
+        >
+          <DashboardTab
+            v-model="tabIndex"
+            v-if="!smAndDown"
+            :pendingTotal="dashboardPending?.length"
+            :inProgressTotal="dashboardInProgress?.length"
+            :pendingTUTotal="dashboardPendingTU?.length"
+            :pendingQCTotal="dashboardPendingQC?.length"
+            :pendingCollectionTotal="dashboardPendingCollection?.length"
+          />
+          <CHCard
+            :class="[
+              'h-100 dashboard-card',
+              { 'w-100': !smAndDown, 'mx-4': smAndDown },
+            ]"
           >
-            <DashboardTab
-              v-model="tabIndex"
-              v-if="!smAndDown"
-              :pendingTotal="dashboardPending?.length"
-              :inProgressTotal="dashboardInProgress?.length"
-              :pendingTUTotal="dashboardPendingTU?.length"
-              :pendingQCTotal="dashboardPendingQC?.length"
-              :pendingCollectionTotal="dashboardPendingCollection?.length"
-            />
-            <CHCard
-              :class="[
-                'h-100 dashboard-card',
-                { 'w-100': !smAndDown, 'mx-4': smAndDown },
-              ]"
-            >
-              <div class="h-100 d-flex flex-column" style="overflow-y: hidden">
-                <CHContainer
-                  class="pb-0 d-flex justify-space-between"
-                  width-free
-                >
-                  <h2 class="font-weight-semibold">Order Overview</h2>
-                  <v-menu
-                    location="bottom right"
-                    style="z-index: 100 !important"
-                  >
-                    <template #activator="{ props }">
-                      <v-btn icon size="36" variant="text" v-bind="props">
-                        <Icon
-                          name="material-symbols:settings-outline-rounded"
-                          size="24"
-                        />
-                      </v-btn>
-                    </template>
-                    <CHCard>
-                      <v-list>
-                        <CHDialog>
-                          <template #activator="{ props }">
-                            <v-list-item v-bind="props">
-                              <div class="d-flex align-center gap-8">
-                                <Icon
-                                  size="16"
-                                  name="material-symbols:category-outline-rounded"
-                                />
-                                Set Cetegories
-                              </div>
-                            </v-list-item>
-                          </template>
-                          <CHCard> <DashboardCategorySetting /> </CHCard>
-                        </CHDialog>
-                      </v-list>
-                    </CHCard>
-                  </v-menu>
-                </CHContainer>
-                <CHContainer class="c-branch-list flex-fill pb-0" width-free>
-                  <DashboardBranch
-                    v-for="branch in data"
-                    :branch="branch"
-                    :status="status"
-                    :dashboardPending
-                    :dashboardInProgress
-                    :dashboardPendingTU
-                    :dashboardPendingQC
-                    :dashboardPendingCollection
-                  />
-                </CHContainer>
-              </div>
-            </CHCard>
-            <DashboardTab
-              v-model="tabIndex"
-              v-if="smAndDown"
-              class="px-4"
-              :pendingTotal="dashboardPending?.length"
-              :inProgressTotal="dashboardInProgress?.length"
-              :pendingTUTotal="dashboardPendingTU?.length"
-              :pendingQCTotal="dashboardPendingQC?.length"
-              :pendingCollectionTotal="dashboardPendingCollection?.length"
-            />
-          </div>
-          <CHContainer class="analytics" v-else width-free>
-            <DashboardAnalytics> </DashboardAnalytics>
-          </CHContainer>
-        </v-fade-transition>
-      </div>
+            <div class="h-100 d-flex flex-column" style="overflow-y: hidden">
+              <CHContainer class="pb-0 d-flex justify-space-between" width-free>
+                <h2 class="font-weight-semibold">Order Overview</h2>
+                <v-menu location="bottom right" style="z-index: 100 !important">
+                  <template #activator="{ props }">
+                    <v-btn icon size="36" variant="text" v-bind="props">
+                      <Icon
+                        name="material-symbols:settings-outline-rounded"
+                        size="24"
+                      />
+                    </v-btn>
+                  </template>
+                  <CHCard>
+                    <v-list>
+                      <CHDialog>
+                        <template #activator="{ props }">
+                          <v-list-item v-bind="props">
+                            <div class="d-flex align-center gap-8">
+                              <Icon
+                                size="16"
+                                name="material-symbols:category-outline-rounded"
+                              />
+                              Set Cetegories
+                            </div>
+                          </v-list-item>
+                        </template>
+                        <CHCard> <DashboardCategorySetting /> </CHCard>
+                      </CHDialog>
+                    </v-list>
+                  </CHCard>
+                </v-menu>
+              </CHContainer>
+              <CHContainer class="c-branch-list flex-fill pb-0" width-free>
+                <DashboardBranch
+                  v-for="branch in data"
+                  :branch="branch"
+                  :status="status"
+                  :dashboardPending
+                  :dashboardInProgress
+                  :dashboardPendingTU
+                  :dashboardPendingQC
+                  :dashboardPendingCollection
+                />
+              </CHContainer>
+            </div>
+          </CHCard>
+          <DashboardTab
+            v-model="tabIndex"
+            v-if="smAndDown"
+            class="px-4"
+            :pendingTotal="dashboardPending?.length"
+            :inProgressTotal="dashboardInProgress?.length"
+            :pendingTUTotal="dashboardPendingTU?.length"
+            :pendingQCTotal="dashboardPendingQC?.length"
+            :pendingCollectionTotal="dashboardPendingCollection?.length"
+          />
+        </div>
+        <CHContainer class="analytics" v-else width-free>
+          <DashboardAnalytics> </DashboardAnalytics>
+        </CHContainer>
+      </v-fade-transition>
     </div>
-  </CHPage>
+  </div>
 </template>
 
 <script lang="ts" setup>

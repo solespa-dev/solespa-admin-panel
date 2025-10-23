@@ -25,6 +25,7 @@
             >
               Order #{{ order?.no }}
             </h3>
+
             <CustomerCard
               v-if="order?.customer"
               :customer="order?.customer"
@@ -44,7 +45,7 @@
             </div>
             <div class="w-100 d-flex flex-column gap-10">
               <div v-for="item in order?.orderItem ?? []">
-                <div class="d-flex gap-8 overflow-hidden w-100">
+                <div class="d-flex gap-8 overflow-hidden w-100 mb-3">
                   <v-icon
                     :color="item.pickedUpAt ? 'success' : 'grey'"
                     size="18"
@@ -86,8 +87,22 @@
                         - {{ so?.name }}
                       </div>
                     </div>
+                    <div class="text-caption rack-text mt-2">
+                      {{
+                        item?.rackRow
+                          ? `${item?.rackRow?.rack?.name ?? ''} ${item?.rackRow?.name ?? ''}`
+                          : 'Off Rack'
+                      }}
+                    </div>
                   </div>
                 </div>
+
+                <OrderDetailItemRemark
+                  class="action-bar mb-4"
+                  :orderItemId="item?.id"
+                  :orderId="order?.id"
+                  default-keep
+                />
 
                 <div class="d-flex overflow-x-auto gap-10">
                   <div
@@ -96,7 +111,7 @@
                     class="rounded-lg overflow-hidden"
                     :key="image"
                   >
-                    <CHObject :objectKey="image" hide-action />
+                    <CoreImage :image :images="item?.imageBeforeKeys" />
                   </div>
                 </div>
               </div>
@@ -152,7 +167,26 @@ const handleReset = () => {
   order.value = null;
 };
 
+const route = useRoute();
+
 onMounted(() => {
-  if (props.code) handleDetect(props.code);
+  if (props.code || route.query.code)
+    handleDetect(props.code ?? route.query.code);
 });
 </script>
+<style lang="scss" scoped>
+.rack-text {
+  position: relative;
+  padding-left: 8px;
+  margin-top: 2px;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background-color: $primary-color;
+  }
+}
+</style>

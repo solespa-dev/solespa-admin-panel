@@ -142,7 +142,6 @@ const handleConfirm = async form => {
 watch(
   () => props.item,
   x => {
-    console.log(x);
     if (x?.id) setForm(x);
     else reset();
   },

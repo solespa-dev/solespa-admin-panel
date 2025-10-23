@@ -27,6 +27,7 @@
 const props = defineProps({
   staff: Object,
   cKey: { type: String, required: true },
+  excludeIncomplete: Boolean,
 });
 
 const dayjs = useDayjs();
@@ -41,8 +42,9 @@ const { data, status } = useCachedGetFetch(
     query: () => ({
       start: start.value?.format('YYYY-MM-DD'),
       end: end.value?.format('YYYY-MM-DD'),
+      excludeIncomplete: props.excludeIncomplete,
     }),
-    watch: [reg.state, start],
+    watch: [reg.state, start, () => props.excludeIncomplete],
   } as FetchOptions<any>
 );
 
@@ -50,7 +52,7 @@ const pending = computed(() => status.value == 'pending');
 
 const _data = computed(() => {
   const group = _groupBy(data.value ?? [], x =>
-    dayjs(x.completedAt).format('ddd - DD.MM.YYYY')
+    dayjs(x.completedAt ?? x.estEndedAt).format('ddd - DD.MM.YYYY')
   );
   let arr: any[] = [];
   for (const [date, tasks] of Object.entries(group)) {

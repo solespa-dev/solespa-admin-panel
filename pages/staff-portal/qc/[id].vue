@@ -19,9 +19,21 @@
             mdi-flash
           </v-icon>
         </div>
-        <CoreChip :type="orderItemStatus.type">
+        <!-- <CoreChip :type="orderItemStatus.type">
           {{ orderItemStatus.value }}
-        </CoreChip>
+        </CoreChip> -->
+        <CHDialog v-model="openRackManager">
+          <template #activator="{ props: activator }">
+            <v-btn v-bind="activator" icon flat color="primary" variant="text">
+              <Icon
+                name="material-symbols:shelves-outline-rounded"
+                class="text-white"
+                size="24"
+              ></Icon>
+            </v-btn>
+          </template>
+          <StaffPortalRackManager :orderItem="data " />
+        </CHDialog>
       </CHContainer>
       <CHContainer
         class="d-flex gap-10 justify-start w-100 mb-2 py-0"
@@ -105,7 +117,7 @@
           class="rounded-lg overflow-hidden"
           :key="image"
         >
-          <CHObject :objectKey="image" hide-action />
+          <CoreImage :image :images="data?.imageBeforeKeys" />
         </div>
       </CHContainer>
     </div>
@@ -205,7 +217,7 @@ const canQC = computed(
   () =>
     data.value?.approvedAt == null &&
     isQCMaster &&
-    orderItemStatus.value.value == 'Ready For QC'
+    orderItemStatus.value.value == 'Pending QC'
 );
 
 const handleToggle = v => {
@@ -237,7 +249,8 @@ const handleReject = async () => {
     onSuccess: () => {
       selected.value = [];
       snakbar.success('Whole Process Rejected');
-      router.back();
+      openRackManager.value = true;
+      // router.back();
     },
   });
   loading.value = false;
@@ -250,10 +263,13 @@ const handleApprove = async () => {
   await usePatchFetch(`/order-item/approve/${data.value?.id}`, {
     onSuccess: () => {
       data.value.approvedAt = new Date().toISOString();
+      openRackManager.value = true;
     },
   });
   loading.value = false;
 };
+
+const openRackManager = ref(false);
 </script>
 
 <style lang="scss" scoped>

@@ -24,17 +24,23 @@
     >
       <template v-slot="{ item }">
         <CHContainer class="c-bar py-0">
-          <PendingListReadyBar :staffTask="item" isReadyToComplete>
-            <PendingListReadyCard
-              :item="item.orderItem"
-              :staffTaskId="item.id"
-              isReadyToComplete
-            />
-          </PendingListReadyBar>
+          <PendingListReadyBar
+            :staffTask="item"
+            isReadyToComplete
+            @click="handleOpenCard(item)"
+          />
         </CHContainer>
       </template>
     </CoreDateGrouper>
   </div>
+  <CHDialog :width="600" v-model="cardDialogOpen">
+    <PendingListReadyCard
+      v-if="selected"
+      :item="selected?.orderItem"
+      :staffTaskId="selected?.id"
+      isReadyToComplete
+    />
+  </CHDialog>
 </template>
 <script lang="ts" setup>
 import type { StaffTaskDTO } from '@stealzone/shared';
@@ -47,4 +53,15 @@ const { pKey } = usePage({ key: 'staff-task/ready-to-touch-up' });
 const { data, refresh, search, page, limit } = useTable<StaffTaskDTO>(pKey, {
   limit: -1,
 });
+
+const selected = ref<any>();
+const cardDialogOpen = ref(false);
+watch(cardDialogOpen, val => {
+  if (!val) selected.value = null;
+});
+
+const handleOpenCard = (item: any) => {
+  selected.value = item;
+  cardDialogOpen.value = true;
+};
 </script>

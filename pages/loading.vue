@@ -40,7 +40,7 @@ await Promise.all([
             x =>
               _pick(
                 adminAccessPermissionOptions.find(y => y.id === x),
-                ['path', 'param']
+                ['id', 'path', 'param']
               ) as { path: string; param: any }
           );
         const staffAccessPermission = user.value?.role?.staffAccessPermission;

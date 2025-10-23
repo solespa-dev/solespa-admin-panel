@@ -13,7 +13,7 @@ const openDB = (dbName: string, storeNames: string[]): Promise<IDBDatabase> => {
   if (dbInstance) return Promise.resolve(dbInstance);
 
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(dbName, 1);
+    const request = indexedDB.open(dbName, 2);
 
     request.onupgradeneeded = event => {
       const db = (event.target as IDBRequest).result;
@@ -93,10 +93,15 @@ export default () => {
       objectStore.getAll()
     );
 
-  const findAllKeys = (storeName: string) =>
-    _actionBuilder<string[]>(storeName, 'readonly', objectStore =>
-      objectStore.getAllKeys()
+  const findAllKeys = async (storeName: string) => {
+    const result = await _actionBuilder<string[]>(
+      storeName,
+      'readonly',
+      objectStore => objectStore.getAll()
     );
+
+    return _orderBy(result, x => x.createdAt, 'desc')?.map(x => x.id);
+  };
 
   const remove = async (storeName: string, id: string) =>
     _actionBuilder(storeName, 'readwrite', objectStore =>

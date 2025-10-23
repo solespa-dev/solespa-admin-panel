@@ -3,7 +3,7 @@
     <div style="height: 360px; width: 360px">
       <div
         class="d-flex justify-center align-center w-100 h-100"
-        v-if="!canCapture"
+      v-if="!canCapture"
       >
         <v-progress-circular :width="3" color="primary" indeterminate />
       </div>

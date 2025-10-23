@@ -1,29 +1,27 @@
 <template>
-  <CHPage :pKey hide-header>
-    <div class="h-100 overflow-hidden d-flex flex-column">
-      <PendingListSectionTab v-model="tabIndex" v-if="smAndDown" />
-      <CHCard :class="['h-100', { 'has-tab': smAndDown }]">
-        <!-- <CHContainer width-free class="pb-0">
+  <div class="h-100 overflow-hidden d-flex flex-column">
+    <PendingListSectionTab v-model="tabIndex" v-if="smAndDown" />
+    <CHCard :class="['h-100', { 'has-tab': smAndDown }]">
+      <!-- <CHContainer width-free class="pb-0">
           <div class="d-flex justify-space-between align-center">
             <h3 class="font-weight-semibold">
               {{ smAndDown ? undefined : 'Pending List' }}
             </h3>
           </div>
         </CHContainer> -->
-        <div class="c-pending-list">
-          <div v-show="!smAndDown || tabIndex == 0" class="c-pending-list-code">
-            <ClientOnly> <PendingListReadyToComplete /> </ClientOnly>
-          </div>
-          <div v-show="!smAndDown || tabIndex == 1" class="c-pending-list-code">
-            <ClientOnly> <PendingListReadyToQC /> </ClientOnly>
-          </div>
-          <div v-show="!smAndDown || tabIndex == 2" class="c-pending-list-code">
-            <ClientOnly> <PendingListOnHold /> </ClientOnly>
-          </div>
+      <div class="c-pending-list">
+        <div v-show="!smAndDown || tabIndex == 0" class="c-pending-list-code">
+          <ClientOnly> <PendingListReadyToComplete /> </ClientOnly>
         </div>
-      </CHCard>
-    </div>
-  </CHPage>
+        <div v-show="!smAndDown || tabIndex == 1" class="c-pending-list-code">
+          <ClientOnly> <PendingListReadyToQC /> </ClientOnly>
+        </div>
+        <div v-show="!smAndDown || tabIndex == 2" class="c-pending-list-code">
+          <ClientOnly> <PendingListOnHold /> </ClientOnly>
+        </div>
+      </div>
+    </CHCard>
+  </div>
 </template>
 <style lang="scss" scoped>
 .has-tab {

@@ -75,14 +75,20 @@
         </div>
       </template>
 
-      
       <StaffTaskCard :staffTaskId="opt?.latestStaffTask?.id!" />
     </CHDialog>
+    <div class="text-caption rack-text ml-1">
+      {{
+        item?.rackRow
+          ? `${item?.rackRow?.rack?.name ?? ''} ${item?.rackRow?.name ?? ''}`
+          : 'Off Rack'
+      }}
+    </div>
   </CHContainer>
 </template>
 
 <script setup lang="ts">
-import type { OrderDTO, OrderItemDTO, StaffTaskDTO } from '@stealzone/shared';
+import type { OrderDTO, OrderItemDTO } from '@stealzone/shared';
 
 const props = defineProps({
   item: { type: Object as PropType<OrderItemDTO>, default: [] },
@@ -98,31 +104,13 @@ const { staffTaskConvertor, orderItemConvertor } = useStatus();
 const orderItemStatus = computed(() => orderItemConvertor(props.item?.status));
 
 const reg = useRefreshState(['staff-task', 'order']);
-const { data: staffTasks } = useCachedGetFetch<StaffTaskDTO>(
-  `/staff-task/order-item/${props.item?.id}`,
-  {
-    watch: [reg.state],
-  }
-);
-
-// const processedServiceOption = computed(() => {
-//   return _orderBy(
-//     (props.item?.serviceOption ?? []).map(x => ({
-//       ...x,
-//       staffTask: _orderBy(staffTasks.value, x => x.version, 'desc')?.find(
-//         z => z.serviceOption?.id == x?.id
-//       ),
-//     })),
-//     x => x.staffTask?.estStartedAt
-//   );
-// });
 </script>
 
 <style lang="scss" scoped>
 .c-order-detail-side-item {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   cursor: pointer;
   padding-top: 20px;
   &:first-child {
@@ -190,6 +178,21 @@ const { data: staffTasks } = useCachedGetFetch<StaffTaskDTO>(
         }
       }
     }
+  }
+}
+
+.rack-text {
+  position: relative;
+  padding-left: 8px;
+  margin-top: 2px;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background-color: $primary-color;
   }
 }
 </style>

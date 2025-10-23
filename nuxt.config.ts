@@ -48,8 +48,12 @@ export default defineNuxtConfig({
         colors: {
           primary: '#1b44ad',
           primaryLight: '#e3e8f6',
+          successLight: 'rgb(199, 230, 171)',
+          errorLight: 'rgb(244, 200, 199)',
           warning: '#b38f07',
+          warningLight: 'rgb(245, 235, 176)',
           lavender: '#683cc2',
+          disabled: '#eeeeee',
         },
       },
     },

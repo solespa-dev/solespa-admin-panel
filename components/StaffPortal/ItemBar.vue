@@ -56,7 +56,7 @@
       </CHContainer>
     </template>
     <CHCard>
-      <CHForm :ch-key="pKey" h-fit-content>
+      <CHForm :ch-key="pKey" h-fit-content @submit="dialog = false">
         <v-col cols="12">
           <h3 class="font-weight-semibold">
             #{{ item?.order?.no }} {{ item?.no }} -
@@ -151,7 +151,7 @@ const rackRowId = computed({
 const pKey = 'order-item/pending-arrange';
 const { form, setForm } = useForm<OrderItemDTO>({
   key: pKey,
-  url: 'order-item',
+  url: 'order-item/to-arrange',
   appearance: { header: false },
 });
 

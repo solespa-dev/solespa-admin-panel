@@ -151,13 +151,21 @@
         >
           {{ timeline[1]?.value?.pickedUpBy?.name }}
         </OrderDetailItemProgressMilestone>
+
+        <OrderDetailItemProgressEditOrder
+          v-if="timeline[1]?.type == 'normal'"
+          :title="timeline[1]?.title"
+          :time="timeline[1]?.time"
+          :value="timeline[1]?.value"
+        />
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { OrderItemDTO, OrderDTO } from '@stealzone/shared';
+import type { OrderItemDTO, OrderDTO, OrderLogDTO } from '@stealzone/shared';
+
 import type { Dayjs } from 'dayjs';
 
 const props = defineProps({
@@ -177,6 +185,11 @@ const { data: shipmentTracking } = useCachedGetFetch<OrderItemDTO>(
   { watch: [shipmentReg.state] }
 );
 
+const { data: orderLog } = useCachedGetFetch<OrderLogDTO[]>(
+  () => `/order-log/order/${props.order?.id}`,
+  { watch: [shipmentReg.state] }
+);
+
 const dayjs = useDayjs();
 
 const groupedStaffTask = computed(() => {
@@ -184,10 +197,24 @@ const groupedStaffTask = computed(() => {
     firstScheduledOn: Dayjs;
     timeline: {
       [time: number]: {
-        type: string;
+        type:
+          | 'reassign'
+          | 'return'
+          | 'assign'
+          | 'task-complete'
+          | 'touchup-complete'
+          | 'adjust-date'
+          | 'qc-approve'
+          | 'pickup'
+          | 'Shipped'
+          | 'Delivered'
+          | 'task-reject'
+          | 'touchup-reject'
+          | 'normal';
         value: Record<string, any>;
         taskName?: string;
         time: string;
+        title: string;
       };
     };
   } = {};
@@ -287,6 +314,18 @@ const groupedStaffTask = computed(() => {
       time: y.createdAt,
       type: JSON.parse(y.content).status,
       value: JSON.parse(y.content),
+    };
+  });
+
+  (orderLog.value ?? [])?.forEach(y => {
+    let title;
+    if (y.type == 0) title = 'Edit Order';
+
+    obj.timeline[dayjs(y.createdAt).valueOf()] = {
+      time: y.createdAt,
+      title,
+      type: 'normal',
+      value: y,
     };
   });
 

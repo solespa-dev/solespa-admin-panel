@@ -190,7 +190,6 @@ useForm({
 });
 
 const handleToAttend = (v: { from: string; event: { staff: StaffDTO } }) => {
-  console.log(v.from);
   if (v.from == 'attend') return;
   form.value.attendedList.push(v.event);
   form.value.lateList = form.value.lateList.filter(

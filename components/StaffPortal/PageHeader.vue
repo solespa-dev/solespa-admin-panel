@@ -17,6 +17,15 @@
           <v-icon color="white">mdi-refresh</v-icon>
         </v-btn> -->
 
+          <v-btn
+            icon
+            flat
+            variant="text"
+            @click="navigateTo('/')"
+            color="white"
+          >
+            <Icon name="tabler:device-mobile-share" size="24"></Icon>
+          </v-btn>
           <CHDialog>
             <template #activator="{ props: activator }">
               <v-btn

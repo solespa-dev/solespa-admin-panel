@@ -1,31 +1,30 @@
 <template>
-  <div :target="{ order: { branch: { id: branch.id } } }" :fixedLimit="-1">
-    <div class="d-flex flex-column h-100" style="overflow: hidden">
-      <CHContainer class="d-flex flex-column gap-10 pb-0" v-if="!smAndDown">
-        <div class="d-flex align-center justify-space-between w-100">
-          <h3 class="font-weight-semibold">Pending Ship</h3>
-          <CHButton color="success" size="small" @click="refresh" icon>
-            <Icon name="material-symbols:refresh-rounded" size="18"></Icon>
-          </CHButton>
-        </div>
-      </CHContainer>
-      <CHContainer>
-        <CHInputSearch v-model="search" />
-      </CHContainer>
-      <CoreDateGrouper
-        :items="data?.items"
-        group-by="order.readyForCollectAt"
-        label="Completion Date :"
-      >
-        <template v-slot="{ item }">
-          <CHContainer class="c-bar py-0">
-            <ShipmentPendingBar :shipment="item">
-              <PendingListOnHoldForm :item="item" />
-            </ShipmentPendingBar>
-          </CHContainer>
-        </template>
-      </CoreDateGrouper>
-    </div>
+  <div class="d-flex flex-column h-100 overflow-hidden">
+    <CHContainer class="d-flex flex-column gap-10 pb-0" v-if="!smAndDown">
+      <div class="d-flex align-center justify-space-between w-100">
+        <h3 class="font-weight-semibold">Pending Ship</h3>
+        <CHButton color="success" size="small" @click="refresh" icon>
+          <Icon name="material-symbols:refresh-rounded" size="18"></Icon>
+        </CHButton>
+      </div>
+    </CHContainer>
+    <CHContainer>
+      <CHInputSearch v-model="search" />
+    </CHContainer>
+    <CoreDateGrouper
+      :items="data?.items"
+      group-by="latestApprovedAt"
+      label="Approved Date :"
+      subOrderBy="order.no"
+    >
+      <template v-slot="{ item }">
+        <CHContainer class="c-bar py-0">
+          <ShipmentPendingBar :shipment="item">
+            <PendingListOnHoldForm :item="item" />
+          </ShipmentPendingBar>
+        </CHContainer>
+      </template>
+    </CoreDateGrouper>
   </div>
 </template>
 <script setup lang="ts">

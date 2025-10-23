@@ -1,24 +1,26 @@
 <template>
-  <CHPage
-    :pKey
-    hide-header
-    :page-width="customerSelected && !smAndDown ? '320px' : 'unset'"
-    right-page-width="100%"
-  >
+  <div class="d-flex h-100">
     <CustomerDetail
       v-model="customerSelected"
       v-if="customerSelected && smAndDown"
       @back="customerSelected = null"
+      class="h-100"
     />
-    <CHCard v-if="!smAndDown || customerSelected == null" class="c-card">
+    <CHCard
+      v-if="!smAndDown || customerSelected == null"
+      class="c-card"
+      :style="{ maxWidth: customerSelected && !smAndDown ? '320px' : 'unset' }"
+    >
       <div class="d-flex flex-column h-100 overflow-hidden">
         <CHContainer width-free>
           <div class="mb-4 d-flex justify-space-between align-center">
-            <h2 class="font-weight-semibold">Customer</h2>
-            <div class="d-flex gap-5 align-center">
+            <div class="d-flex align-center flex-wrap" style="gap: 0px 10px">
+              <h2 class="font-weight-semibold">Customer</h2>
               <div class="text-caption mr-2">
-                Total: {{ data?.totalItems ?? 0 }}
+                (Total: {{ data?.totalItems ?? 0 }})
               </div>
+            </div>
+            <div class="d-flex gap-5 align-center">
               <CHButton @click="refresh" color="success" icon size="small">
                 <Icon name="material-symbols:refresh-rounded" size="18"></Icon>
               </CHButton>
@@ -66,12 +68,20 @@
         </CHContainer>
       </div>
     </CHCard>
+
+    <div v-if="customerSelected && !smAndDown" class="pl-4 h-100 w-100">
+      <CustomerDetail v-model="customerSelected" />
+    </div>
+  </div>
+  <!-- <CHPage
+    :pKey
+    hide-header
+    :page-width="customerSelected && !smAndDown ? '320px' : 'unset'"
+    right-page-width="100%"
+  >
     <template #right-sub-page v-if="customerSelected && !smAndDown">
-      <div class="pl-4 h-100">
-        <CustomerDetail v-model="customerSelected" />
-      </div>
     </template>
-  </CHPage>
+  </CHPage> -->
 </template>
 <style lang="scss" scoped>
 .c-card {

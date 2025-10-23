@@ -5,13 +5,15 @@
         QC Overdue ({{ $dayjs().format('MMMM YYYY') }})
       </div>
     </CHContainer>
-    <DashboardCardQCOverdueBar v-for="orderItem in data" :orderItem qc-reject />
+    <DashboardCardQCOverdueBar v-for="qc in data" :qc />
   </CHCard>
 </template>
 
 <script lang="ts" setup>
+import type { QualityCheckDTO } from '@stealzone/shared';
+
 const staffTaskReg = useRefreshState('order-item');
-const { data } = useCachedGetFetch(
+const { data } = useCachedGetFetch<QualityCheckDTO>(
   () => `/order-item/staff-portal/qc-overdue-order-item/monthly`,
   { watch: [staffTaskReg.state] }
 );

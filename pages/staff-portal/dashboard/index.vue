@@ -4,14 +4,87 @@
   </StaffPortalPageHeader>
   <StaffPortalPageBody>
     <CHContainer class="c-card">
-      <StaffPortalDashboardCard
-        title="Tasks Today"
-        :value="totalTaskToday"
-        color="#f6d6b1"
-        @click="$router.push('/staff-portal/task#today')"
-        v-ripple
-      />
+      <div
+        class="c-alert bg-amber-lighten-4 d-flex flex-column align-end pa-3 rounded-xl"
+        v-if="(totalToRespond ?? 0) > 0"
+      >
+        <div class="d-flex gap-8 mb-2">
+          <Icon
+            name="material-symbols:notification-important-rounded"
+            size="28"
+            class="text-orange-accent-4"
+            style="min-width: 28px"
+          ></Icon>
+          <div class="text-caption">
+            You have
+            <span class="font-weight-semibold">{{ totalToRespond }} items</span>
+            due tomorrow, please respond by today if you can pass QC on time or
+            you need more times to pass QC.
+          </div>
+        </div>
+        <v-btn
+          color="orange-accent-4"
+          class="text-capitalize"
+          size="small"
+          rounded="xl"
+          to="/staff-portal/task#to-respond"
+        >
+          Respond Now
+        </v-btn>
+      </div>
+      <div
+        class="c-alert bg-amber-lighten-4 d-flex flex-column align-end pa-3 rounded-xl"
+        v-if="(totalToFulfill ?? 0) > 0"
+      >
+        <div class="d-flex gap-8 mb-2">
+          <Icon
+            name="material-symbols:notification-important-rounded"
+            size="28"
+            class="text-orange-accent-4"
+            style="min-width: 28px"
+          ></Icon>
+          <div class="text-caption">
+            You have
+            <span class="font-weight-semibold">{{ totalToFulfill }} items</span>
+            promised to be passed QC today, please fulfill by today.
+          </div>
+        </div>
+        <v-btn
+          color="orange-accent-4"
+          class="text-capitalize"
+          size="small"
+          rounded="xl"
+          to="/staff-portal/task#to-fulfill"
+        >
+          Fulfill Now
+        </v-btn>
+      </div>
       <div class="grid">
+        <StaffPortalDashboardCard
+          title="Tasks Today"
+          :value="totalTaskToday"
+          color="#f6d6b1"
+          @click="$router.push('/staff-portal/task#to-do')"
+          v-ripple
+        />
+        <StaffPortalDashboardCard
+          color="rgb(244, 200, 199)"
+          title="To Respond"
+          :value="totalToRespond"
+          @click="$router.push('/staff-portal/task#to-respond')"
+          v-ripple
+        >
+        </StaffPortalDashboardCard>
+
+        <StaffPortalDashboardCard
+          color="rgb(244, 200, 199)"
+          title="To Fulfill"
+          :value="totalToFulfill"
+          @click="$router.push('/staff-portal/task#to-fulfill')"
+          v-ripple
+        >
+        </StaffPortalDashboardCard>
+
         <StaffPortalDashboardCard
           color="#d7abe6"
           title="Pending"
@@ -19,22 +92,20 @@
           @click="$router.push('/staff-portal/task#pending')"
           v-ripple
         >
-          <CoreIconItemPending size="20" />
         </StaffPortalDashboardCard>
         <StaffPortalDashboardCard
           color="#F5EBB0"
           title="In Progress"
           :value="totalTaskInProgress"
-          @click="$router.push('/staff-portal/task#in-progress')"
+          @click="$router.push('/staff-portal/task#to-do')"
           v-ripple
         >
-          <CoreIconItemInProgress size="20" />
         </StaffPortalDashboardCard>
         <StaffPortalDashboardCard
           color="#c7e6ab"
           title="Pending TU"
           :value="totalTaskPendingTouchUp"
-          @click="$router.push('/staff-portal/pending#touch-up')"
+          @click="$router.push('/staff-portal/task#to-touch-up')"
           v-ripple
         >
           <!-- <CoreIconItemInProgress size="20" /> -->
@@ -125,7 +196,7 @@
   .grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 10px;
+    gap: 5px;
   }
 }
 .monthly-card {
@@ -163,6 +234,17 @@ const staffTaskReg = useRefreshState('staff-task');
 const { data: totalTaskToday } = useCachedGetFetch(
   () => `/staff-task/staff-portal/total-task`,
   { watch: [staffTaskReg.state] }
+);
+
+const orderItemReg = useRefreshState('order-item');
+const { data: totalToRespond } = useCachedGetFetch(
+  () => `/order-item/staff-portal/to-respond/today/total`,
+  { watch: [orderItemReg.state] }
+);
+
+const { data: totalToFulfill } = useCachedGetFetch(
+  () => `/response/staff-portal/to-fulfill/today/total`,
+  { watch: [orderItemReg.state] }
 );
 
 const { data: totalTaskInProgress } = useCachedGetFetch(

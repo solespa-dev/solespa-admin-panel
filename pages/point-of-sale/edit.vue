@@ -1,20 +1,17 @@
 <template>
-  <CHPage :pKey hide-header right-page-width="280px">
-    <template #header-prepend>
-      <CHButton v-if="index > 0" icon="mdi-chevron-left" @click="index--" />
-    </template>
-    <POSCart
-      v-if="isMobile && showMobileCart"
-      :order="order"
-      v-model:expand="expandBody"
-      :oldOrder="order"
-    />
+  <div class="d-flex h-100">
     <div
       :class="[
-        'd-flex flex-column overflow-hidden h-100',
+        'd-flex flex-column overflow-hidden h-100 flex-1',
         { 'pr-4': !isMobile },
       ]"
     >
+      <POSCart
+        v-if="isMobile && showMobileCart"
+        :order="order"
+        v-model:expand="expandBody"
+        :oldOrder="order"
+      />
       <POSService v-if="index === 0" :orderItem="order.orderItem" />
       <POSPerson
         :isMobile="isMobile"
@@ -37,23 +34,29 @@
         @back="index = 1"
         v-model:address="order.shipment.address"
       />
-      <POSShipment
+      <!-- <POSShipment
         class="mt-2"
         v-if="![12, 11, 2, 3].includes(index)"
         v-model:courier="order.shipment.courier"
         v-model:address="order.shipment.address"
         @changeAddress="index = 12"
         :order
-      />
-    </div>
-    <div class="d-flex flex-1 flex-column w-100 h-100">
-      <POSPaymentDetail
+      /> -->
+      <!-- <POSPaymentDetail
         :order="order"
         :purchaseMethod="order.payment?.paymentMethod?.method"
         v-model:paymentReceived="paymentReceived"
         v-if="index === 2 && !showMobileCart"
-      />
+      /> -->
       <CHCard class="mt-2" v-if="!showMobileCart && isMobile">
+        <POSShipment
+          class="mt-2"
+          v-if="!showMobileCart && ![12, 11, 3].includes(index)"
+          v-model:courier="order.shipment.courier"
+          v-model:address="order.shipment.address"
+          @changeAddress="index = 12"
+          :order
+        />
         <CHContainer class="d-flex justify-space-between py-4 px-5">
           <div class="title-3">Total</div>
           <div class="title-3">{{ toPriceString(total) }}</div>
@@ -74,7 +77,7 @@
             :button="continueButtonText"
             button-style="height: 54px; border-radius: 150px; width: 100%"
             title="Update Order"
-            @confirm.once="handleSubmit"
+            @confirm="handleSubmit"
             :loading="updateLoading"
           >
             <div class="text-justify">
@@ -93,34 +96,45 @@
         </div>
       </div>
     </div>
-    <template #right-sub-page v-if="![11, 12].includes(index) && !isMobile">
-      <div :class="['pos-sidebar', { 'expand-body': expandBody }]">
-        <POSCart :order="order" v-model:expand="expandBody" :oldOrder="order" />
-
-        <CHButtonConfirm
-          v-if="index === 1"
-          :disabled="disabled"
-          :button="continueButtonText"
-          button-style="height: 54px; border-radius: 150px; width: 100%"
-          title="Update Order"
-          @confirm.once="handleSubmit"
-          :loading="updateLoading"
-        >
-          <div class="text-justify">
-            Are you sure you want to update this order?
-            <b>This action cannot be undone</b>.
-          </div>
-        </CHButtonConfirm>
-        <CHButton
-          v-else
-          :text="continueButtonText"
-          @click="handleContinue"
-          :disabled="disabled"
-          style="height: 60px; border-radius: 150px"
+    <div
+      :class="['pos-sidebar', { 'expand-body': expandBody }]"
+      v-if="![11, 12].includes(index) && !isMobile"
+      style="width: 20vw; min-width: 280px"
+    >
+      <CHCard class="flex-1 d-flex flex-column">
+        <POSShipment
+          class="mt-2"
+          v-if="!showMobileCart && ![12, 11, 3].includes(index)"
+          v-model:courier="order.shipment.courier"
+          v-model:address="order.shipment.address"
+          @changeAddress="index = 12"
+          :order
         />
-      </div>
-    </template>
-  </CHPage>
+        <POSCart :order="order" v-model:expand="expandBody" :oldOrder="order" />
+      </CHCard>
+      <CHButtonConfirm
+        v-if="index === 1"
+        :disabled="disabled"
+        :button="continueButtonText"
+        button-style="height: 54px; border-radius: 150px; width: 100%"
+        title="Update Order"
+        @confirm.once="handleSubmit"
+        :loading="updateLoading"
+      >
+        <div class="text-justify">
+          Are you sure you want to update this order?
+          <b>This action cannot be undone</b>.
+        </div>
+      </CHButtonConfirm>
+      <CHButton
+        v-else
+        :text="continueButtonText"
+        @click="handleContinue"
+        :disabled="disabled"
+        style="height: 60px; border-radius: 150px"
+      />
+    </div>
+  </div>
 </template>
 <script lang="ts" setup>
 import type {
@@ -169,7 +183,10 @@ watch(orderDefaultValue, x => {
     order.value = {
       ...order.value,
       ...orderDefaultValue.value,
-      orderItem: _orderBy(orderDefaultValue.value?.orderItem, x => x.no?.split('/')[0]),
+      orderItem: _orderBy(
+        orderDefaultValue.value?.orderItem,
+        x => x.no?.split('/')[0]
+      ),
       payment: { ...orderDefaultValue.value?.payment, total: null },
       needToSendReceipt: false,
     } as unknown as OrderDTO;
@@ -241,7 +258,18 @@ const snackbar = useSnackbar();
 const router = useRouter();
 
 const handleSubmit = async () => {
+  if (updateLoading.value) return;
   updateLoading.value = true;
+
+  if (
+    order.value.shipment?.courier?.id != null &&
+    _isEmpty(order.value.shipment?.address)
+  ) {
+    snackbar.error('Address required');
+    updateLoading.value = false;
+    return;
+  }
+
   const form = toRaw(order.value);
   orderError.value = false;
   const payload = Object.assign(

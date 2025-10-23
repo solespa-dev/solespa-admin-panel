@@ -120,16 +120,20 @@
     <v-col cols="12" md="6" v-if="enableOption">
       <CHFormSection title="Interval Time" :default-expand="!isUpdate">
         <v-col cols="12" md="6" class="col">
-          <CHInputText
+          <CHInputDuration
             v-model="props.serviceOption[value - 1].intervalTime"
             label="Task"
+            defaultUnit="hour"
+            :unitAccepts="['hour', 'day', 'week', 'month']"
             required
           />
         </v-col>
         <v-col cols="12" md="6" class="col">
-          <CHInputText
+          <CHInputDuration
             v-model="props.serviceOption[value - 1].touchupTime"
             label="Touch-up"
+            defaultUnit="hour"
+            :unitAccepts="['hour', 'day', 'week', 'month']"
             required
           />
         </v-col>

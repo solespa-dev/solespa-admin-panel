@@ -43,7 +43,7 @@
             color="warning"
             size="small"
           >
-            Due Today !!
+            Today !!
           </v-chip>
           <v-chip
             v-else
@@ -70,6 +70,9 @@
         <div class="text-body-2">{{ props.task?.serviceName }}</div>
         <div class="text-caption rack-text mt-1">
           {{ props.task?.rackName ?? 'Off Rack' }}
+        </div>
+        <div class="text-caption text-end mt-1" v-if="props.task?.qcBy">
+          Reject By: {{ props.task?.qcBy }}
         </div>
       </div>
     </div>
@@ -124,6 +127,7 @@ const props = defineProps({
     content: '';
     position: absolute;
     left: 0;
+    top: 0;
     width: 3px;
     height: 100%;
     background-color: $primary-color;

@@ -1,24 +1,22 @@
 <template>
-  <CHPage :pKey hide-header>
-    <div class="h-100 overflow-hidden d-flex flex-column">
-      <StaffTaskSectionTab v-model="sectionTabIndex" />
-      <div class="c-schedule pt-1">
-        <v-fade-transition hide-on-leave>
-          <StaffTaskCurrent
-            v-if="!_isEmpty(staffOptions) && sectionTabIndex == 0"
-            :staffOptions
-          />
-          <StaffTaskPrevious
-            v-else-if="!_isEmpty(staffOptions) && sectionTabIndex == 1"
-            :staffOptions
-          />
-          <div v-else class="title-2 d-flex align-center justify-center h-100">
-            Please create staff account for this branch
-          </div>
-        </v-fade-transition>
-      </div>
+  <div class="h-100 overflow-hidden d-flex flex-column">
+    <StaffTaskSectionTab v-model="sectionTabIndex" />
+    <div class="c-schedule pt-1">
+      <v-fade-transition hide-on-leave>
+        <StaffTaskCurrent
+          v-if="!_isEmpty(staffOptions) && sectionTabIndex == 0"
+          :staffOptions
+        />
+        <StaffTaskPrevious
+          v-else-if="!_isEmpty(staffOptions) && sectionTabIndex == 1"
+          :staffOptions
+        />
+        <div v-else class="title-2 d-flex align-center justify-center h-100">
+          Please create staff account for this branch
+        </div>
+      </v-fade-transition>
     </div>
-  </CHPage>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -28,12 +26,11 @@ const branch = useBranchConfig();
 
 const sectionTabIndex = ref(0);
 
-const { pKey } = usePage({ key: 'schedule' });
-
 const { data: staffOptions } = await useWorkingHourStaffOptions({
   filter: () => ({ branch: { id: branch.value?.id } }),
 });
 </script>
+
 
 <style lang="scss">
 .c-schedule {

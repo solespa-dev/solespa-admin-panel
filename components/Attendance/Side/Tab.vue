@@ -1,9 +1,39 @@
 <template>
   <div class="c-tab">
-    <div :class="['tab', { 'tab-active': value == 0 }]" @click="value = 0">Attendance</div>
-    <div :class="['tab', { 'tab-active': value == 1 }]" @click="value = 1">Leave</div>
+    <div :class="['tab', { 'tab-active': value == 0 }]" @click="value = 0">
+      Attendance
+    </div>
+    <div
+      :class="['tab', { 'tab-active': value == 1 }]"
+      @click="value = 1"
+      v-if="!isIpadPermission"
+    >
+      Leave
+      <v-chip
+        v-if="(pendingApplication?.length ?? 0) > 0"
+        color="error"
+        size="x-small"
+        class="ml-2"
+        variant="flat"
+      >
+        {{ pendingApplication?.length }}
+      </v-chip>
+    </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import type { StaffLeaveDTO } from '@stealzone/shared';
+
+const value = defineModel('modelValue');
+const props = defineProps({ pendingApplication: Array<StaffLeaveDTO> });
+
+const user = useUser();
+const isIpadPermission = computed(
+  () => user.value?.role?.attendancePermission == 'I'
+);
+</script>
+
 <style lang="scss" scoped>
 .c-tab {
   display: flex;
@@ -39,6 +69,3 @@
   }
 }
 </style>
-<script setup lang="ts">
-const value = defineModel("modelValue");
-</script>

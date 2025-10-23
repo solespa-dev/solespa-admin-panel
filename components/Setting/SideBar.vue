@@ -128,7 +128,7 @@
             </template>
             <CHCard>
               <CHForm
-                :pKey="key"
+                :ch-key="key"
                 local
                 @submit="handleReschedule"
                 h-fit-content
@@ -160,7 +160,7 @@
             To Staff Portal
           </SettingProfileButton>
           <!-- <SettingProfileButton @click="handleReset">Reset</SettingProfileButton> -->
-          <div class="d-flex justify-center w-100 caption my-1">V 1.4.8</div>
+          <div class="d-flex justify-center w-100 caption my-1">V 1.7.1</div>
         </div>
       </CHCard>
     </v-fade-transition>
@@ -180,7 +180,7 @@ const rescheduleType = ref('on-time');
 const taskLockingPeriod = ref(3);
 
 const { key } = useForm({
-  key: 'manual reschedule',
+  key: 'manual-reschedule',
   appearance: {
     header: { title: 'Manual Reschedule', noTitlePrefix: true },
     footer: { button: { reset: false, save: 'Reschedule' } },

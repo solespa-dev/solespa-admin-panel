@@ -1,31 +1,27 @@
 <template>
-  <CHPage :pKey hide-header>
-    <div class="h-100 overflow-hidden d-flex flex-column">
-      <ShipmentSectionTab v-model="tabIndex" v-if="smAndDown" />
-      <CHCard :class="['h-100', { 'has-tab': smAndDown }]">
-        <div
-          class="c-pending-list"
-          :style="{ minHeight: smAndDown ? '100vh' : undefined }"
-        >
-          <div v-if="!smAndDown || tabIndex == 0" class="c-pending-list-code">
-            <ShipmentPending />
-          </div>
-          <div v-if="!smAndDown || tabIndex == 1" class="c-pending-list-code">
-            <ShipmentShipped />
-          </div>
-          <!-- <div v-if="!smAndDown || tabIndex == 2" class="c-pending-list-code">
+  <div class="h-100 overflow-hidden d-flex flex-column">
+    <ShipmentSectionTab v-model="tabIndex" v-if="smAndDown" />
+    <CHCard :class="['h-100', { 'has-tab': smAndDown }]">
+      <div class="c-pending-list">
+        <div v-if="!smAndDown || tabIndex == 0" class="c-pending-list-code">
+          <ClientOnly><ShipmentPending /></ClientOnly>
+        </div>
+        <div v-if="!smAndDown || tabIndex == 1" class="c-pending-list-code">
+          <ClientOnly><ShipmentShipped /></ClientOnly>
+        </div>
+        <!-- <div v-if="!smAndDown || tabIndex == 2" class="c-pending-list-code">
               <ShipmentDelivered />
             </div> -->
-        </div>
-      </CHCard>
-    </div>
-  </CHPage>
+      </div>
+    </CHCard>
+  </div>
 </template>
 <style lang="scss" scoped>
 .has-tab {
   border-top-left-radius: unset !important;
   padding-top: 4px;
 }
+
 .c-pending-list {
   display: flex;
   height: 100%;

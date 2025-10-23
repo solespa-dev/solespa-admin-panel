@@ -24,7 +24,7 @@ const orderItemLib: Record<OrderItemStatus, StatusValue> = {
     value: 'Pending Collection',
     type: 'success',
   },
-  [OrderItemStatus.PENDING_QC]: { value: 'Ready For QC', type: 'primary' },
+  [OrderItemStatus.PENDING_QC]: { value: 'Pending QC', type: 'primary' },
   [OrderItemStatus.IN_PROGRESS]: { value: 'In Progress', type: 'warning' },
   [OrderItemStatus.PENDING]: { value: 'Pending', type: 'pending' },
   [OrderItemStatus.TOUCH_UP]: { value: 'Touch Up', type: 'info' },
@@ -35,7 +35,7 @@ const orderItemStatusOptions = [
   { id: OrderItemStatus.PENDING, optionName: 'Pending' },
   { id: OrderItemStatus.IN_PROGRESS, optionName: 'In Progress' },
   { id: OrderItemStatus.TOUCH_UP, optionName: 'Touch Up' },
-  { id: OrderItemStatus.PENDING_QC, optionName: 'Ready For QC' },
+  { id: OrderItemStatus.PENDING_QC, optionName: 'Pending QC' },
   { id: OrderItemStatus.PENDING_PICKUP, optionName: 'Pending Collection' },
   { id: OrderItemStatus.PENDING_SHIPPING, optionName: 'Pending Ship' },
 ];
@@ -44,7 +44,7 @@ const orderLib: Record<OrderStatus, StatusValue> = {
   [OrderStatus.PENDING]: { value: 'Pending', type: 'pending' },
   [OrderStatus.IN_PROGRESS]: { value: 'In Progress', type: 'warning' },
   [OrderStatus.TOUCH_UP]: { value: 'Touch Up', type: 'info' },
-  [OrderStatus.PENDING_QC]: { value: 'Ready For QC', type: 'primary' },
+  [OrderStatus.PENDING_QC]: { value: 'Pending QC', type: 'primary' },
   [OrderStatus.PENDING_PICKUP]: {
     value: 'Pending Collection',
     type: 'light-green',

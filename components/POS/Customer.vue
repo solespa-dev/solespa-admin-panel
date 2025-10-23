@@ -34,9 +34,9 @@
           <v-col cols="12" md="6">
             <CHInputPhone
               class="mb-2"
-              v-model:phone="form.person.phone"
+              v-model:phone="phone"
               v-model:country-code="countryCode"
-              label="Phone"
+              placeholder="Phone Number"
               density="comfortable"
               required
               :error-messages="phoneErrorMessage"
@@ -201,6 +201,32 @@ watch(
   { immediate: true }
 );
 
+const phone = computed({
+  get: () => {
+    if (!form.value.person.phone) return;
+
+    const _phone = form.value.person.phone;
+
+    if (form.value.person.countryCode != '+60') return _phone;
+
+    if (_phone.length < 3) return _phone;
+    const first2chars = _phone.slice(0, 2);
+    return `${first2chars}-${_phone.slice(2)}`;
+  },
+  set: x => {
+    if (x == undefined) return;
+
+    if (form.value.person.countryCode != '+60') {
+      form.value.person.phone = x;
+      return;
+    }
+
+    let _phone = x.trim();
+    if (_phone.startsWith('0')) _phone = _phone.replace('0', '');
+    form.value.person.phone = _phone.replace('-', '');
+  },
+});
+
 const confirmationTimer = ref(5);
 const confirmationDialog = ref(false);
 
@@ -209,7 +235,6 @@ watch(confirmationDialog, x => {
     const intervalId = setInterval(() => {
       confirmationTimer.value--;
       if (confirmationTimer.value <= 0) clearInterval(intervalId);
-      console.log(confirmationTimer.value);
     }, 700);
   } else confirmationTimer.value = 5;
 });

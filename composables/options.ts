@@ -78,7 +78,8 @@ export const adminAccessPermissionOptions = [
   { id: 3, optionName: 'Order', path: 'order' },
   { id: 33, optionName: 'Order Detail', path: 'order', param: 'id' },
   { id: 4, optionName: 'Schedule', path: 'staff-schedule' },
-  { id: 5, optionName: 'Attendance', path: 'attendance' },
+  { id: 5, optionName: 'Attendance - View Only', path: 'attendance' },
+  { id: 55, optionName: 'Attendance - Master', path: 'attendance' },
   { id: 6, optionName: 'Pending List', path: 'pending-list' },
   { id: 7, optionName: 'Report', path: 'report' },
   { id: 8, optionName: 'Customer', path: 'customer' },
@@ -103,7 +104,7 @@ export const staffAccessPermissionOptions = [
   },
   {
     id: 23,
-    optionName: 'Ready For QC Detail',
+    optionName: 'QC Detail',
     path: 'pending/qc',
     param: 'id',
   },

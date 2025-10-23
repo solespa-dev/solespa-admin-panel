@@ -29,7 +29,13 @@
               </div>
             </div>
           </div>
-          <div class="d-flex align-center gap-5">
+          <div class="d-flex align-center">
+            <v-btn icon flat @click="navigateTo('/staff-portal')" color="white">
+              <Icon
+                name="tabler:device-mobile-share"
+                size="24"
+              ></Icon>
+            </v-btn>
             <CHDialog>
               <template #activator="{ props: activator }">
                 <v-btn
@@ -92,7 +98,7 @@
               <Icon name="ph:sign-out-bold" :class="`ml-${isRail ? 1 : 3}`" />
             </template>
             <template #title>
-              <div class="ml-4">Logout</div>
+              <div class="ml-5">Logout</div>
             </template>
           </v-list-item>
         </v-list>

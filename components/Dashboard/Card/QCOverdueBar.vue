@@ -4,36 +4,32 @@
       <div class="d-flex flex-column">
         <div class="d-flex gap-8 align-center">
           <div class="title-2">
-            #{{ props.orderItem?.order?.no }} - {{ props.orderItem?.no }}
+            #{{ props.qc?.orderItem?.order?.no }} -
+            {{ props.qc?.orderItem?.no }}
           </div>
         </div>
         <div class="body-1">
-          {{ props.orderItem?.itemCategory?.name }}
+          {{ props.qc?.orderItem?.itemCategory?.name }}
         </div>
       </div>
     </div>
 
     <div class="c-info">
-      <div
-        class="d-flex justify-space-between body-2 mt-1"
-        v-if="props.qcReject"
-      >
+      <div class="d-flex justify-space-between body-2 mt-1">
+        <div>QC Due Date:</div>
+        <div>{{ $dayjs(props.qc?.dueDate).format('DD.MM.YYYY') }}</div>
+      </div>
+      <div class="d-flex justify-space-between body-2 mt-1">
         <div>QC At:</div>
-        <div>
-          {{ $dayjs(props.orderItem?.qcAt).format('DD.MM.YYYY hh:mm a') }}
-        </div>
+        <div>{{ $dayjs(props.qc?.qcAt).format('DD.MM.YYYY hh:mm a') }}</div>
       </div>
     </div>
   </CHContainer>
 </template>
 <script lang="ts" setup>
-import type { OrderItemDTO } from '@stealzone/shared';
+import type { QualityCheckDTO } from '@stealzone/shared';
 
-const props = defineProps({
-  orderItem: Object as PropType<OrderItemDTO>,
-  touchUp: Boolean,
-  qcReject: Boolean,
-});
+const props = defineProps({ qc: Object as PropType<QualityCheckDTO> });
 </script>
 
 <style lang="scss" scoped>

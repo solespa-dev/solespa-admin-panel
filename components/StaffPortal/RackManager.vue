@@ -2,10 +2,33 @@
   <CHCard class="c-rack-manager">
     <CHForm
       :ch-key="pKey"
-      :disabled="_isEmpty(form.selected)"
+      :disabled="_isEmpty(form.selected) && !orderItem"
       layout="unset"
       class="h-100"
     >
+      <template #footer-prepend>
+        <CHDialog>
+          <template #activator="{ props: activator }">
+            <v-btn
+              class="d-flex gap-10 align-center h-100"
+              variant="text"
+              v-bind="activator"
+            >
+              <Icon
+                name="material-symbols-light:pin-drop-rounded"
+                size="18"
+              ></Icon>
+              <div class="text-capitalize text-body-2">Rack Map</div>
+            </v-btn>
+          </template>
+          <CHCard>
+            <CHContainer>
+              <h3>Rack Map</h3>
+              <v-img src="/rack-map.jpg"></v-img>
+            </CHContainer>
+          </CHCard>
+        </CHDialog>
+      </template>
       <v-row dense class="pa-4 h-100">
         <v-col cols="12">
           <div class="d-flex gap-10">
@@ -47,7 +70,7 @@
           </div>
         </v-col>
         <v-col cols="12">
-          <div class="d-flex justify-space-between">
+          <div class="d-flex justify-space-between mt-1">
             <div class="d-flex text-body-2 align-center" style="gap: 5px 10px">
               <div>Rack:</div>
               <div class="d-flex flex-wrap gap-10">
@@ -86,7 +109,7 @@
             </div>
           </div>
         </v-col>
-        <v-col cols="12">
+        <v-col cols="12" v-if="!orderItem">
           <div class="d-flex justify-space-between align-baseline">
             <h3 class="font-weight-semibold mt-2">Off Rack Items</h3>
             <div class="text-caption">
@@ -94,7 +117,7 @@
             </div>
           </div>
         </v-col>
-        <v-col cols="12">
+        <v-col cols="12" v-if="!orderItem">
           <div class="d-flex mb-3 align-center">
             <CHInputCheckbox v-model="allSelected" />
             <CHInputSearch
@@ -104,7 +127,7 @@
             />
           </div>
         </v-col>
-        <v-col cols="12">
+        <v-col cols="12" v-if="!orderItem">
           <div
             class="d-flex w-100 mb-3"
             v-for="oi in filteredList"
@@ -132,6 +155,20 @@
             </div>
           </div>
         </v-col>
+        <v-col v-if="orderItem">
+          <div class="d-flex justify-space-between align-center mt-2">
+            <div class="d-flex gap-8 align-center">
+              <Icon
+                class="text-success"
+                name="material-symbols:check-circle-outline-rounded"
+              ></Icon>
+              <div class="text-body-2">Selected Item:</div>
+            </div>
+            <v-chip color="primary">
+              <b># {{ orderItem?.order?.no }} {{ orderItem?.no }}</b>
+            </v-chip>
+          </div>
+        </v-col>
       </v-row>
     </CHForm>
   </CHCard>
@@ -143,6 +180,8 @@ import type {
   RackRowDTO,
   RackStoreItemDTO,
 } from '@stealzone/shared';
+
+const props = defineProps({ orderItem: Object as PropType<OrderItemDTO> });
 
 const rack = ref();
 
@@ -156,6 +195,14 @@ const { form } = useForm<RackStoreItemDTO>({
     footer: { button: { save: 'Store' } },
   },
 });
+
+watch(
+  () => props.orderItem,
+  x => {
+    if (x) form.value.selected = [x.id!];
+  },
+  { immediate: true }
+);
 
 const allSelected = computed({
   get: () => form.value.selected.length === filteredList.value?.length,
@@ -194,7 +241,6 @@ const { data } = useCachedGetFetch<OrderItemDTO[]>(
 
 const filteredList = computed(() => {
   const searchText = search.value.toLowerCase()?.trim();
-  console.log(searchText);
   if (_isEmpty(searchText)) return data.value;
   return data.value?.filter(item =>
     `#${item.no.toLowerCase()}`.includes(searchText)

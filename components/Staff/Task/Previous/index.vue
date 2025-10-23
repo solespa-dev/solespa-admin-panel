@@ -1,10 +1,18 @@
 <template>
   <div class="d-flex flex-column h-100">
-    <CHCalendarHeader :cKey />
+    <CHCalendarHeader :cKey>
+      <template #action-bar-prepend>
+        <CHInputSwitch
+          label="Exclude Incomplete"
+          hide-details
+          v-model="excludeIncomplete"
+        />
+      </template>
+    </CHCalendarHeader>
     <div class="c-horizontal-list flex-1">
       <div class="list-item" v-for="(staff, i) in staffOptions">
         <div class="title-3 my-2">{{ staff?.name }}</div>
-        <StaffTaskPreviousList :staff :cKey />
+        <StaffTaskPreviousList :staff :cKey :excludeIncomplete />
       </div>
     </div>
   </div>
@@ -12,6 +20,8 @@
 
 <script setup lang="ts">
 const dayjs = useDayjs();
+
+const excludeIncomplete = useCookieState('excludeIncomplete', false);
 
 const { cKey, start, end } = useCalendar('previous', {
   mobileBreakPoint: 530,

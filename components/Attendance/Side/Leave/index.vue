@@ -3,16 +3,18 @@
     <CHContainer>
       <h3 class="font-weight-semibold">Pending Application</h3>
     </CHContainer>
-    <!-- <CHContainer class="subtitle-2">{{ $dayjs().format("dd DD.MM.YYYY") }}</CHContainer> -->
     <div class="c-section">
       <CHContainer class="section py-0">
-        <AttendanceSideLeaveBar :applications="groupedApplication[0]" />
+        <AttendanceSideLeaveBar :applications="pendingApplication" />
       </CHContainer>
     </div>
-    <CHContainer class="mb-2 d-flex justify-end gap-10">
+    <CHContainer
+      class="d-flex justify-end gap-10"
+      v-if="adminAccessPermissionValue?.some(x => x.id == 55)"
+    >
       <CHDialog
         width="800"
-        :disabled="_isEmpty(data)"
+        :disabled="_isEmpty(historyApplication)"
         button="History"
         button-variant="outlined"
         button-color="info"
@@ -20,37 +22,34 @@
         <CHCard>
           <CHForm :ch-key="pKey">
             <v-col cols="12" class="py-0">
-              <AttendanceSideLeaveBar :applications="groupedApplication[1]" />
+              <AttendanceSideLeaveBar :applications="historyApplication" />
             </v-col>
           </CHForm>
         </CHCard>
       </CHDialog>
-      <CHDialog button="Manage" width="800" :disabled="_isEmpty(data)">
-        <AttendanceSideLeaveForm
-          :items="
-            data?.filter(x => x.approvedAt == null && x.rejectedAt == null)
-          "
-        />
+      <CHDialog
+        button="Manage"
+        width="800"
+        :disabled="_isEmpty(pendingApplication)"
+        variant="right-drawer"
+      >
+        <AttendanceSideLeaveForm :items="pendingApplication" />
       </CHDialog>
     </CHContainer>
   </div>
 </template>
 
 <script lang="ts" setup>
-import type { StaffDTO } from '@stealzone/shared';
+import type { StaffDTO, StaffLeaveDTO } from '@stealzone/shared';
 
-const props = defineProps({ staff: Array<StaffDTO> });
-const branch = useBranchConfig();
+const props = defineProps({
+  staff: Array<StaffDTO>,
+  pendingApplication: Array<StaffLeaveDTO>,
+  historyApplication: Array<StaffLeaveDTO>,
+});
 
-const reg = useRefreshState('staff-leave');
-const { data } = useCachedGetFetch<any[]>(
-  () => `/staff-leave/application/${branch.value?.id}`,
-  { watch: [reg.state] }
-);
-
-const groupedApplication = computed(() =>
-  _partition(data.value, x => x?.approvedAt == null && x?.rejectedAt == null)
-);
+const user = useUser();
+const adminAccessPermissionValue = user.value?.role?.adminAccessPermissionValue;
 
 const pKey = 'application-history';
 useForm({

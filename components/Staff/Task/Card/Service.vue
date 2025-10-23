@@ -47,22 +47,41 @@
       </div>
       <div class="c-body" v-if="!props.hideDetail">
         <OrderDetailBaseInfo
-          :label="props.forQc ? 'Started At' : 'Est. Start At'"
+          :label="
+            props.forQc && !_isEmpty(props.forQc ? started : start)
+              ? 'Started At'
+              : 'Est. Start At'
+          "
         >
           {{
             noAssigned
               ? '-'
-              : dayjs(props.forQc ? started : start)?.format(
-                  'DD.MM.YYYY, hh:mm a'
-                )
+              : dayjs(
+                  props.forQc && !_isEmpty(props.forQc ? started : start)
+                    ? started
+                    : start
+                )?.format('DD.MM.YYYY, hh:mm a')
           }}
         </OrderDetailBaseInfo>
-        <OrderDetailBaseInfo :label="props.forQc ? 'Ended At' : 'Est. End At'">
+        <OrderDetailBaseInfo
+          :label="
+            props.forQc && !_isEmpty(props.forQc ? ended : end)
+              ? 'Ended At'
+              : 'Est. End At'
+          "
+        >
           {{
             noAssigned
               ? '-'
-              : dayjs(props.forQc ? ended : end)?.format('DD.MM.YYYY, hh:mm a')
+              : dayjs(
+                  props.forQc && !_isEmpty(props.forQc ? ended : end)
+                    ? ended
+                    : end
+                )?.format('DD.MM.YYYY, hh:mm a')
           }}
+        </OrderDetailBaseInfo>
+        <OrderDetailBaseInfo v-if="props.forQc" label="Touch-up At">
+          {{ noAssigned ? '-' : dayjs(touchUp)?.format('DD.MM.YYYY, hh:mm a') }}
         </OrderDetailBaseInfo>
         <StaffTaskTag
           :task="props?.serviceOption?.latestStaffTask"
@@ -110,6 +129,9 @@ const start = computed(
 const end = computed(() => props.serviceOption?.latestStaffTask?.estEndedAt);
 const started = computed(() => props.serviceOption?.latestStaffTask?.startedAt);
 const ended = computed(() => props.serviceOption?.latestStaffTask?.completedAt);
+const touchUp = computed(
+  () => props.serviceOption?.latestStaffTask?.touchedUpAt
+);
 
 const duration = computed(() =>
   Math.round(dayjs(end.value).diff(start.value, 'minute', true))

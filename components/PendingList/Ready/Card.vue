@@ -1,6 +1,6 @@
 <template>
   <CHCard rounded="xl">
-    <CHContainer class="title px-0">
+    <CHContainer v-if="!openRackManager" class="title px-0">
       <div class="d-flex justify-space-between flex-wrap gap-10 w-100">
         <div class="d-flex gap-12 pl-4 pl-sm-6 pl-md-10 w-100 align-center">
           <div :class="['status', isReadyToComplete ? 'success' : 'primary']" />
@@ -13,7 +13,7 @@
                 `${isReadyToComplete ? 'success' : 'primary'}-status-text title-3`,
               ]"
             >
-              {{ isReadyToComplete ? 'Pending Touch Up' : 'Ready For QC' }}
+              {{ isReadyToComplete ? 'Pending Touch Up' : 'Pending QC' }}
             </div>
           </div>
         </div>
@@ -29,7 +29,7 @@
       </div>
     </CHContainer>
 
-    <v-card-text class="c-dialog-body pt-0 px-0 pb-6">
+    <v-card-text v-if="!openRackManager" class="c-dialog-body pt-0 px-0 pb-6">
       <OrderDetailBaseInfo
         class="px-4 px-sm-6 px-md-10"
         label="Express"
@@ -112,7 +112,9 @@
         >
           <CHCard :min-height="120" :min-width="100">
             <CHContainer>
-              <h3 class="font-weight-semibold mt-4 mb-6 text-center">Type of Reject</h3>
+              <h3 class="font-weight-semibold mt-4 mb-6 text-center">
+                Type of Reject
+              </h3>
               <CHButton
                 @click.once="handleReject"
                 class="w-100 mb-3"
@@ -164,6 +166,7 @@
         <CHButton @click.once="handleApprove" text="Approve" :loading />
       </OrderDetailBaseActionBar>
     </v-card-text>
+    <StaffPortalRackManager v-if="openRackManager" :orderItem="data" />
   </CHCard>
 </template>
 
@@ -179,6 +182,7 @@ const emits = defineEmits(['close']);
 const { smAndDown } = useMediaQuery();
 const reg = useRefreshState('order-item');
 
+const openRackManager = ref(false);
 const stack = useStackState();
 
 const { data } = await useCachedGetFetch<OrderItemDTO>(
@@ -226,9 +230,12 @@ const snackbar = useSnackbar();
 
 const handleTouchUp = () => {
   loading.value = true;
-  usePatchFetch(`/staff-task/touch-up/${props.staffTaskId}`);
-  snackbar.success('Touch-up completed!');
-  stack.pop();
+  usePatchFetch(`/staff-task/touch-up/${props.staffTaskId}`, {
+    onSuccess: () => {
+      snackbar.success('Touch-up completed!');
+      openRackManager.value = true;
+    },
+  });
   loading.value = false;
 };
 
@@ -236,9 +243,11 @@ const handleRejectTouchUp = async () => {
   loading.value = true;
   await usePatchFetch(`/order-item/reject-touchup/${props.item?.id}`, {
     body: { selected: selected.value },
+    onSuccess: () => {
+      snackbar.success('Touch-up rejected!');
+      openRackManager.value = true;
+    },
   });
-  snackbar.success('Touch-up rejected!');
-  stack.pop();
   loading.value = false;
 };
 
@@ -246,16 +255,21 @@ const handleReject = async () => {
   loading.value = true;
   await usePatchFetch(`/order-item/reject/${props.item?.id}`, {
     body: { selected: selected.value },
+    onSuccess: () => {
+      snackbar.success('Tasks rejected!');
+      openRackManager.value = true;
+    },
   });
-  snackbar.success('Tasks rejected!');
-  stack.pop();
   loading.value = false;
 };
 const handleApprove = async () => {
   loading.value = true;
-  await usePatchFetch(`/order-item/approve/${props.item?.id}`);
-  snackbar.success('Item approved!');
-  stack.pop();
+  await usePatchFetch(`/order-item/approve/${props.item?.id}`, {
+    onSuccess: () => {
+      snackbar.success('Item approved!');
+      openRackManager.value = true;
+    },
+  });
   loading.value = false;
 };
 </script>

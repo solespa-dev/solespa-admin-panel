@@ -170,8 +170,6 @@ const terminalParams = computed(() => {
     ? _toNumber(transactionId.value)
     : 0;
 
-  console.log(terminal.value?.terminalIP);
-
   return {
     handlerName: handlerName,
     terminalIP: terminal.value?.terminalIP,

@@ -36,7 +36,7 @@ const { data: totalAttendance } = useCachedGetFetch<
   Record<string, Record<'absent' | 'attended' | 'late', number>>
 >(
   () =>
-    `/staff-attendance/total-attend/group-by-staff/${branch.value?.id}/${props.focusDate?.format('YYYY-MM-DD')}`,
+    `/staff-attendance/summary/${branch.value?.id}/monthly/${props.focusDate?.format('YYYY-MM-DD')}`,
   { watch: [reg.state, () => props.focusDate] }
 );
 </script>

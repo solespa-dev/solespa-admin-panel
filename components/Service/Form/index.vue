@@ -24,12 +24,7 @@
     </template>
 
     <v-col cols="12" md="9" class="col">
-      <CHInputText
-        v-model="form.name"
-        label="Service Name"
-        required
-        :disabled="isUpdate"
-      />
+      <CHInputText v-model="form.name" label="Service Name" required />
     </v-col>
     <v-col cols="12" md="3" class="col">
       <CHInputText

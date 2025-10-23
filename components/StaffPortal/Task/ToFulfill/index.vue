@@ -1,19 +1,14 @@
 <template>
-  <StaffPortalTaskListContainer :tasks="data" :status v-slot="{ task }">
-    <StaffPortalTaskBlockTimeBar
-      v-if="task.isBlockTime"
-      :id="task.id"
-      :task="task"
-    />
-    <StaffPortalTaskNewBar v-else :task></StaffPortalTaskNewBar>
-  </StaffPortalTaskListContainer>
+  <StaffPortalToFulfillListContainer :items="data" :status v-slot="{ item }">
+    <StaffPortalTaskToFulfillBar :orderItem="item" />
+  </StaffPortalToFulfillListContainer>
 </template>
 
 <script lang="ts" setup>
-import type { StaffPortalTaskDTO } from '@stealzone/shared';
+import type { OrderItemDTO } from '@stealzone/shared';
 
-const key = '/staff-task/staff-portal/task/pending';
-const { data, status } = useCachedGetFetch<StaffPortalTaskDTO[]>(key, key, {});
+const key = '/response/staff-portal/to-fulfill';
+const { data, status } = useCachedGetFetch<OrderItemDTO[]>(key, key, {});
 </script>
 
 <style lang="scss" scoped></style>
