@@ -35,11 +35,15 @@
                 {{ value?.expressFee.new }}
               </div>
               <div v-if="value?.newService">
-                <div v-for="s in value?.newService">- {{ s }}</div>
+                <div v-for="s in value?.newService">
+                  <b class="font-weight-semibold text-success">Added</b> -
+                  {{ s }}
+                </div>
               </div>
-              <div v-if="value?.serviceOptionRemove">
-                <div v-for="s in value?.serviceOptionRemove">
-                  - {{ s }} <b class="text-error">Removed</b>
+              <div v-if="value?.serviceOptionRemoved">
+                <div v-for="s in value?.serviceOptionRemoved">
+                  <b class="font-weight-semibold text-error">Removed</b> -
+                  {{ s }}
                 </div>
               </div>
             </div>
@@ -48,13 +52,33 @@
       </div>
       <div v-if="changes?.orderItemRemove">
         <div v-for="value in changes?.orderItemRemove" class="d-flex gap-5">
-          <b># {{ value }} - <span class="text-error">Removed</span></b>
+          <b
+            ># {{ value }} -
+            <span class="font-weight-semibold text-error">Removed</span></b
+          >
         </div>
       </div>
       <div v-if="changes?.newOrderItem">
         <div v-for="value in changes?.newOrderItem" class="">
-          <b># {{ value?.no }} - <span class="text-success">Added</span></b>
+          <b
+            ># {{ value?.no }} -
+            <span class="font-weight-semibold text-success">New</span></b
+          >
           <div v-for="s in value?.services">- {{ s }}</div>
+        </div>
+      </div>
+      <div v-if="changes?.discount">
+        <b class="font-weight-semibold">Discount :</b>
+        RM {{ changes?.discount.old }}
+        <v-icon size="12">mdi-arrow-right</v-icon>
+        RM {{ changes?.discount.new }}
+      </div>
+      <div v-if="changes?.payment" class="mt-1 d-flex gap-10">
+        <b class="font-weight-semibold">Payment Total :</b>
+        <div class="bg-primary px-3 rounded-xl">
+          RM {{ changes?.payment.old }}
+          <v-icon size="12">mdi-arrow-right</v-icon>
+          RM {{ changes?.payment.new }}
         </div>
       </div>
     </div>

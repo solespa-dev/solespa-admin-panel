@@ -160,7 +160,7 @@
             To Staff Portal
           </SettingProfileButton>
           <!-- <SettingProfileButton @click="handleReset">Reset</SettingProfileButton> -->
-          <div class="d-flex justify-center w-100 caption my-1">V 1.7.1</div>
+          <div class="d-flex justify-center w-100 caption my-1">V 1.8.0</div>
         </div>
       </CHCard>
     </v-fade-transition>

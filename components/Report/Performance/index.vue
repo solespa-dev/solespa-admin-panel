@@ -43,14 +43,6 @@
           <div>
             <Chart :data :options="options" style="height: 400px" />
           </div>
-          <h3 class="mt-6 mb-1">Quality Check</h3>
-          <div>
-            <Chart
-              :data="qcSummaryData"
-              :options="qcSummaryOptions"
-              style="height: 400px"
-            />
-          </div>
         </CHContainer>
       </CHContainer>
       <v-divider class="mb-2" />

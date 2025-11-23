@@ -46,6 +46,7 @@
         v-bind="{ item, index: i, expand }"
         :existingOrder="existingOrder"
       />
+
       <div class="c-membership" v-if="showMembershipFee">
         <div class="name">Membership</div>
         <div class="amount">{{ (membershipFee ?? 0)?.toFixed(2) }}</div>
@@ -130,9 +131,7 @@ const {
 const showOldOrder = ref(false);
 
 const showMembershipFee = computed(() =>
-  order.value?.id
-    ? order.value?.payment?.membershipFee > 0
-    : order.value?.customer?.isNewMember
+  _order.value?.id ? membershipFee.value > 0 : order.value?.customer?.isNewMember
 );
 </script>
 

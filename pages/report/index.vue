@@ -5,6 +5,7 @@
       <div class="c-card">
         <ReportSale v-if="sectionTabIndex == 0 && isAdmin" />
         <ReportPerformance v-if="sectionTabIndex == 1" />
+        <ReportQualityCheck v-if="sectionTabIndex == 2" />
       </div>
     </div>
   </CHCard>

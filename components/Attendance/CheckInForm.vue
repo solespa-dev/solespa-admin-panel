@@ -54,7 +54,7 @@ const simpleEncrypt = (text: string, key = 'mySecret') => {
 onMounted(() => {
   intervalId.value = setInterval(() => {
     code.value = simpleEncrypt(
-      dayjs().add(1, 'second').format('YYYYMMDDHHmmss'),
+      dayjs().add(8, 'second').format('YYYYMMDDHHmmss'),
       'attendance'
     );
   }, 500);

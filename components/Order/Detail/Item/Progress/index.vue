@@ -355,8 +355,8 @@ const getAdjustDateInfo = (v: any) => {
     height: 100%;
     width: 100%;
     overflow-y: auto;
-    min-height: 360px;
-    max-height: 360px;
+    min-height: 600px;
+    max-height: 600px;
     overflow: auto;
     padding: 6px 10px;
     @media screen and (min-width: $xs) {

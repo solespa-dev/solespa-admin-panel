@@ -13,6 +13,12 @@
     >
       Performance
     </div>
+    <div
+      :class="['tab', { 'tab-active': value == 2 }]"
+      @click="handleSelect(2)"
+    >
+      QC
+    </div>
   </div>
 </template>
 <script setup lang="ts">
@@ -53,9 +59,9 @@ onBeforeMount(() => {
     cursor: pointer;
     border-top-left-radius: $primary-border-radius;
     border-top-right-radius: $primary-border-radius;
-    min-width: 125px;
+    min-width: 100px;
     @media screen and (min-width: $xs) {
-      min-width: 150px;
+      min-width: 125px;
     }
     @media screen and (min-width: $sm) {
       min-width: 240px;

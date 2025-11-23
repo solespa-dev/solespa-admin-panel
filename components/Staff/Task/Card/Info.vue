@@ -26,6 +26,14 @@
           {{ orderItem?.arrangedBy?.name ?? '-' }}
         </OrderDetailBaseInfo>
 
+        <OrderDetailBaseInfo label="Arranged At">
+          {{
+            orderItem?.arrangedAt
+              ? $dayjs(orderItem?.arrangedAt)?.format('DD.MM.YYYY, hh:mm a')
+              : '-'
+          }}
+        </OrderDetailBaseInfo>
+
         <OrderDetailBaseInfo label="Assigned To">
           {{ focusedTask?.staff?.name }}
         </OrderDetailBaseInfo>

@@ -15,6 +15,7 @@
       <CHInputSearch
         v-model="search"
         :defaultSearchBy="{ value: 'orderItem.order.no' }"
+        placeholder="Search (Released)"
       />
     </CHContainer>
     <CoreDateGrouper

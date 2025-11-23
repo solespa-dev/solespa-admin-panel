@@ -50,7 +50,13 @@
                 :disabled="props.serviceOption.length < 2"
               />
             </template>
-            <CorePromptConfirmationRemove @confirm="emits('remove', true)" />
+            <CHCardConfirmation @confirm="emits('remove', true)">
+              <h2 class="font-weight-semibold mb-3">Remove Service Option</h2>
+              <p>
+                Are you sure you want to delete
+                <b>{{ props.serviceOption[value - 1].name }}</b> ?
+              </p>
+            </CHCardConfirmation>
           </CHDialog>
           <CHButton
             icon="mdi-plus"

@@ -112,7 +112,20 @@
         </StaffPortalDashboardCard>
       </div>
     </CHContainer>
-    <CHContainer class="title-3 py-0">Monthly Performance</CHContainer>
+    <CHContainer class="py-0 d-flex justify-space-between align-center">
+      <div>
+        <div class="title-3">Monthly Performance</div>
+        <div class="body-2">
+          {{ showLastMonth ? 'Last Month' : 'This Month' }}
+        </div>
+      </div>
+      <CHButton size="small" @click="showLastMonth = !showLastMonth">
+        <div class="d-flex align-center gap-8">
+          <Icon name="material-symbols:swap-horiz-rounded" size="16"></Icon>
+          {{ showLastMonth ? 'This Mth' : 'Last Mth' }}
+        </div>
+      </CHButton>
+    </CHContainer>
     <CHContainer class="grid pb-0">
       <div class="monthly-card">
         <CHDialog>
@@ -230,6 +243,9 @@ const user = useUser();
 
 const refresh = () => {};
 
+const showLastMonth = ref(false);
+
+// top summary
 const staffTaskReg = useRefreshState('staff-task');
 const { data: totalTaskToday } = useCachedGetFetch(
   () => `/staff-task/staff-portal/total-task`,
@@ -262,53 +278,71 @@ const { data: totalTaskPending } = useCachedGetFetch(
   { watch: [staffTaskReg.state] }
 );
 
-const { data: totalQCRedoTaskMonthly } = useCachedGetFetch(
-  () => `/qc-tracking/staff-portal/total-qc-redo-task/monthly`,
-  { watch: [staffTaskReg.state] }
-);
-
+// bottom summary
 const staffTaskOverdueReg = useRefreshState('staff-task');
 const { data: totalOverdueTaskMonthly } = useCachedGetFetch(
   () => `/staff-task/staff-portal/total-overdue-task/monthly`,
-  { watch: [staffTaskOverdueReg.state] }
+  {
+    watch: [staffTaskOverdueReg.state, showLastMonth],
+    query: () => ({ lastMonth: showLastMonth.value }),
+  }
 );
 
 const { data: totalTouchUpOverdueTaskMonthly } = useCachedGetFetch(
   () => `/staff-task/staff-portal/total-touch-up-overdue-task/monthly`,
-  { watch: [staffTaskOverdueReg.state] }
+  {
+    watch: [staffTaskOverdueReg.state, showLastMonth],
+    query: () => ({ lastMonth: showLastMonth.value }),
+  }
 );
 
 const qcOverdueReg = useRefreshState('order-item');
 const { data: totalQcOverdueTaskMonthly } = useCachedGetFetch(
   () => `/order-item/staff-portal/total-qc-overdue-order-item/monthly`,
-  { watch: [qcOverdueReg.state] }
+  {
+    watch: [qcOverdueReg.state, showLastMonth],
+    query: () => ({ lastMonth: showLastMonth.value }),
+  }
 );
 
 const staffAttendanceReg = useRefreshState('staff-attendance');
 const { data: staffAttendanceRate } = useCachedGetFetch(
   () => `/staff-attendance/staff-portal/attendance-rate`,
-  { watch: [staffAttendanceReg.state] }
+  {
+    watch: [staffAttendanceReg.state, showLastMonth],
+    query: () => ({ lastMonth: showLastMonth.value }),
+  }
+);
+
+const focusdate = computed(() =>
+  dayjs()
+    .subtract(showLastMonth.value ? 1 : 0, 'month')
+    .format('YYYY-MM-DD')
 );
 
 const { data: staffTaskOnTimeRate } = useCachedGetFetch(
   () =>
-    `/staff-task/on-time-rate-info/${user.value?.id ?? 0}/${dayjs().format('YYYY-MM-DD')}`
+    `/staff-task/on-time-rate-info/${user.value?.id ?? 0}/${focusdate.value}`,
+  { watch: [showLastMonth] }
 );
 const { data: staffTaskTouchUpOnTimeRate } = useCachedGetFetch(
   () =>
-    `/staff-task/touch-up-on-time-rate-info/${user.value?.id ?? 0}/${dayjs().format('YYYY-MM-DD')}`
+    `/staff-task/touch-up-on-time-rate-info/${user.value?.id ?? 0}/${focusdate.value}`,
+  { watch: [showLastMonth] }
 );
 const { data: qcOnTimeRate } = useCachedGetFetch(
   () =>
-    `/order-item/qc-on-time-rate-info/${user.value?.id ?? 0}/${dayjs().format('YYYY-MM-DD')}`
+    `/order-item/qc-on-time-rate-info/${user.value?.id ?? 0}/${focusdate.value}`,
+  { watch: [showLastMonth] }
 );
 const { data: staffTaskQCRate } = useCachedGetFetch(
-  () =>
-    `/staff-task/qc-rate-info/${user.value?.id ?? 0}/${dayjs().format('YYYY-MM-DD')}`
+  () => `/staff-task/qc-rate-info/${user.value?.id ?? 0}/${focusdate.value}`,
+  { watch: [showLastMonth] }
 );
 const { data: staffTaskNonReturnRate } = useCachedGetFetch(
   () =>
-    `/staff-task/non-return-rate-info/${user.value?.id ?? 0}/${dayjs().format('YYYY-MM-DD')}`
+    `/staff-task/non-return-rate-info/${user.value?.id ?? 0}/${focusdate.value}`,
+  { watch: [showLastMonth] }
 );
 
 const ratePercentage = computed(() =>

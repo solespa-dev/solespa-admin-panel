@@ -105,11 +105,22 @@
         title="Release Confirmation"
         @confirm="handleConfirm"
         :disabled="props.item?.releasedAt"
+        v-if="!props.item?.releasedAt"
       >
         <template #activator="{ props: activator }">
           <CHButton v-bind="activator" :loading="pending">Release</CHButton>
         </template>
       </CHButtonConfirm>
+      <CHButtonConfirm
+        title="Revert Confirmation"
+        @confirm="handleRevertRelease"
+        v-else-if="revertable == 'true'"
+      >
+        <template #activator="{ props: activator }">
+          <CHButton v-bind="activator" :loading="pending">Revert</CHButton>
+        </template>
+      </CHButtonConfirm>
+      <div v-else class="text-error font-weight-semibold">Not Revertable</div>
     </v-card-actions>
   </CHCard>
 </template>
@@ -146,11 +157,26 @@ const handleUpload = async () => {
   });
 };
 
+const { data: revertable } = useCachedGetFetch(
+  () => `/on-hold/check-revertable/${props.item?.id}`
+);
+
 const handleConfirm = async () => {
   pending.value = true;
   await usePatchFetch(`/on-hold/release/${props.item?.id}`, {
     onSuccess: () => {
       snackbar.success('On Hold Task Released');
+      stack.pop();
+    },
+  });
+  pending.value = false;
+};
+
+const handleRevertRelease = async () => {
+  pending.value = true;
+  await usePatchFetch(`/on-hold/revert-release/${props.item?.id}`, {
+    onSuccess: () => {
+      snackbar.success('On Hold Task Reverted');
       stack.pop();
     },
   });

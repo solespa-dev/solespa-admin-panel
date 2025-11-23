@@ -99,56 +99,56 @@
         </CHContainer>
         <v-divider class="mt-4"></v-divider>
         <CHContainer width-free>
-          <v-row align="end" :dense="mdAndDown">
-            <v-col cols="12" md="3">
-              <CHInputSelect
-                clearable
-                v-model="tableBranch"
-                :useOptions="useBranchOptions"
-                label="Branch"
-                hide-details
-                density="comfortable"
-              />
-            </v-col>
-            <v-col cols="12" md="3">
-              <CHInputSelect
-                clearable
-                v-model="tableStaff"
-                :useOptions="useStaffReportOptions"
-                label="Sold By"
-                hide-details
-                density="comfortable"
-              />
-            </v-col>
-            <v-col cols="12" md="4">
-              <CHInputSelect
-                clearable
-                v-model="tablePaymentMethod"
-                :useOptions="usePaymentMethodOptions"
-                label="Payment"
-                hide-details
-                density="comfortable"
-              />
-            </v-col>
-            <v-col cols="12" md="2">
-              <div class="d-flex align-center justify-center w-100">
-                <CHButtonConfirm
-                  button="Export"
-                  button-color="success"
-                  button-style="width: 100%; height: 48px"
-                  title="Export"
-                  :description="`Are you sure you want to export? (${tableOrders?.totalItems} Row(s))${
-                    (tableOrders?.totalItems ?? 0) > 1000
-                      ? '. Quite large, it will take a while'
-                      : ''
-                  }`"
-                  @confirm="handleExport"
-                  :loading
-                >
-                </CHButtonConfirm>
-              </div>
-            </v-col>
-          </v-row>
+          <div class="d-flex gap-8 flex-wrap">
+            <CHInputAutocomplete
+              clearable
+              v-model="tableBranch"
+              :useOptions="useBranchOptions"
+              label="Branch"
+              hide-details
+              style="min-width: 200px"
+            />
+
+            <CHInputAutocomplete
+              clearable
+              v-model="tableStaff"
+              :useOptions="useStaffReportOptions"
+              label="Sold By"
+              hide-details
+              style="min-width: 200px"
+            />
+
+            <CHInputAutocomplete
+              clearable
+              v-model="tableService"
+              :useOptions="useServiceOptions"
+              label="Service"
+              hide-details
+              style="min-width: 200px"
+            />
+            <CHInputAutocomplete
+              clearable
+              v-model="tablePaymentMethod"
+              :useOptions="usePaymentMethodOptions"
+              label="Payment"
+              hide-details
+              style="min-width: 200px"
+            />
+            <CHButtonConfirm
+              button="Export"
+              button-color="success"
+              button-style="height: 56px"
+              title="Export"
+              :description="`Are you sure you want to export? (${tableOrders?.totalItems} Row(s))${
+                (tableOrders?.totalItems ?? 0) > 1000
+                  ? '. Quite large, it will take a while'
+                  : ''
+              }`"
+              @confirm="handleExport"
+              :loading
+            >
+            </CHButtonConfirm>
+          </div>
         </CHContainer>
         <CHContainer width-free class="py-0">
           <div class="c-total">
@@ -233,6 +233,7 @@ const startDate = ref(dayjs().startOf('month').format('YYYY-MM-DD'));
 const endDate = ref(dayjs().format('YYYY-MM-DD'));
 const tablePaymentMethod = ref();
 const tableStaff = ref();
+const tableService = ref();
 const tableBranch = ref();
 
 const getQuantity = ref(false);
@@ -269,10 +270,11 @@ const { data: tableOrders, headers } = useTable<OrderDTO>(pKey, {
       type: TableColumnType.PRICE,
     },
   ],
-  hideColumns: ['phone', 'name', 'status', 'customer'],
+  hideColumns: ['phone', 'name', 'status', 'customer', 'email'],
   filter: () => ({
     branch: tableBranch.value?.id,
     staff: tableStaff.value?.id,
+    service: tableService.value?.id,
     paymentMethod: tablePaymentMethod.value?.id,
     startDate: startDate.value,
     endDate: endDate.value,
@@ -290,8 +292,6 @@ const totalQuery = computed(() => ({
   staff: tableStaff.value,
   branch: tableBranch.value,
 }));
-
-
 
 const { data: total } = useCachedGetFetch<{
   totalRefund: number;
@@ -322,7 +322,17 @@ const handleExport = async () => {
 
   const data = (orders ?? [])?.map(x =>
     Object.fromEntries(
-      headers.value.map(y => {
+      [
+        { title: 'Date', value: 'createdAt' },
+        { title: 'Order No', value: 'no' },
+        { title: 'Quantity', value: 'quantity' },
+        { title: 'Sold By', value: 'soldBy' },
+        { title: 'Payment Method', value: 'paymentMethod' },
+        { title: 'Amount', value: 'amount' },
+        { title: 'Customer', value: 'name' },
+        { title: 'Email', value: 'email' },
+        { title: 'Phone', value: 'phone' },
+      ].map(y => {
         const arr = [y.title];
         if (y.title == 'Date') arr.push(dayjs(x[y.value]).format('DD-MM-YYYY'));
         arr.push(x[y.value]);
