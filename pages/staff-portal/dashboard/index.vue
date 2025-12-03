@@ -194,7 +194,7 @@
         <Radar :data="data" :options="options" />
         <div class="rate-percentage title-1">
           <!-- <span class="caption mr-2">(Excluding Attendance)</span> -->
-          {{ Math.round(ratePercentage) }} %
+          {{ ratePercentage?.toFixed(2) }} %
         </div>
       </div>
     </CHContainer>

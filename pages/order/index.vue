@@ -85,6 +85,11 @@ const { page } = useTable(pKey, {
     'phone',
     'name',
     'soldBy',
+    'refundedAt',
+    'refundedAmount',
+    'branchId',
+    'staffId',
+    'paymentId',
     hidePrice.value ? 'amount' : '',
   ],
 });
